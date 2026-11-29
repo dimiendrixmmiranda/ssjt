@@ -62,7 +62,9 @@ export const ModelName = {
   PrestadorProcedimento: 'PrestadorProcedimento',
   AgendamentoDePrestador: 'AgendamentoDePrestador',
   Paciente: 'Paciente',
-  Encaminhamento: 'Encaminhamento'
+  Encaminhamento: 'Encaminhamento',
+  ProtocoloDeExame: 'ProtocoloDeExame',
+  PacienteDoProtocoloDeExame: 'PacienteDoProtocoloDeExame'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -329,6 +331,33 @@ export const EncaminhamentoScalarFieldEnum = {
 } as const
 
 export type EncaminhamentoScalarFieldEnum = (typeof EncaminhamentoScalarFieldEnum)[keyof typeof EncaminhamentoScalarFieldEnum]
+
+
+export const ProtocoloDeExameScalarFieldEnum = {
+  id: 'id',
+  prestadorId: 'prestadorId',
+  unidadeDeAtendimentoId: 'unidadeDeAtendimentoId',
+  dataDaRealizacaoDoExame: 'dataDaRealizacaoDoExame',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type ProtocoloDeExameScalarFieldEnum = (typeof ProtocoloDeExameScalarFieldEnum)[keyof typeof ProtocoloDeExameScalarFieldEnum]
+
+
+export const PacienteDoProtocoloDeExameScalarFieldEnum = {
+  id: 'id',
+  protocoloDeExameId: 'protocoloDeExameId',
+  nomeDoPaciente: 'nomeDoPaciente',
+  dataDeNascimento: 'dataDeNascimento',
+  tiposDeExames: 'tiposDeExames',
+  agenteComunitario: 'agenteComunitario',
+  recebido: 'recebido',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type PacienteDoProtocoloDeExameScalarFieldEnum = (typeof PacienteDoProtocoloDeExameScalarFieldEnum)[keyof typeof PacienteDoProtocoloDeExameScalarFieldEnum]
 
 
 export const SortOrder = {

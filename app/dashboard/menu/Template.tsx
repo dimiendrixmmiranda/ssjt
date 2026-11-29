@@ -12,6 +12,7 @@ import { GrDocumentDownload } from "react-icons/gr"
 import { IoLogOutOutline } from "react-icons/io5"
 import { LuUserCog } from "react-icons/lu"
 import { RiServiceLine } from "react-icons/ri"
+import { SiModelcontextprotocol } from "react-icons/si"
 import { TbNotebook } from "react-icons/tb"
 
 interface TemplateProps {
@@ -95,6 +96,12 @@ export default function Template({ children }: TemplateProps) {
                             <Link href={'/dashboard/menu/documentos'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/documentos' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <GrDocumentDownload />
                                 <p>Documentos</p>
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href={'/dashboard/menu/protocolo-de-exames'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/protocolo-de-exames' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
+                                <SiModelcontextprotocol />
+                                <p>Protocolo de Exames</p>
                             </Link>
                         </li>
                     </ul>

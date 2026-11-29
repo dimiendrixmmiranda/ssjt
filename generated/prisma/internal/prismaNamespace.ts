@@ -408,7 +408,9 @@ export const ModelName = {
   PrestadorProcedimento: 'PrestadorProcedimento',
   AgendamentoDePrestador: 'AgendamentoDePrestador',
   Paciente: 'Paciente',
-  Encaminhamento: 'Encaminhamento'
+  Encaminhamento: 'Encaminhamento',
+  ProtocoloDeExame: 'ProtocoloDeExame',
+  PacienteDoProtocoloDeExame: 'PacienteDoProtocoloDeExame'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -424,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "encaminhamento"
+    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1316,6 +1318,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ProtocoloDeExame: {
+      payload: Prisma.$ProtocoloDeExamePayload<ExtArgs>
+      fields: Prisma.ProtocoloDeExameFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProtocoloDeExameFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProtocoloDeExameFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload>
+        }
+        findFirst: {
+          args: Prisma.ProtocoloDeExameFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProtocoloDeExameFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload>
+        }
+        findMany: {
+          args: Prisma.ProtocoloDeExameFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload>[]
+        }
+        create: {
+          args: Prisma.ProtocoloDeExameCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload>
+        }
+        createMany: {
+          args: Prisma.ProtocoloDeExameCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProtocoloDeExameCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload>[]
+        }
+        delete: {
+          args: Prisma.ProtocoloDeExameDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload>
+        }
+        update: {
+          args: Prisma.ProtocoloDeExameUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload>
+        }
+        deleteMany: {
+          args: Prisma.ProtocoloDeExameDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProtocoloDeExameUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProtocoloDeExameUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload>[]
+        }
+        upsert: {
+          args: Prisma.ProtocoloDeExameUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProtocoloDeExamePayload>
+        }
+        aggregate: {
+          args: Prisma.ProtocoloDeExameAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProtocoloDeExame>
+        }
+        groupBy: {
+          args: Prisma.ProtocoloDeExameGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProtocoloDeExameGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProtocoloDeExameCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProtocoloDeExameCountAggregateOutputType> | number
+        }
+      }
+    }
+    PacienteDoProtocoloDeExame: {
+      payload: Prisma.$PacienteDoProtocoloDeExamePayload<ExtArgs>
+      fields: Prisma.PacienteDoProtocoloDeExameFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PacienteDoProtocoloDeExameFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PacienteDoProtocoloDeExameFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload>
+        }
+        findFirst: {
+          args: Prisma.PacienteDoProtocoloDeExameFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PacienteDoProtocoloDeExameFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload>
+        }
+        findMany: {
+          args: Prisma.PacienteDoProtocoloDeExameFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload>[]
+        }
+        create: {
+          args: Prisma.PacienteDoProtocoloDeExameCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload>
+        }
+        createMany: {
+          args: Prisma.PacienteDoProtocoloDeExameCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PacienteDoProtocoloDeExameCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload>[]
+        }
+        delete: {
+          args: Prisma.PacienteDoProtocoloDeExameDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload>
+        }
+        update: {
+          args: Prisma.PacienteDoProtocoloDeExameUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload>
+        }
+        deleteMany: {
+          args: Prisma.PacienteDoProtocoloDeExameDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PacienteDoProtocoloDeExameUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PacienteDoProtocoloDeExameUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload>[]
+        }
+        upsert: {
+          args: Prisma.PacienteDoProtocoloDeExameUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PacienteDoProtocoloDeExamePayload>
+        }
+        aggregate: {
+          args: Prisma.PacienteDoProtocoloDeExameAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePacienteDoProtocoloDeExame>
+        }
+        groupBy: {
+          args: Prisma.PacienteDoProtocoloDeExameGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PacienteDoProtocoloDeExameGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PacienteDoProtocoloDeExameCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PacienteDoProtocoloDeExameCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1603,6 +1753,33 @@ export const EncaminhamentoScalarFieldEnum = {
 } as const
 
 export type EncaminhamentoScalarFieldEnum = (typeof EncaminhamentoScalarFieldEnum)[keyof typeof EncaminhamentoScalarFieldEnum]
+
+
+export const ProtocoloDeExameScalarFieldEnum = {
+  id: 'id',
+  prestadorId: 'prestadorId',
+  unidadeDeAtendimentoId: 'unidadeDeAtendimentoId',
+  dataDaRealizacaoDoExame: 'dataDaRealizacaoDoExame',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type ProtocoloDeExameScalarFieldEnum = (typeof ProtocoloDeExameScalarFieldEnum)[keyof typeof ProtocoloDeExameScalarFieldEnum]
+
+
+export const PacienteDoProtocoloDeExameScalarFieldEnum = {
+  id: 'id',
+  protocoloDeExameId: 'protocoloDeExameId',
+  nomeDoPaciente: 'nomeDoPaciente',
+  dataDeNascimento: 'dataDeNascimento',
+  tiposDeExames: 'tiposDeExames',
+  agenteComunitario: 'agenteComunitario',
+  recebido: 'recebido',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type PacienteDoProtocoloDeExameScalarFieldEnum = (typeof PacienteDoProtocoloDeExameScalarFieldEnum)[keyof typeof PacienteDoProtocoloDeExameScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2196,6 +2373,8 @@ export type GlobalOmitConfig = {
   agendamentoDePrestador?: Prisma.AgendamentoDePrestadorOmit
   paciente?: Prisma.PacienteOmit
   encaminhamento?: Prisma.EncaminhamentoOmit
+  protocoloDeExame?: Prisma.ProtocoloDeExameOmit
+  pacienteDoProtocoloDeExame?: Prisma.PacienteDoProtocoloDeExameOmit
 }
 
 /* Types for Logging */

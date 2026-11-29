@@ -248,6 +248,7 @@ model Local {
   usuarios     Usuario[]
   agendamentos AgendamentoDePrestador[]
   pacientes    Paciente[]
+  protocolosDeExames ProtocoloDeExame[]
 
   encaminhamentosDeOrigem Encaminhamento[] @relation("EncaminhamentoOrigem")
   encaminhamentosDeAtendimento Encaminhamento[] @relation("LocalDeAtendimentoEncaminhamento")
@@ -347,6 +348,7 @@ model Prestador {
   tipoDeAtendimento TipoDeAtendimentoDoPrestador @default(ITINERANTE)
   localId Int?
   local   Local? @relation(fields: [localId], references: [id])
+  protocolosDeExames ProtocoloDeExame[]
 
   encaminhamentosSolicitados Encaminhamento[]
   encaminhamentosExecutados Encaminhamento[] @relation("PrestadorExecutante")
@@ -563,4 +565,46 @@ model Encaminhamento {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model ProtocoloDeExame {
+  id Int @id @default(autoincrement())
+
+  prestadorId Int
+  prestador Prestador @relation(fields: [prestadorId], references: [id])
+
+  unidadeDeAtendimentoId Int
+  unidadeDeAtendimento Local @relation(fields: [unidadeDeAtendimentoId], references: [id])
+
+  dataDaRealizacaoDoExame DateTime @db.Date
+
+  listaDePacientes PacienteDoProtocoloDeExame[]
+
+  criadoEm DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([prestadorId])
+  @@index([unidadeDeAtendimentoId])
+  @@index([dataDaRealizacaoDoExame])
+}
+
+model PacienteDoProtocoloDeExame {
+  id Int @id @default(autoincrement())
+
+  protocoloDeExameId Int
+  protocoloDeExame ProtocoloDeExame @relation(fields: [protocoloDeExameId],references: [id],onDelete: Cascade)
+
+  nomeDoPaciente String
+  dataDeNascimento DateTime @db.Date
+
+  tiposDeExames String[] @default([])
+
+  agenteComunitario String?
+
+  recebido Boolean @default(false)
+
+  criadoEm DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([protocoloDeExameId])
 }

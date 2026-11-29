@@ -28,9 +28,11 @@ import VisualizadorPDF from "@/components/pdf/VisualizadorPDF"
 import { useMemo } from "react"
 import SolicitacaoDeRetorno from "@/components/pdf/documentosPDF/SolicitacaoDeRetorno"
 import { PrestadorComRelacoes, usePrestadores } from "@/hooks/usePrestadores"
+import CabecalhoDadosEncaminhamento from "@/components/pdf/documentosPDF/CabecalhoDadosEncaminhamento"
 
 type TipoDocumento =
     | "SOLICITACAO_DE_RETORNO"
+    | "CABECALHO_DADOS_ENCAMINHAMENTO"
     | "PROTOCOLO_AGENDAMENTO_HOSPITAL_DO_OLHO"
     | "PREPARO_DOUTORA_JESSIKA_PSIQUIATRA"
     | "ETIQUETA_DR_HECTOR_NEUROLOGIA"
@@ -65,7 +67,8 @@ export default function Page() {
     const [especialidade, setEspecialidade] = useState("")
     const [buscarEspecialidade, setBuscarEspecialidade] = useState('')
     const [especialidadeSelecionada, setEspecialidadeSelecionada] = useState('')
-
+    const [dataDaUltimaConsulta, setDataDaUltimaConsulta] = useState("")
+    const [motivoDoRetorno, setMotivoDoRetorno] = useState("")
     const [medico, setMedico] = useState<PrestadorComRelacoes | null>(null)
     const [buscarMedico, setBuscarMedico] = useState('')
 
@@ -121,32 +124,6 @@ export default function Page() {
         )
     )
 
-    // Especialidades disponíveis entre todos os médicos ativos
-    const opcoesEspecialidadesMedicos = useMemo(() => {
-        const especialidades = new Map<string, string>()
-
-        medicos.forEach((medico) => {
-            medico.especialidades
-                .filter(item => item.especialidade.ativo)
-                .forEach(item => {
-                    especialidades.set(
-                        String(item.especialidade.id),
-                        item.especialidade.nome
-                    )
-                })
-        })
-
-        return [
-            { valor: '', label: 'Selecione' },
-            ...Array.from(especialidades.entries())
-                .sort((a, b) => a[1].localeCompare(b[1]))
-                .map(([id, nome]) => ({
-                    valor: id,
-                    label: nome
-                }))
-        ]
-    }, [medicos])
-
     const nomeLocalSelecionado = locais.find(
         (local) => String(local.id) === String(localDeAtendimento)
     )?.nome ?? ""
@@ -160,22 +137,43 @@ export default function Page() {
         "ETIQUETA_DR_MARIANA_DERMATO"
     ]
 
-    const medicosSolicitadosFiltrados = medicos.filter((medico) =>
-        normalizarTexto(medico.nome).includes(
-            normalizarTexto(buscarMedico)
-        )
-    )
-
-    const documentoExigeDataEHora = documentosComDataEHora.includes(
-        documentoSelecionado as TipoDocumento
-    )
-
     const limparFormularioDocumento = () => {
+        // Dados gerais
         setLocalDeAtendimento(null)
         setQuantidadeDeEtiquetas("1")
         setDataDaConsulta("")
         setHorarioDaConsulta("")
+
+        // Dados do paciente
+        setNomeDoPaciente("")
+        setDataDeNascimentoDoPaciente("")
+        setEnderecoDoPaciente("")
+        setTelefone("")
+
+        // Agendamento
+        setDataDeAgendamento("")
+        setHoraDoAgendamento("")
+        setAgenteComunitario("")
+
+        // Especialidade e médico
+        setEspecialidade("")
+        setBuscarEspecialidade("")
+        setEspecialidadeSelecionada("")
+        setDataDaUltimaConsulta("")
+
+        setMedico(null)
+        setBuscarMedico("")
+        setMedicoSelecionado("")
+        setNomeMedicoSelecionado("")
+
+        // Retorno
+        setOpcaoDeRetorno("")
+        setRetornarEm("")
     }
+
+    const documentoExigeDataEHora = documentosComDataEHora.includes(
+        documentoSelecionado as TipoDocumento
+    )
 
     const formatarData = (valor: string) => {
         const numeros = valor.replace(/\D/g, "").slice(0, 8)
@@ -216,7 +214,7 @@ export default function Page() {
                 case "SOLICITACAO_DE_RETORNO":
                     documento = pdf(
                         <SolicitacaoDeRetorno
-                            local={nomeLocalSelecionado}
+                            dataDaUltimaConsulta={dataDaUltimaConsulta}
                             nomePaciente={nomeDoPaciente}
                             dataDeNascimento={dataDeNascimentoDoPaciente}
                             endereco={enderecoDoPaciente}
@@ -228,7 +226,16 @@ export default function Page() {
                         />
                     )
 
-                    nomeArquivo = `preparo-dra-jessika-${quantidade}-etiquetas.pdf`
+                    nomeArquivo = `solicitacao-de-retorno-${nomeDoPaciente}.pdf`
+                    break
+                case "CABECALHO_DADOS_ENCAMINHAMENTO":
+                    documento = pdf(
+                        <CabecalhoDadosEncaminhamento
+                            quantidade={quantidade}
+                        />
+                    )
+
+                    nomeArquivo = `solicitacao-de-retorno-${nomeDoPaciente}.pdf`
                     break
                 case "PROTOCOLO_AGENDAMENTO_HOSPITAL_DO_OLHO":
                     documento = pdf(
@@ -240,6 +247,7 @@ export default function Page() {
                             horaDoAgendamento={horaDoAgendamento}
                             enderecoDoPaciente={enderecoDoPaciente}
                             agenteComunitario={agenteComunitario}
+                            motivoDoRetorno={motivoDoRetorno}
                         />
                     )
 
@@ -351,7 +359,7 @@ export default function Page() {
             case "SOLICITACAO_DE_RETORNO":
                 return (
                     <SolicitacaoDeRetorno
-                        local={nomeLocalSelecionado}
+                        dataDaUltimaConsulta={dataDaUltimaConsulta}
                         nomePaciente={nomeDoPaciente}
                         dataDeNascimento={dataDeNascimentoDoPaciente}
                         endereco={enderecoDoPaciente}
@@ -360,6 +368,12 @@ export default function Page() {
                         medico={nomeMedicoSelecionado}
                         opcaoDeRetorno={opcaoDeRetorno}
                         dataEmissao={new Date().toLocaleDateString("pt-BR")}
+                    />
+                )
+            case "CABECALHO_DADOS_ENCAMINHAMENTO":
+                return (
+                    <CabecalhoDadosEncaminhamento
+                        quantidade={quantidade}
                     />
                 )
             case "PROTOCOLO_AGENDAMENTO_HOSPITAL_DO_OLHO":
@@ -372,6 +386,7 @@ export default function Page() {
                         horaDoAgendamento={horaDoAgendamento}
                         enderecoDoPaciente={enderecoDoPaciente}
                         agenteComunitario={agenteComunitario}
+                        motivoDoRetorno={motivoDoRetorno}
                     />
                 )
 
@@ -502,6 +517,40 @@ export default function Page() {
 
                     <div>
                         <ul className="flex flex-col gap-3 max-h-[75vh] overflow-y-scroll">
+
+                            {/* Solicitação de Retorno */}
+                            <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
+                                <div className="text-5xl">
+                                    <GrDocumentPdf />
+                                </div>
+
+                                <div>
+                                    <h4 className="font-bold text-2xl">
+                                        Cabeçalho de Encaminhamento
+                                    </h4>
+                                    <span>
+                                        Etiqueta para informar os dados de um paciente no encaminhamento
+                                    </span>
+                                </div>
+
+                                <div className="flex items-center gap-1 text-lg text-zinc-600 ml-auto">
+                                    <IoCalendarNumberOutline />
+                                    <span>24/11/2026</span>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    className="flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
+                                    onClick={() => {
+                                        limparFormularioDocumento()
+                                        setDocumentoSelecionado("CABECALHO_DADOS_ENCAMINHAMENTO")
+                                        setDialogDocumentoSelecionado(true)
+                                    }}
+                                >
+                                    <FaRegEye />
+                                    <p>Visualizar</p>
+                                </button>
+                            </li>
 
                             {/* Solicitação de Retorno */}
                             <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
@@ -896,6 +945,23 @@ export default function Page() {
                                             opcoes={opcoesMedicos}
                                         />
 
+                                        <div className="flex flex-col gap-1">
+                                            <label htmlFor="dataDaUltimaConsulta" className="font-semibold">
+                                                Data da ultima consulta
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="dataDaUltimaConsulta"
+                                                value={dataDaUltimaConsulta}
+                                                onChange={(e) => setDataDaUltimaConsulta(formatarData(e.target.value))}
+                                                placeholder="DD/MM/AAAA"
+                                                maxLength={10}
+                                                inputMode="numeric"
+                                                className="border border-verde rounded-lg p-2"
+                                            />
+                                        </div>
+
                                         <InputTexto
                                             icone={<TiEdit />}
                                             label="Telefone"
@@ -905,6 +971,7 @@ export default function Page() {
                                             setValor={setTelefone}
                                             placeholder="Digite o telefone do paciente..."
                                         />
+
                                         <InputSelect
                                             icone={<AiOutlineSelect />}
                                             id="opcoesDeRetorno"
@@ -920,6 +987,7 @@ export default function Page() {
                             {/* Hospital do Olho */}
                             {documentoSelecionado === "PROTOCOLO_AGENDAMENTO_HOSPITAL_DO_OLHO" && (
                                 <>
+
                                     <InputTexto
                                         icone={<TiEdit />}
                                         label="Nome do paciente"
@@ -946,6 +1014,16 @@ export default function Page() {
                                             className="border border-verde rounded-lg p-2"
                                         />
                                     </div>
+
+                                    <InputTexto
+                                        icone={<TiEdit />}
+                                        label="Motivo do Retorno"
+                                        id="motivoDoRetorno"
+                                        nome="motivoDoRetorno"
+                                        valor={motivoDoRetorno}
+                                        setValor={setMotivoDoRetorno}
+                                        placeholder="Digite o motivo do retorno do paciente..."
+                                    />
 
                                     <div className="flex flex-col gap-1">
                                         <label htmlFor="dataDeAgendamento" className="font-semibold">

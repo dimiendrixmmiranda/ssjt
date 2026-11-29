@@ -101,3 +101,13 @@ export type Paciente = Prisma.PacienteModel
  * 
  */
 export type Encaminhamento = Prisma.EncaminhamentoModel
+/**
+ * Model ProtocoloDeExame
+ * 
+ */
+export type ProtocoloDeExame = Prisma.ProtocoloDeExameModel
+/**
+ * Model PacienteDoProtocoloDeExame
+ * 
+ */
+export type PacienteDoProtocoloDeExame = Prisma.PacienteDoProtocoloDeExameModel

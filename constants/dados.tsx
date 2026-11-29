@@ -354,3 +354,33 @@ export const CORES_PRESTADORES = [
     "#9F1239", // Vinho
     "#A16207", // Dourado escuro
 ]
+
+
+export interface BloqueioAgenda {
+    data: string;
+    titulo: string;
+    tipo: "FERIADO" | "EVENTO" | "PONTO_FACULTATIVO";
+}
+
+export const bloqueiosAgenda: BloqueioAgenda[] = [
+    {
+        data: "2026-12-25",
+        titulo: "Natal",
+        tipo: "FERIADO",
+    },
+    {
+        data: "2026-04-10",
+        titulo: "Capacitação dos profissionais",
+        tipo: "EVENTO",
+    },
+    {
+        data: "2026-12-24",
+        titulo: "Ponto facultativo",
+        tipo: "PONTO_FACULTATIVO",
+    },
+    {
+        data: "2026-12-26",
+        titulo: "Ponto facultativo",
+        tipo: "PONTO_FACULTATIVO",
+    },
+];

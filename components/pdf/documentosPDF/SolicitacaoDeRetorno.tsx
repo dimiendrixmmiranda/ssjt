@@ -15,7 +15,7 @@ interface SolicitacaoDeRetornoProps {
     telefone: string
     especialidade: string
     medico: string
-    local: string
+    dataDaUltimaConsulta: string
     opcaoDeRetorno: string
     dataEmissao: string
 }
@@ -49,20 +49,21 @@ const styles = StyleSheet.create({
 
     campo: {
         flexDirection: "row",
+        alignItems: 'center',
         marginBottom: 8,
         paddingBottom: 7,
+        position: 'relative',
     },
 
     rotulo: {
         fontSize: 16,
         fontWeight: "bold",
-        width: 175,
     },
 
     valor: {
         fontSize: 16,
         flex: 1,
-        textTransform: 'capitalize'
+        textTransform: 'capitalize',
     },
 
     observacao: {
@@ -94,12 +95,16 @@ const styles = StyleSheet.create({
 function Campo({
     nome,
     valor,
+    width,
 }: {
     nome: string
-    valor: string
+    valor: string,
+    width: string,
 }) {
     return (
         <View style={styles.campo}>
+            <Text style={{ position: 'absolute', bottom: 5, right: 0, width: `${width}`, height: 2, backgroundColor: 'black' }} />
+            <Text style={{ position: 'absolute', bottom: 5, right: 0, width: `${width}`, height: 2, backgroundColor: 'black' }} />
             <Text style={styles.rotulo}>{nome}:</Text>
             <Text style={styles.valor}>{valor || "Não informado"}</Text>
         </View>
@@ -123,7 +128,7 @@ export default function SolicitacaoDeRetorno({
     telefone,
     especialidade,
     medico,
-    local,
+    dataDaUltimaConsulta,
     opcaoDeRetorno,
     dataEmissao
 }: SolicitacaoDeRetornoProps) {
@@ -146,42 +151,52 @@ export default function SolicitacaoDeRetorno({
                 <Campo
                     nome="Nome do paciente"
                     valor={nomePaciente}
+                    width="74%"
                 />
 
                 <Campo
                     nome="Data de nascimento"
                     valor={formatarData(dataDeNascimento)}
+                    width="72%"
                 />
 
                 <Campo
                     nome="Endereço"
                     valor={endereco}
+                    width="86%"
                 />
 
                 <Campo
                     nome="Telefone"
                     valor={telefone}
+                    width="87%"
                 />
 
                 <Campo
                     nome="Especialidade"
                     valor={especialidade}
+                    width="80%"
                 />
 
                 <Campo
                     nome="Médico"
                     valor={medico}
+                    width="89%"
+                />
+                <Campo
+                    nome="Data da última consulta"
+                    valor={dataDaUltimaConsulta}
+                    width="66%"
                 />
 
                 <Campo
                     nome="Opção de retorno"
                     valor={opcaoDeRetorno.replaceAll('_', ' ').toLowerCase()}
+                    width="74.5%"
                 />
-
                 <Text style={styles.dataEmissao}>
                     Data de emissão: {dataEmissao}
                 </Text>
-
             </Page>
         </Document>
     )

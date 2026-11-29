@@ -15,6 +15,7 @@ interface ProtocoloHospitalDoOlhoProps {
     horaDoAgendamento: string
     enderecoDoPaciente: string
     agenteComunitario: string
+    motivoDoRetorno: string
 }
 
 const ETIQUETAS_POR_FOLHA = 4
@@ -38,7 +39,7 @@ const styles = StyleSheet.create({
 
     etiqueta: {
         width: "100%",
-        height: 200,
+        height: 240,
         paddingVertical: 10,
         paddingHorizontal: 14,
         position: "relative",
@@ -111,6 +112,7 @@ function Etiqueta({
     horaDoAgendamento,
     enderecoDoPaciente,
     agenteComunitario,
+    motivoDoRetorno
 }: Omit<ProtocoloHospitalDoOlhoProps, "quantidade">) {
 
     const desativarHifenizacao = (palavra: string) => [palavra]
@@ -140,6 +142,12 @@ function Etiqueta({
                 <Text style={styles.rotulo}>DN: </Text>
                 <Text style={styles.valor}>
                     {dataDeNascimentoDoPaciente || "NÃO INFORMADA"}
+                </Text>
+            </View>
+            <View style={styles.campo}>
+                <Text style={styles.rotulo}>Motivo do Retorno: </Text>
+                <Text style={styles.valor}>
+                    {motivoDoRetorno || "NÃO INFORMADA"}
                 </Text>
             </View>
 
@@ -186,6 +194,7 @@ export default function ProtocoloHospitalDoOlho({
     horaDoAgendamento,
     enderecoDoPaciente,
     agenteComunitario,
+    motivoDoRetorno
 }: ProtocoloHospitalDoOlhoProps) {
 
     const total = Math.max(0, Math.floor(quantidade))
@@ -232,6 +241,7 @@ export default function ProtocoloHospitalDoOlho({
                                             horaDoAgendamento={horaDoAgendamento}
                                             enderecoDoPaciente={enderecoDoPaciente}
                                             agenteComunitario={agenteComunitario}
+                                            motivoDoRetorno={motivoDoRetorno}
                                         />
                                     </View>
                                 )
