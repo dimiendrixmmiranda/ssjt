@@ -599,12 +599,25 @@ model PacienteDoProtocoloDeExame {
 
   tiposDeExames String[] @default([])
 
-  agenteComunitario String?
-
+  agenteComunitarioId Int?
+  agenteComunitario AgenteComunitario? @relation(fields: [agenteComunitarioId],references: [id],onDelete: SetNull)
   recebido Boolean @default(false)
 
   criadoEm DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
   @@index([protocoloDeExameId])
+}
+
+model AgenteComunitario {
+  id Int @id @default(autoincrement())
+
+  nome String
+
+  pacientesDoProtocolo PacienteDoProtocoloDeExame[]
+
+  criadoEm DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([nome])
 }

@@ -104,6 +104,12 @@ export default function Template({ children }: TemplateProps) {
                                 <p>Protocolo de Exames</p>
                             </Link>
                         </li>
+                        <li>
+                            <Link href={'/dashboard/menu/agentes-comunitarios'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/agentes-comunitarios' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
+                                <SiModelcontextprotocol />
+                                <p>Agentes Comunitários</p>
+                            </Link>
+                        </li>
                     </ul>
                     <div className="mt-auto grid grid-cols-5 gap-2 w-auto">
                         <BotaoDeAcao classe="bg-amber-600 hover:text-amber-600 hover:bg-white" icone={<FaRegBell />} />

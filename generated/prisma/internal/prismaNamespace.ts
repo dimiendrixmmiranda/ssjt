@@ -410,7 +410,8 @@ export const ModelName = {
   Paciente: 'Paciente',
   Encaminhamento: 'Encaminhamento',
   ProtocoloDeExame: 'ProtocoloDeExame',
-  PacienteDoProtocoloDeExame: 'PacienteDoProtocoloDeExame'
+  PacienteDoProtocoloDeExame: 'PacienteDoProtocoloDeExame',
+  AgenteComunitario: 'AgenteComunitario'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame"
+    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1466,6 +1467,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AgenteComunitario: {
+      payload: Prisma.$AgenteComunitarioPayload<ExtArgs>
+      fields: Prisma.AgenteComunitarioFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AgenteComunitarioFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AgenteComunitarioFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload>
+        }
+        findFirst: {
+          args: Prisma.AgenteComunitarioFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AgenteComunitarioFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload>
+        }
+        findMany: {
+          args: Prisma.AgenteComunitarioFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload>[]
+        }
+        create: {
+          args: Prisma.AgenteComunitarioCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload>
+        }
+        createMany: {
+          args: Prisma.AgenteComunitarioCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AgenteComunitarioCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload>[]
+        }
+        delete: {
+          args: Prisma.AgenteComunitarioDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload>
+        }
+        update: {
+          args: Prisma.AgenteComunitarioUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload>
+        }
+        deleteMany: {
+          args: Prisma.AgenteComunitarioDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AgenteComunitarioUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AgenteComunitarioUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload>[]
+        }
+        upsert: {
+          args: Prisma.AgenteComunitarioUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgenteComunitarioPayload>
+        }
+        aggregate: {
+          args: Prisma.AgenteComunitarioAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAgenteComunitario>
+        }
+        groupBy: {
+          args: Prisma.AgenteComunitarioGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AgenteComunitarioGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AgenteComunitarioCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AgenteComunitarioCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1773,13 +1848,23 @@ export const PacienteDoProtocoloDeExameScalarFieldEnum = {
   nomeDoPaciente: 'nomeDoPaciente',
   dataDeNascimento: 'dataDeNascimento',
   tiposDeExames: 'tiposDeExames',
-  agenteComunitario: 'agenteComunitario',
+  agenteComunitarioId: 'agenteComunitarioId',
   recebido: 'recebido',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm'
 } as const
 
 export type PacienteDoProtocoloDeExameScalarFieldEnum = (typeof PacienteDoProtocoloDeExameScalarFieldEnum)[keyof typeof PacienteDoProtocoloDeExameScalarFieldEnum]
+
+
+export const AgenteComunitarioScalarFieldEnum = {
+  id: 'id',
+  nome: 'nome',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type AgenteComunitarioScalarFieldEnum = (typeof AgenteComunitarioScalarFieldEnum)[keyof typeof AgenteComunitarioScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2375,6 +2460,7 @@ export type GlobalOmitConfig = {
   encaminhamento?: Prisma.EncaminhamentoOmit
   protocoloDeExame?: Prisma.ProtocoloDeExameOmit
   pacienteDoProtocoloDeExame?: Prisma.PacienteDoProtocoloDeExameOmit
+  agenteComunitario?: Prisma.AgenteComunitarioOmit
 }
 
 /* Types for Logging */
