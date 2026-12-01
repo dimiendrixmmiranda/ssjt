@@ -384,3 +384,236 @@ export const bloqueiosAgenda: BloqueioAgenda[] = [
         tipo: "PONTO_FACULTATIVO",
     },
 ];
+
+
+export const codigoDaCintilografia = [
+    // 1. Cardiovascular
+    {
+        nome: "Cintilografia de Coração com Gálio 67",
+        codigo: "032",
+        codigoDoSus: "02.08.01.001-7"
+    },
+    {
+        nome: "Cintilografia do Miocárdio para Avaliação da Perfusão em Situação de Estresse",
+        codigo: "825",
+        codigoDoSus: "02.08.01.002-5"
+    },
+    {
+        nome: "Cintilografia do Miocárdio para Avaliação da Perfusão em Situação de Repouso",
+        codigo: "000",
+        codigoDoSus: "02.08.01.003-3"
+    },
+    {
+        nome: "Linfondo Sentinela",
+        codigo: "000",
+        codigoDoSus: "04.16.02.024-0"
+    },
+    {
+        nome: "Cintilografia Sincronizada de Câmaras Cardíacas em Situação de Esforço",
+        codigo: "000",
+        codigoDoSus: "02.08.01.007-6"
+    },
+    {
+        nome: "Cintilografia Sincronizada de Câmaras Cardíacas em Situação de Repouso",
+        codigo: "000",
+        codigoDoSus: "02.08.01.008-4"
+    },
+
+    // 2. Digestivo
+    {
+        nome: "Cintilografia de Fígado e Baço",
+        codigo: "000",
+        codigoDoSus: "02.08.02.001-2"
+    },
+    {
+        nome: "Cintilografia de Fígado e Vias Biliares",
+        codigo: "000",
+        codigoDoSus: "02.08.02.002-0"
+    },
+    {
+        nome: "Cintilografia de Glândulas Salivares Com ou Sem Estímulo",
+        codigo: "000",
+        codigoDoSus: "02.08.02.003-9"
+    },
+    {
+        nome: "Cintilografia de Pâncreas",
+        codigo: "000",
+        codigoDoSus: "02.08.02.004-7"
+    },
+    {
+        nome: "Cintilografia para Estudo do Trânsito Esofágico (Líquido)",
+        codigo: "000",
+        codigoDoSus: "02.08.02.005-5"
+    },
+    {
+        nome: "Cintilografia para Estudo do Trânsito Esofágico (Semi-Sólido)",
+        codigo: "000",
+        codigoDoSus: "02.08.02.006-3"
+    },
+    {
+        nome: "Cintilografia para Estudo do Trânsito Gástrico",
+        codigo: "000",
+        codigoDoSus: "02.08.02.007-1"
+    },
+    {
+        nome: "Cintilografia para Pesquisa de Divertículo de Meckel",
+        codigo: "000",
+        codigoDoSus: "02.08.02.008-0"
+    },
+    {
+        nome: "Cintilografia para Pesquisa de Hemorragia Digestiva Ativa",
+        codigo: "000",
+        codigoDoSus: "02.08.02.009-8"
+    },
+    {
+        nome: "Cintilografia para Pesquisa de Hemorragia Digestiva Não Ativa",
+        codigo: "000",
+        codigoDoSus: "02.08.02.010-1"
+    },
+    {
+        nome: "Cintilografia para Pesquisa de Refluxo Gastro-Esofágico",
+        codigo: "000",
+        codigoDoSus: "02.08.02.011-0"
+    },
+
+    // 3. Endócrino
+    {
+        nome: "Cintilografia de Paratireóides",
+        codigo: "000",
+        codigoDoSus: "02.08.03.001-8"
+    },
+    {
+        nome: "Cintilografia de Tireóide Com ou Sem Captação",
+        codigo: "000",
+        codigoDoSus: "02.08.03.002-6"
+    },
+    {
+        nome: "Cintilografia de Tireóide com Teste de Supressão / Estímulo",
+        codigo: "000",
+        codigoDoSus: "02.08.03.003-4"
+    },
+    {
+        nome: "Cintilografia para Pesquisa de Corpo Inteiro",
+        codigo: "000",
+        codigoDoSus: "02.08.03.004-2"
+    },
+    {
+        nome: "Dose Terapêutica",
+        codigo: "000",
+        codigoDoSus: "02.08.03.003-4"
+    },
+
+    // 4. Geniturinário
+    {
+        nome: "Cintilografia de Testículo e Bolsa Escrotal",
+        codigo: "000",
+        codigoDoSus: "02.08.04.003-0"
+    },
+    {
+        nome: "Cintilografia para Pesquisa de Refluxo Vésico-Ureteral",
+        codigo: "000",
+        codigoDoSus: "02.08.04.004-8"
+    },
+    {
+        nome: "Cintilografia Renal (Qualitativa e/ou Quantitativa) DMSA",
+        codigo: "000",
+        codigoDoSus: "02.08.04.005-6"
+    },
+    {
+        nome: "Cistocintilografia Direta",
+        codigo: "000",
+        codigoDoSus: "02.08.04.006-4"
+    },
+    {
+        nome: "Cistocintilografia Indireta",
+        codigo: "000",
+        codigoDoSus: "02.08.04.007-2"
+    },
+    {
+        nome: "Estudo Renal Dinâmico Com ou Sem Estímulo DTPA",
+        codigo: "000",
+        codigoDoSus: "02.08.04.010-2"
+    },
+
+    // 5. Esquelético
+    {
+        nome: "Cintilografia de Articulações e/ou Extremidades e/ou Osso",
+        codigo: "000",
+        codigoDoSus: "02.08.05.001-9"
+    },
+    {
+        nome: "Cintilografia de Esqueleto (Corpo Inteiro)",
+        codigo: "000",
+        codigoDoSus: "02.08.05.002-7"
+    },
+    {
+        nome: "Cintilografia de Ossos Com ou Sem Fluxo Sanguíneo (Corpo Inteiro)",
+        codigo: "000",
+        codigoDoSus: "02.08.05.003-5"
+    },
+    {
+        nome: "Cintilografia de Segmento Ósseo com Gálio 67",
+        codigo: "000",
+        codigoDoSus: "02.08.05.004-3"
+    },
+
+    // 6. Nervoso
+    {
+        nome: "Cintilografia de Perfusão Cerebral com Tálio (SPECT)",
+        codigo: "000",
+        codigoDoSus: "02.08.06.001-4"
+    },
+
+    // 7. Respiratório
+    {
+        nome: "Cintilografia de Pulmão para Pesquisa de Aspiração",
+        codigo: "000",
+        codigoDoSus: "02.08.07.002-8"
+    },
+    {
+        nome: "Cintilografia de Pulmão por Inalação",
+        codigo: "000",
+        codigoDoSus: "02.08.07.003-6"
+    },
+    {
+        nome: "Cintilografia de Pulmão por Perfusão",
+        codigo: "000",
+        codigoDoSus: "02.08.07.004-4"
+    },
+
+    // 8. Hematológico
+    {
+        nome: "Linfondo Sentinela",
+        codigo: "000",
+        codigoDoSus: "02.08.08.004-0"
+    },
+    {
+        nome: "Linfocintilografia",
+        codigo: "000",
+        codigoDoSus: "02.08.08.004-0"
+    },
+
+    // 9. Outros Métodos Diagnósticos em Medicina Nuclear in vivo
+    {
+        nome: "Cintilografia de Glândula Lacrimal (Dacriocintilografia)",
+        codigo: "000",
+        codigoDoSus: "02.08.09.002-9"
+    },
+
+    // 12. Tratamentos por Medicina Nuclear in vivo
+    {
+        nome: "Tratamento de Dor Óssea com Samário 153",
+        codigo: "000",
+        codigoDoSus: "03.03.12.005-3"
+    },
+    {
+        nome: "Tratamento de Hipertireoidismo (Plummer - Até 30 mCi)",
+        codigo: "000",
+        codigoDoSus: "03.03.12.006-1"
+    },
+    {
+        nome: "Tratamento de Hipertireoidismo (Graves)",
+        codigo: "000",
+        codigoDoSus: "03.03.12.007-0"
+    }
+];

@@ -62,7 +62,7 @@ export default function InputSelect<T>({
                             setValor(opcaoSelecionada.valor);
                         }
                     }}
-                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-1 py-2 rounded-lg pl-8 text-lg transition-all duration-200 focus:outline-verde w-full h-[39px] capitalize"
+                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-1 py-2 rounded-lg pl-8 text-lg transition-all duration-200 focus:outline-verde w-full h-[39px] capitalize mt-1"
                 >
                     {opcoes.map((opcao) => (
                         <option

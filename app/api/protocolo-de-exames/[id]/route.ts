@@ -8,7 +8,11 @@ interface RouteParams {
         id: string
     }>
 }
-
+interface Params {
+    params: Promise<{
+        id: string
+    }>
+}
 export async function PATCH(
     request: NextRequest,
     { params }: RouteParams
@@ -135,6 +139,52 @@ export async function PATCH(
 
         return NextResponse.json(
             { erro: "Erro ao adicionar pacientes ao protocolo." },
+            { status: 500 }
+        )
+    }
+}
+
+
+export async function DELETE(
+    request: Request,
+    { params }: Params
+) {
+    try {
+        const { id } = await params
+
+        const protocoloId = Number(id)
+
+        if (!Number.isInteger(protocoloId) || protocoloId <= 0) {
+            return NextResponse.json(
+                { erro: "ID do protocolo inválido." },
+                { status: 400 }
+            )
+        }
+
+        const protocolo = await prisma.protocoloDeExame.findUnique({
+            where: { id: protocoloId }
+        })
+
+        if (!protocolo) {
+            return NextResponse.json(
+                { erro: "Protocolo não encontrado." },
+                { status: 404 }
+            )
+        }
+
+        await prisma.protocoloDeExame.delete({
+            where: { id: protocoloId }
+        })
+
+        return NextResponse.json({
+            mensagem: "Protocolo excluído com sucesso."
+        })
+
+    } catch (erro) {
+        console.error("Erro ao excluir protocolo:", erro)
+
+        return NextResponse.json(
+            { erro: "Não foi possível excluir o protocolo." },
             { status: 500 }
         )
     }

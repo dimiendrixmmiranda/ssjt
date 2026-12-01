@@ -29,14 +29,14 @@ export default function Template({ children }: TemplateProps) {
     }
 
     return (
-        <section className="lg:grid lg:grid-cols-[300px_1fr] min-h-screen">
-            <div className="w-full h-full flex flex-col font-oswald font-bold bg-white border-r-2 border-verde-escuro">
+        <section className="lg:grid lg:grid-cols-[300px_1fr] max-h-screen overflow-hidden">
+            <div className="w-full h-screen flex flex-col font-oswald font-bold bg-white border-r-2 border-verde-escuro overflow-hidden">
                 <div className="py-4">
                     <div className="relative w-full h-[180px]">
                         <Image alt="Logo do sistema SSJT" src={'/logo/logo-sistema-de-saude.png'} fill className="object-contain p-2" />
                     </div>
                 </div>
-                <div className="bg-verde h-full w-full p-4 flex flex-col gap-4">
+                <div className="bg-verde h-full w-full p-4 flex flex-col gap-4 overflow-y-scroll max-h-full">
                     <ul className="flex flex-col gap-2">
                         <li>
                             <Link href={'/dashboard'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>

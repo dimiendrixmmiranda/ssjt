@@ -12,6 +12,7 @@ import CabecalhoInstitucional from "../compartilhados/CabecalhoInstitucional"
 import InformacoesPaciente from "../compartilhados/InformacoesDoPaciente"
 import InformacoesDoSolicitante from "../compartilhados/InformacoesDoSolicitante"
 import DadosClinicos from "../compartilhados/DadosClinicos"
+import { codigoDaCintilografia } from "@/constants/dados"
 
 interface DocumentoRequisicaoProcedimentosProps {
     encaminhamento: any
@@ -161,12 +162,17 @@ const styles = StyleSheet.create({
 
     campoLinha: {
         flexDirection: "row",
-        alignItems: "flex-end",
-        marginBottom: 9,
+        alignItems: "flex-start",
+        borderWidth: 1,
+        borderStyle: "solid",
+        borderColor: "#000",
+        height: 31,
+        paddingLeft: 5
     },
 
     campoLabel: {
-        fontSize: 9,
+        fontSize: 8,
+        textTransform: 'uppercase'
     },
 
     linhaPreenchimento: {
@@ -266,7 +272,6 @@ function Campo({ label, width }: { label: string; width?: string }) {
     return (
         <View style={[styles.campoLinha, width ? { width } : { flex: 1 }]}>
             <Text style={styles.campoLabel}>{label}</Text>
-            <View style={styles.linhaPreenchimento} />
         </View>
     )
 }
@@ -316,6 +321,17 @@ export default function DocumentoRequisicaoProcedimentos({
 
     const ehRessonancia =
         encaminhamento?.procedimento?.codigo === "228"
+    const ehCintilografia =
+        encaminhamento?.procedimento?.codigo === "825" ||
+        encaminhamento?.procedimento?.codigo === "032"
+
+    console.log(encaminhamento.procedimento.codigo)
+
+    const procedimentoCintilografia = codigoDaCintilografia.find((item) =>
+        item.codigoDoSus === encaminhamento?.procedimento?.codigo ||
+        item.nome === encaminhamento?.procedimento?.nome ||
+        (item.codigo !== "000" && item.codigo === encaminhamento?.procedimento?.codigo)
+    );
 
     return (
         <Document>
@@ -437,13 +453,268 @@ export default function DocumentoRequisicaoProcedimentos({
 
             </Page>
 
+            {/* LAUDO MÉDICO PARA PROCEDIMENTOS DE ALTA COMPLEXIDADE - APAC */}
+            {ehCintilografia && (
+                <Page size="A4" orientation="portrait" style={styles.pagina}>
+
+                    {/* CABEÇALHO */}
+                    <View style={{
+                        flexDirection: "row",
+                        borderWidth: 1,
+                        borderColor: "#000",
+                        minHeight: 65,
+                        alignItems: "center",
+                        padding: 8,
+                    }}>
+                        <View style={{
+                            width: 55,
+                            height: 45,
+                            borderWidth: 1,
+                            borderColor: "#000",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}>
+                            <Text style={{ fontSize: 9, fontWeight: "bold" }}>SUS</Text>
+                            <Text style={{ fontSize: 7, fontWeight: "bold", textAlign: 'center', marginTop: 5 }}>Estado do Paraná</Text>
+                        </View>
+                        <View style={{
+                            width: 55,
+                            height: 45,
+                            borderWidth: 1,
+                            borderColor: "#000",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}>
+                            <Text style={{ fontSize: 9, fontWeight: "bold", textAlign: 'center' }}>Ministério da Saúde</Text>
+                        </View>
+
+                        <View style={{
+                            flex: 1,
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}>
+                            <Text style={{
+                                fontSize: 12,
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                borderWidth: 1,
+                                borderColor: "#000",
+                                padding: 10,
+                                paddingLeft: 40,
+                                paddingRight: 40,
+                            }}>
+                                LAUDO MÉDICO PARA PROCEDIMENTOS DE ALTA COMPLEXIDADE APAC
+                            </Text>
+                        </View>
+                    </View>
+
+                    {/* IDENTIFICAÇÃO DO ESTABELECIMENTO SOLICITANTE */}
+                    <View style={{ borderWidth: 1, borderTopWidth: 0, borderColor: "#000" }}>
+                        <View style={{ backgroundColor: "#222", padding: 2 }}>
+                            <Text style={{ color: "#FFF", fontSize: 9, fontWeight: "bold", textAlign: 'center' }}>
+                                IDENTIFICAÇÃO DO ESTABELECIMENTO DE SAÚDE (SOLICITANTE)
+                            </Text>
+                        </View>
+                        <View style={{ flexDirection: "row" }}>
+                            <Campo label="1 - NOME DO ESTABELECIMENTO DE SAÚDE SOLICITANTE:" width="50%" />
+                            <Campo label="2 - CNES:" width="50%" />
+                        </View>
+                    </View>
+
+                    {/* IDENTIFICAÇÃO DO PACIENTE */}
+                    <View style={{ borderWidth: 1, borderTopWidth: 0, borderColor: "#000" }}>
+                        <View style={{ backgroundColor: "#222", padding: 2 }}>
+                            <Text style={{ color: "#FFF", fontSize: 9, fontWeight: "bold", textAlign: 'center' }}>
+                                IDENTIFICAÇÃO DO PACIENTE
+                            </Text>
+                        </View>
+                        <View style={{ flexDirection: 'column', gap: 0 }}>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Nome completo do paciente:" width="50%" />
+                                <Campo label="Nº do prontuário:" width="50%" />
+                            </View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Cartão Nacional de Saúde (CNS):" width="40%" />
+                                <Campo label="Data de nascimento:" width="30%" />
+                                <Campo label="Sexo:" width="15%" />
+                                <Campo label="Raça/Cor:" width="15%" />
+                            </View>
+
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Nome da mãe:" width="50%" />
+                                <Campo label="Nome da pai:" width="50%" />
+                            </View>
+
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Nome do responsável:" width="50%" />
+                                <Campo label="Telefone de contato:" width="50%" />
+                            </View>
+
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Endereço:" width="50%" />
+                                <Campo label="" />
+                            </View>
+
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Município de residência:" width="40%" />
+                                <Campo label="COD. IBGE MUNICIPIO" width="25%" />
+                                <Campo label="UF:" width="10%" />
+                                <Campo label="CEP:" width="25%" />
+                            </View>
+                        </View>
+                    </View>
+
+                    {/* PROCEDIMENTO SOLICITADO */}
+                    <View style={{ borderWidth: 1, borderTopWidth: 0, borderColor: "#000" }}>
+                        <View style={{ backgroundColor: "#222", padding: 2 }}>
+                            <Text style={{ color: "#FFF", fontSize: 9, fontWeight: "bold", textAlign: 'center' }}>
+                                PROCEDIMENTO SOLICITADO
+                            </Text>
+                        </View>
+                        <View>
+                            <View style={{ flexDirection: "row", position: 'relative' }}>
+                                <Campo label="Código do procedimento:" width="32%" />
+                                <Campo label="Nome do procedimento:" />
+                                <Campo label="Quantidade:" width="15%" />
+                                
+                                {ehCintilografia && procedimentoCintilografia && (
+                                    <View style={{
+                                        position: "absolute",
+                                        top: 12.5,
+                                        left: 10,
+                                        zIndex: 10,
+                                        fontWeight: 'bold'
+                                    }}>
+                                        <Text style={{ fontSize: 11 }}>
+                                            {procedimentoCintilografia.codigoDoSus}
+                                        </Text>
+                                    </View>
+                                )}
+                                {ehCintilografia && procedimentoCintilografia && (
+                                    <View style={{
+                                        position: "absolute",
+                                        top: 10.5,
+                                        left: 180,
+                                        zIndex: 10,
+                                        fontWeight: 'bold',
+                                        width: '260px'
+                                    }}>
+                                        <Text style={{ fontSize: 9 }}>
+                                            {procedimentoCintilografia.nome}
+                                        </Text>
+                                    </View>
+                                )}
+
+                            </View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Código do procedimento:" width="32%" />
+                                <Campo label="Nome do procedimento:" />
+                                <Campo label="Quantidade:" width="15%" />
+                            </View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Código do procedimento:" width="32%" />
+                                <Campo label="Nome do procedimento:" />
+                                <Campo label="Quantidade:" width="15%" />
+                            </View>
+                        </View>
+                    </View>
+
+                    {/* JUSTIFICATIVA DO PROCEDIMENTO */}
+                    <View style={{ borderWidth: 1, borderTopWidth: 0, borderColor: "#000" }}>
+                        <View style={{ backgroundColor: "#222", padding: 2 }}>
+                            <Text style={{ color: "#FFF", fontSize: 9, fontWeight: "bold", textAlign: 'center' }}>
+                                JUSTIFICATIVA DO PROCEDIMENTO
+                            </Text>
+                        </View>
+
+                        <View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Descrição de Diagnóstico" width="50%" />
+                                <Campo label="" width="50%" />
+                            </View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Resumo da Anamnese e Exame Físico" width="50%" />
+                                <Campo label="" width="50%" />
+                            </View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Exames Complementares Realizados" width="50%" />
+                                <Campo label="" width="50%" />
+                            </View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Justificativa do Procedimento" width="50%" />
+                                <Campo label="" width="50%" />
+                            </View>
+                        </View>
+                    </View>
+
+                    {/* SOLICITAÇÃO */}
+                    <View style={{ borderWidth: 1, borderTopWidth: 0, borderColor: "#000" }}>
+                        <View style={{ backgroundColor: "#222" }}>
+                            <Text style={{ color: "#FFF", fontSize: 9, fontWeight: "bold", textAlign: 'center' }}>
+                                SOLICITAÇÃO
+                            </Text>
+                        </View>
+
+                        <View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Nome do Profissional Solicitante" width="50%" />
+                                <Campo label="Data da Solicitação" width="50%" />
+                            </View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Documento: ( ) CNS   ( ) CPF   Número do documento (CNS/CPF)" width="50%" />
+                                <Campo label="Assinatura e Carimbo" width="50%" />
+                            </View>
+                        </View>
+                    </View>
+
+                    {/* AUTORIZAÇÃO */}
+                    <View style={{ borderWidth: 1, borderTopWidth: 0, borderColor: "#000" }}>
+                        <View style={{ backgroundColor: "#222" }}>
+                            <Text style={{ color: "#FFF", fontSize: 9, fontWeight: "bold", textAlign: 'center' }}>
+                                AUTORIZAÇÃO
+                            </Text>
+                        </View>
+
+                        <View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Nome do Profissional Autorizador" width="50%" />
+                                <Campo label="COD ORGÃO EMISSOR NUMERO AUTORIZAÇÃO (APAC)" width="50%" />
+                            </View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="Documento: ( ) CNS   ( ) CPF   Número do documento (CNS/CPF)" width="50%" />
+                                <Campo label="" width="50%" />
+                            </View>
+                            <View style={{ flexDirection: "row" }}>
+                                <Campo label="DATA DA AUTORIZAÇÃO" width="50%" />
+                                <Campo label="ASSINATURA E CARIMBO    PERIODO DE VALIDADE DA APAC" width="50%" />
+                            </View>
+                        </View>
+                    </View>
+
+                    {/* ESTABELECIMENTO EXECUTANTE */}
+                    <View style={{ borderWidth: 1, borderTopWidth: 0, borderColor: "#000" }}>
+                        <View style={{ backgroundColor: "#222" }}>
+                            <Text style={{ color: "#FFF", fontSize: 9, fontWeight: "bold", textAlign: 'center' }}>
+                                IDENTIFICAÇÃO DO ESTABELECIMENTO DE SAÚDE (EXECUTANTE)
+                            </Text>
+                        </View>
+
+                        <View style={{ flexDirection: "row" }}>
+                            <Campo label="NOME DO ESTABELECIMENTO DE SAÚDE EXECUTANTE" width="50%" />
+                            <Campo label="CNES" width="50%" />
+                        </View>
+                    </View>
+
+                </Page>
+            )}
+
             {/* PÁGINA 2 - FORMULÁRIO DE SOLICITAÇÃO */}
-            {ehRessonancia && (
+            {(ehCintilografia || ehRessonancia) && (
                 <Page size="A4" orientation="portrait" style={styles.pagina}>
                     <View style={styles.cabecalhoFormulario}>
                         <View>
                             <Text style={{ fontSize: 13, fontWeight: "bold" }}>
-                                FORMULÁRIO DE SOLICITAÇÃO DE EXAME DE RESSONÂNCIA
+                                FORMULÁRIO DE SOLICITAÇÃO DE EXAME DE {ehCintilografia ? "CINTILOGRAFIA" : "RESSONÂNCIA"}
                             </Text>
                             <Text style={styles.textoPequeno}>
                                 PREENCHER COM LETRA LEGÍVEL
@@ -465,67 +736,73 @@ export default function DocumentoRequisicaoProcedimentos({
                         <Text style={[styles.tituloSecao, { marginBottom: 24 }]}>
                             1 - DADOS DO PACIENTE (Preenchimento obrigatório)
                         </Text>
+                        <View style={{ flexDirection: "row", alignItems: "flex-end", width: "100%", fontWeight: 'bold' }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Nome:</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 1, borderBottomColor: "#000" }} />
+                        </View>
 
-                        <Campo label="Nome:" />
-                        <View style={styles.linhaOpcoes}>
-                            <Campo label="Idade:" width="25%" />
-                            <Text style={styles.textoNormal}>anos</Text>
+                        <View style={{ flexDirection: "row", alignItems: "flex-end", width: "100%", marginTop: 7, fontWeight: 'bold' }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Idade:</Text>
+                            <View style={{ width: "10%", borderBottomWidth: 1, borderBottomColor: "#000" }} />
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>anos:</Text>
                             <Text style={{ marginHorizontal: 15, fontSize: 9 }}>/</Text>
                             <Text style={styles.textoNormal}>Sexo:</Text>
                             <Opcao texto="Feminino" />
                             <Opcao texto="Masculino" />
                         </View>
 
-                        <View style={styles.linhaOpcoes}>
-                            <Campo label="Endereço:" width="60%" />
-                            <Campo label="N.º:" width="12%" />
-                            <Campo label="Bairro:" />
+                        <View style={{ flexDirection: "row", alignItems: "flex-end", width: "100%", marginTop: 7, fontWeight: 'bold' }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Endereço:</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 1, borderBottomColor: "#000" }} />
+                            <Text style={styles.textoNormal}>Nº:</Text>
+                            <View style={{ width: "10%", borderBottomWidth: 1, borderBottomColor: "#000" }} />
+                            <Text style={styles.textoNormal}>Bairro:</Text>
+                            <View style={{ width: "20%", borderBottomWidth: 1, borderBottomColor: "#000" }} />
                         </View>
-                        <Text style={styles.textoNormal}>
-                            Município: JOAQUIM TÁVORA - PARANÁ
-                        </Text>
 
-                        <View style={{ marginTop: 16 }}>
-                            <Campo label="Telefone:" />
+                        <View style={{ flexDirection: "row", alignItems: "flex-end", width: "100%", marginTop: 7, fontWeight: 'bold' }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Município: JOAQUIM TÁVORA - PARANÁ</Text>
+                        </View>
+                        <View style={{ flexDirection: "row", alignItems: "flex-end", width: "100%", marginTop: 7, fontWeight: 'bold' }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Telefone: ({"    "}) _______________________  ({"    "}) _______________________</Text>
                         </View>
                     </View>
 
-                    <View style={styles.secao}>
+                    <View style={[styles.secao, { marginTop: 40 }]}>
                         <Text style={styles.tituloSecao}>
                             2 - DADOS DO MÉDICO ASSISTENTE DA REDE PÚBLICA (Preenchimento obrigatório)
                         </Text>
 
-                        <View >
-                            <View style={styles.linhaOpcoes}>
-                                <Campo label="Nome:" />
-                                <Campo label="CRM/PR:" />
-                            </View>
-                            <View style={styles.linhaOpcoes}>
-                                <Campo label="Especialidade:" />
-                                <Campo label="Telefone:" />
-                            </View>
+                        <View style={{ flexDirection: "row", alignItems: "flex-end", width: "100%", marginTop: 7, fontWeight: 'bold' }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Nome:</Text>
+                            <View style={{ flex: 1, width: "10%", borderBottomWidth: 1, borderBottomColor: "#000" }} />
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>CRM/PR:</Text>
+                            <View style={{ width: "20%", borderBottomWidth: 1, borderBottomColor: "#000" }} />
+                        </View>
+                        <View style={{ flexDirection: "row", alignItems: "flex-end", width: "100%", marginTop: 7, fontWeight: 'bold' }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Especialidade:</Text>
+                            <View style={{ flex: 1, width: "10%", borderBottomWidth: 1, borderBottomColor: "#000" }} />
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Telefone: ({"    "})_____________________________</Text>
                         </View>
                     </View>
 
-                    <View style={{ flexDirection: "row", alignItems: "center" }}>
+                    <View style={{ flexDirection: "row", alignItems: "center", marginTop: 40 }}>
                         <Text style={styles.tituloSecao}>
                             3 - DIAGNÓSTICO
                         </Text>
 
-                        <View style={[styles.linhaOpcoes, { marginLeft: 12, marginBottom: 24 }]}>
+                        <View style={[styles.linhaOpcoes, { marginLeft: 12, marginBottom: 10 }]}>
                             <Opcao texto="Provisório" />
                             <Opcao texto="Definitivo" />
                         </View>
                     </View>
 
-                    <View style={styles.secao}>
-                        <Text style={styles.tituloSecao}>
-                            4 - EXAME SOLICITADO:
-                        </Text>
-                        <View style={[styles.linhaLonga]} />
+                    <View style={{ flexDirection: "row", alignItems: "center", marginTop: 30 }}>
+                        <Text style={{ fontSize: 10, fontWeight: 'bold', marginRight: 5 }}>4 - EXAME SOLICITADO:</Text>
+                        <View style={{ flex: 1, width: "10%", borderBottomWidth: 1, borderBottomColor: "#000", marginBottom: -8 }} />
                     </View>
 
-                    <View style={styles.secao}>
+                    <View style={[styles.secao, { marginTop: 40 }]}>
                         <Text style={styles.tituloSecao}>
                             5 - JUSTIFICATIVA TÉCNICA (Preenchimento obrigatório)
                         </Text>
@@ -584,42 +861,62 @@ export default function DocumentoRequisicaoProcedimentos({
             )}
 
             {/* PÁGINA 3 - QUESTIONÁRIO PARTE 1 */}
-            {ehRessonancia && (
+            {(ehCintilografia || ehRessonancia) && (
                 <Page size="A4" orientation="portrait" style={styles.pagina}>
 
                     <View style={{
                         borderWidth: 0.8,
                         borderColor: "#777",
-                        padding: 10,
                         marginBottom: 12,
                     }}>
-                        <Text style={styles.titulo}>
-                            QUESTIONÁRIO PARA REALIZAÇÃO DE EXAME DE RESSONÂNCIA
+                        <Text style={[styles.titulo, { marginTop: 20 }]}>
+                            QUESTIONÁRIO PARA REALIZAÇÃO DE EXAME DE {ehCintilografia ? "CINTILOGRAFIA" : "RESSONÂNCIA"}
                         </Text>
                         <Text style={{ marginTop: 10 }} />
-                        <Campo label="Nome do paciente:" />
 
-                        <View style={styles.linhaOpcoes}>
-                            <Campo label="Idade:" width="25%" />
-                            <Campo label="Peso:" width="30%" />
-                            <Campo label="Registro de Atendimento (RA):" />
+                        <View style={{ flexDirection: "row", alignItems: "flex-end", width: "100%", fontWeight: 'bold', borderWidth: 1, borderColor: "#000", padding: 4, paddingVertical: 20 }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Nome do Paciente:</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 1, borderBottomColor: "#000" }} />
                         </View>
 
-                        <View style={styles.linhaOpcoes}>
-                            <Opcao texto="Pac Externo" />
-                            <Opcao texto="Pac Internado" />
-                            <Opcao texto="Pac P.S" />
-                            <Opcao texto="Outros" />
+                        <View style={{ flexDirection: "row", alignItems: "flex-end", width: "100%", fontWeight: 'bold', borderWidth: 1, borderColor: "#000", padding: 4, paddingVertical: 20 }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Idade:</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 1, borderBottomColor: "#000" }} />
+                            <Text style={{ marginHorizontal: 15, fontSize: 9 }}>/</Text>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Peso:</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 1, borderBottomColor: "#000" }} />
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Kg./</Text>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Registro de Atendimento (RA):</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 1, borderBottomColor: "#000" }} />
                         </View>
-                        <Text style={{ marginTop: 10 }} />
-                        <View style={styles.secao}>
-                            <View style={styles.linhaOpcoes}>
-                                <Campo label="Ressonância de:" width="40%" />
-                                <Campo label="C.S:" width="30%" />
-                                <Campo label="Kaiser:" width="30%" />
+
+                        <View style={{
+                            flexDirection: "column",
+                            width: "100%",
+                            fontWeight: "bold",
+                            borderWidth: 1,
+                            borderColor: "#000",
+                            padding: 4,
+                            paddingVertical: 20
+                        }}>
+                            <View style={{ flexDirection: "row", alignItems: "center" }}>
+                                <Opcao texto="Pac Externo" />
+                                <Opcao texto="Pac Internado" />
+                                <Opcao texto="Pac P.S" />
+                                <Opcao texto="Outros" />
+                            </View>
+
+                            <View style={{ flexDirection: "row", alignItems: "flex-end", width: "100%", marginTop: 15 }}>
+                                <Text style={{ fontSize: 9, marginRight: 5 }}>Ressonância de:</Text>
+                                <View style={{ flex: 1, borderBottomWidth: 1, borderBottomColor: "#000" }} />
+
+                                <Text style={{ fontSize: 9, marginHorizontal: 5 }}>C.S</Text>
+                                <View style={{ flex: 1, borderBottomWidth: 1, borderBottomColor: "#000" }} />
+
+                                <Text style={{ fontSize: 9, marginHorizontal: 5 }}>Kaiser</Text>
+                                <View style={{ flex: 1, borderBottomWidth: 1, borderBottomColor: "#000" }} />
                             </View>
                         </View>
-
                     </View>
 
                     <View style={styles.linhaOpcoes}>
@@ -662,11 +959,8 @@ export default function DocumentoRequisicaoProcedimentos({
                 </Page>
             )}
 
-            {/* ================================================= */}
             {/* PÁGINA 4 - QUESTIONÁRIO PARTE 2 */}
-            {/* ================================================= */}
-
-            {ehRessonancia && (
+            {(ehCintilografia || ehRessonancia) && (
                 <Page size="A4" orientation="portrait" style={styles.pagina}>
 
                     <View style={styles.bordaSecao}>
@@ -677,10 +971,14 @@ export default function DocumentoRequisicaoProcedimentos({
                         <View style={styles.linhaOpcoes}>
                             <Opcao texto="Não" />
                             <Opcao texto="Sim" />
-                            <Campo label="Qual(is) cirurgia(s)?" />
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Qual(is) cirurgia(s)?</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 0.8, borderBottomColor: "#000", marginBottom: -10 }} />
                         </View>
 
-                        <Campo label="Há quanto tempo?" />
+                        <View style={{ flexDirection: "row", alignItems: "flex-end", marginTop: 8 }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Há quanto tempo?</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 0.8, borderBottomColor: "#000" }} />
+                        </View>
                     </View>
 
                     <View style={styles.bordaSecao}>
@@ -692,42 +990,50 @@ export default function DocumentoRequisicaoProcedimentos({
                             <Text style={styles.textoNormal}>Quimioterapia</Text>
                             <Opcao texto="Não" />
                             <Opcao texto="Sim" />
-                            <Campo label="Há quanto tempo?" />
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Há quanto tempo?</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 0.8, borderBottomColor: "#000" }} />
                         </View>
 
                         <View style={styles.linhaOpcoes}>
                             <Text style={styles.textoNormal}>Radioterapia</Text>
                             <Opcao texto="Não" />
                             <Opcao texto="Sim" />
-                            <Campo label="Há quanto tempo?" />
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Há quanto tempo?</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 0.8, borderBottomColor: "#000" }} />
                         </View>
-                        <View style={{ marginTop: 10 }} />
-                        <Campo label="Em que região do corpo?" />
+
+                        <View style={{ marginTop: 10, flexDirection: "row", alignItems: "flex-end" }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Em que região do corpo?</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 0.8, borderBottomColor: "#000" }} />
+                        </View>
                     </View>
 
                     <View style={styles.bordaSecao}>
                         <Text style={styles.tituloSecao}>
                             Apresenta algum tipo de deficiência:
                         </Text>
+
                         <View style={{ flexDirection: 'row' }}>
                             <View style={styles.linhaOpcoes}>
                                 <Opcao texto="Não" />
                                 <Opcao texto="Sim" />
                             </View>
-                            <Text style={[styles.textoNormal, { marginLeft: 24, marginRight: 24, marginTop: "auto", marginBottom: "auto" }]}>Se sim:</Text>
+
+                            <Text style={[styles.textoNormal, { marginLeft: 24, marginRight: 24, marginTop: "auto", marginBottom: "auto" }]}>
+                                Se sim:
+                            </Text>
+
                             <View style={{ flexDirection: 'column', gap: 8 }}>
                                 <Opcao texto="Fala" />
                                 <Opcao texto="Surdez" />
                                 <Opcao texto="Limitação física/idade" />
                             </View>
+
                             <View style={{ flexDirection: 'column', gap: 8 }}>
                                 <Opcao texto="Cegueira" />
                                 <Opcao texto="Confusão mental" />
                             </View>
-
                         </View>
-
-
                     </View>
 
                     <View style={{
@@ -769,19 +1075,28 @@ export default function DocumentoRequisicaoProcedimentos({
                         marginTop: 12,
                         gap: 12,
                     }}>
-                        <Campo label="Nome do técnico:" width="40%" />
-                        <Campo label="N.º de filmes utilizados:" width="30%" />
+                        <View style={{ flex: 1, flexDirection: "row", alignItems: "flex-end" }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>Nome do técnico:</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 0.8, borderBottomColor: "#000" }} />
+                        </View>
+
+                        <View style={{ width: "30%", flexDirection: "row", alignItems: "flex-end" }}>
+                            <Text style={{ fontSize: 9, marginRight: 5 }}>N.º de filmes utilizados:</Text>
+                            <View style={{ flex: 1, borderBottomWidth: 0.8, borderBottomColor: "#000" }} />
+                        </View>
                     </View>
+
                     <View style={{
                         flexDirection: "row",
                         borderWidth: 0.8,
                         borderColor: "#000",
                         padding: 10,
                         marginTop: 12,
-                        gap: 12,
                     }}>
-                        <Campo label="Nome que liberou o Exame:" />
+                        <Text style={{ fontSize: 9, marginRight: 5 }}>Nome que liberou o Exame:</Text>
+                        <View style={{ flex: 1, borderBottomWidth: 0.8, borderBottomColor: "#000" }} />
                     </View>
+
                     <View style={{
                         borderWidth: 0.8,
                         borderColor: "#777",
