@@ -110,10 +110,16 @@ export default function Page() {
         ...(prestadorSelecionado?.tipoDeAtendimento === "EXTERNO" ||
             prestadorSelecionado?.tipoDeAtendimento === "AMBOS"
             ? prestadorSelecionado?.local
-                ? [{
-                    valor: prestadorSelecionado.local.id,
-                    label: prestadorSelecionado.local.nome
-                }]
+                ? [
+                    {
+                        valor: '',
+                        label: "Selecione"
+                    },
+                    {
+                        valor: prestadorSelecionado.local.id,
+                        label: prestadorSelecionado.local.nome
+                    }
+                ]
                 : []
             : [])
     ]
