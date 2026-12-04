@@ -29,14 +29,14 @@ export default function Template({ children }: TemplateProps) {
     }
 
     return (
-        <section className="lg:grid lg:grid-cols-[300px_1fr] max-h-screen overflow-hidden">
+        <section className="h-screen overflow-hidden lg:grid lg:grid-cols-[300px_minmax(0,1fr)]">
             <div className="w-full h-screen flex flex-col font-oswald font-bold bg-white border-r-2 border-verde-escuro overflow-hidden">
                 <div className="py-4">
                     <div className="relative w-full h-[180px]">
                         <Image alt="Logo do sistema SSJT" src={'/logo/logo-sistema-de-saude.png'} fill className="object-contain p-2" />
                     </div>
                 </div>
-                <div className="bg-verde h-full w-full p-4 flex flex-col gap-4 overflow-y-scroll max-h-full">
+                <div className="bg-verde flex-1 min-h-0 w-full p-4 flex flex-col gap-4 overflow-y-auto">
                     <ul className="flex flex-col gap-2">
                         <li>
                             <Link href={'/dashboard'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
@@ -110,6 +110,12 @@ export default function Template({ children }: TemplateProps) {
                                 <p>Agentes Comunitários</p>
                             </Link>
                         </li>
+                        <li>
+                            <Link href={'/dashboard/menu/liberacao-raiox'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/liberacao-raiox' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
+                                <FaUserDoctor />
+                                <p>Liberação de Raio-X</p>
+                            </Link>
+                        </li>
                     </ul>
                     <div className="mt-auto grid grid-cols-5 gap-2 w-auto">
                         <BotaoDeAcao classe="bg-amber-600 hover:text-amber-600 hover:bg-white" icone={<FaRegBell />} />
@@ -129,7 +135,7 @@ export default function Template({ children }: TemplateProps) {
                         </div> */}
                 </div>
             </div>
-            <div className="min-w-0 w-full max-w-full">
+            <div className="min-w-0 min-h-0 w-full h-screen max-w-full overflow-y-auto">
                 {children}
             </div>
         </section>

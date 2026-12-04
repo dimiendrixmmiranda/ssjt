@@ -65,7 +65,8 @@ export const ModelName = {
   Encaminhamento: 'Encaminhamento',
   ProtocoloDeExame: 'ProtocoloDeExame',
   PacienteDoProtocoloDeExame: 'PacienteDoProtocoloDeExame',
-  AgenteComunitario: 'AgenteComunitario'
+  AgenteComunitario: 'AgenteComunitario',
+  LiberacaoDeRaioX: 'LiberacaoDeRaioX'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -369,6 +370,22 @@ export const AgenteComunitarioScalarFieldEnum = {
 } as const
 
 export type AgenteComunitarioScalarFieldEnum = (typeof AgenteComunitarioScalarFieldEnum)[keyof typeof AgenteComunitarioScalarFieldEnum]
+
+
+export const LiberacaoDeRaioXScalarFieldEnum = {
+  id: 'id',
+  nomePaciente: 'nomePaciente',
+  dataNascimento: 'dataNascimento',
+  tipoRaioX: 'tipoRaioX',
+  usuarioId: 'usuarioId',
+  medicoSolicitanteId: 'medicoSolicitanteId',
+  dataHora: 'dataHora',
+  ativo: 'ativo',
+  inativadoEm: 'inativadoEm',
+  inativadoPorId: 'inativadoPorId'
+} as const
+
+export type LiberacaoDeRaioXScalarFieldEnum = (typeof LiberacaoDeRaioXScalarFieldEnum)[keyof typeof LiberacaoDeRaioXScalarFieldEnum]
 
 
 export const SortOrder = {

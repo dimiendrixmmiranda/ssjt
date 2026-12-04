@@ -266,6 +266,8 @@ export type UsuarioWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Usuario"> | Date | string
   local?: Prisma.XOR<Prisma.LocalNullableScalarRelationFilter, Prisma.LocalWhereInput> | null
   agendamentosCriados?: Prisma.AgendamentoDePrestadorListRelationFilter
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXListRelationFilter
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXListRelationFilter
 }
 
 export type UsuarioOrderByWithRelationInput = {
@@ -282,6 +284,8 @@ export type UsuarioOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   local?: Prisma.LocalOrderByWithRelationInput
   agendamentosCriados?: Prisma.AgendamentoDePrestadorOrderByRelationAggregateInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXOrderByRelationAggregateInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXOrderByRelationAggregateInput
 }
 
 export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
@@ -301,6 +305,8 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Usuario"> | Date | string
   local?: Prisma.XOR<Prisma.LocalNullableScalarRelationFilter, Prisma.LocalWhereInput> | null
   agendamentosCriados?: Prisma.AgendamentoDePrestadorListRelationFilter
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXListRelationFilter
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXListRelationFilter
 }, "id" | "email">
 
 export type UsuarioOrderByWithAggregationInput = {
@@ -352,6 +358,8 @@ export type UsuarioCreateInput = {
   updatedAt?: Date | string
   local?: Prisma.LocalCreateNestedOneWithoutUsuariosInput
   agendamentosCriados?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutCriadoPorInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutUsuarioInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutInativadoPorInput
 }
 
 export type UsuarioUncheckedCreateInput = {
@@ -367,6 +375,8 @@ export type UsuarioUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   agendamentosCriados?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutCriadoPorInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutUsuarioInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutInativadoPorInput
 }
 
 export type UsuarioUpdateInput = {
@@ -382,6 +392,8 @@ export type UsuarioUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   local?: Prisma.LocalUpdateOneWithoutUsuariosNestedInput
   agendamentosCriados?: Prisma.AgendamentoDePrestadorUpdateManyWithoutCriadoPorNestedInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutUsuarioNestedInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUpdateManyWithoutInativadoPorNestedInput
 }
 
 export type UsuarioUncheckedUpdateInput = {
@@ -397,6 +409,8 @@ export type UsuarioUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   agendamentosCriados?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutCriadoPorNestedInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutUsuarioNestedInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutInativadoPorNestedInput
 }
 
 export type UsuarioCreateManyInput = {
@@ -505,6 +519,11 @@ export type UsuarioNullableScalarRelationFilter = {
   isNot?: Prisma.UsuarioWhereInput | null
 }
 
+export type UsuarioScalarRelationFilter = {
+  is?: Prisma.UsuarioWhereInput
+  isNot?: Prisma.UsuarioWhereInput
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -595,6 +614,36 @@ export type UsuarioUpdateOneWithoutAgendamentosCriadosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutAgendamentosCriadosInput, Prisma.UsuarioUpdateWithoutAgendamentosCriadosInput>, Prisma.UsuarioUncheckedUpdateWithoutAgendamentosCriadosInput>
 }
 
+export type UsuarioCreateNestedOneWithoutLiberacoesDeRaioXInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutLiberacoesDeRaioXInput, Prisma.UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutLiberacoesDeRaioXInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioCreateNestedOneWithoutLiberacoesDeRaioXInativadasInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutLiberacoesDeRaioXInativadasInput, Prisma.UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInativadasInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutLiberacoesDeRaioXInativadasInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneRequiredWithoutLiberacoesDeRaioXNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutLiberacoesDeRaioXInput, Prisma.UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutLiberacoesDeRaioXInput
+  upsert?: Prisma.UsuarioUpsertWithoutLiberacoesDeRaioXInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutLiberacoesDeRaioXInput, Prisma.UsuarioUpdateWithoutLiberacoesDeRaioXInput>, Prisma.UsuarioUncheckedUpdateWithoutLiberacoesDeRaioXInput>
+}
+
+export type UsuarioUpdateOneWithoutLiberacoesDeRaioXInativadasNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutLiberacoesDeRaioXInativadasInput, Prisma.UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInativadasInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutLiberacoesDeRaioXInativadasInput
+  upsert?: Prisma.UsuarioUpsertWithoutLiberacoesDeRaioXInativadasInput
+  disconnect?: Prisma.UsuarioWhereInput | boolean
+  delete?: Prisma.UsuarioWhereInput | boolean
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutLiberacoesDeRaioXInativadasInput, Prisma.UsuarioUpdateWithoutLiberacoesDeRaioXInativadasInput>, Prisma.UsuarioUncheckedUpdateWithoutLiberacoesDeRaioXInativadasInput>
+}
+
 export type UsuarioCreateWithoutLocalInput = {
   id?: string
   nome: string
@@ -607,6 +656,8 @@ export type UsuarioCreateWithoutLocalInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   agendamentosCriados?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutCriadoPorInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutUsuarioInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutInativadoPorInput
 }
 
 export type UsuarioUncheckedCreateWithoutLocalInput = {
@@ -621,6 +672,8 @@ export type UsuarioUncheckedCreateWithoutLocalInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   agendamentosCriados?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutCriadoPorInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutUsuarioInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutInativadoPorInput
 }
 
 export type UsuarioCreateOrConnectWithoutLocalInput = {
@@ -678,6 +731,8 @@ export type UsuarioCreateWithoutAgendamentosCriadosInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   local?: Prisma.LocalCreateNestedOneWithoutUsuariosInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutUsuarioInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutInativadoPorInput
 }
 
 export type UsuarioUncheckedCreateWithoutAgendamentosCriadosInput = {
@@ -692,6 +747,8 @@ export type UsuarioUncheckedCreateWithoutAgendamentosCriadosInput = {
   localId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutUsuarioInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutInativadoPorInput
 }
 
 export type UsuarioCreateOrConnectWithoutAgendamentosCriadosInput = {
@@ -722,6 +779,8 @@ export type UsuarioUpdateWithoutAgendamentosCriadosInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   local?: Prisma.LocalUpdateOneWithoutUsuariosNestedInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutUsuarioNestedInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUpdateManyWithoutInativadoPorNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutAgendamentosCriadosInput = {
@@ -736,6 +795,168 @@ export type UsuarioUncheckedUpdateWithoutAgendamentosCriadosInput = {
   localId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutUsuarioNestedInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutInativadoPorNestedInput
+}
+
+export type UsuarioCreateWithoutLiberacoesDeRaioXInput = {
+  id?: string
+  nome: string
+  email: string
+  imagem?: string | null
+  dataDeNascimento?: Date | string | null
+  ativo?: boolean
+  senhaHash: string
+  tipoDeConta?: $Enums.TipoDeConta
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  local?: Prisma.LocalCreateNestedOneWithoutUsuariosInput
+  agendamentosCriados?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutCriadoPorInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutInativadoPorInput
+}
+
+export type UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInput = {
+  id?: string
+  nome: string
+  email: string
+  imagem?: string | null
+  dataDeNascimento?: Date | string | null
+  ativo?: boolean
+  senhaHash: string
+  tipoDeConta?: $Enums.TipoDeConta
+  localId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  agendamentosCriados?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutCriadoPorInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutInativadoPorInput
+}
+
+export type UsuarioCreateOrConnectWithoutLiberacoesDeRaioXInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutLiberacoesDeRaioXInput, Prisma.UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInput>
+}
+
+export type UsuarioCreateWithoutLiberacoesDeRaioXInativadasInput = {
+  id?: string
+  nome: string
+  email: string
+  imagem?: string | null
+  dataDeNascimento?: Date | string | null
+  ativo?: boolean
+  senhaHash: string
+  tipoDeConta?: $Enums.TipoDeConta
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  local?: Prisma.LocalCreateNestedOneWithoutUsuariosInput
+  agendamentosCriados?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutCriadoPorInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInativadasInput = {
+  id?: string
+  nome: string
+  email: string
+  imagem?: string | null
+  dataDeNascimento?: Date | string | null
+  ativo?: boolean
+  senhaHash: string
+  tipoDeConta?: $Enums.TipoDeConta
+  localId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  agendamentosCriados?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutCriadoPorInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioCreateOrConnectWithoutLiberacoesDeRaioXInativadasInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutLiberacoesDeRaioXInativadasInput, Prisma.UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInativadasInput>
+}
+
+export type UsuarioUpsertWithoutLiberacoesDeRaioXInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutLiberacoesDeRaioXInput, Prisma.UsuarioUncheckedUpdateWithoutLiberacoesDeRaioXInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutLiberacoesDeRaioXInput, Prisma.UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutLiberacoesDeRaioXInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutLiberacoesDeRaioXInput, Prisma.UsuarioUncheckedUpdateWithoutLiberacoesDeRaioXInput>
+}
+
+export type UsuarioUpdateWithoutLiberacoesDeRaioXInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tipoDeConta?: Prisma.EnumTipoDeContaFieldUpdateOperationsInput | $Enums.TipoDeConta
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  local?: Prisma.LocalUpdateOneWithoutUsuariosNestedInput
+  agendamentosCriados?: Prisma.AgendamentoDePrestadorUpdateManyWithoutCriadoPorNestedInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUpdateManyWithoutInativadoPorNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutLiberacoesDeRaioXInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tipoDeConta?: Prisma.EnumTipoDeContaFieldUpdateOperationsInput | $Enums.TipoDeConta
+  localId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agendamentosCriados?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutCriadoPorNestedInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutInativadoPorNestedInput
+}
+
+export type UsuarioUpsertWithoutLiberacoesDeRaioXInativadasInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutLiberacoesDeRaioXInativadasInput, Prisma.UsuarioUncheckedUpdateWithoutLiberacoesDeRaioXInativadasInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutLiberacoesDeRaioXInativadasInput, Prisma.UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInativadasInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutLiberacoesDeRaioXInativadasInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutLiberacoesDeRaioXInativadasInput, Prisma.UsuarioUncheckedUpdateWithoutLiberacoesDeRaioXInativadasInput>
+}
+
+export type UsuarioUpdateWithoutLiberacoesDeRaioXInativadasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tipoDeConta?: Prisma.EnumTipoDeContaFieldUpdateOperationsInput | $Enums.TipoDeConta
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  local?: Prisma.LocalUpdateOneWithoutUsuariosNestedInput
+  agendamentosCriados?: Prisma.AgendamentoDePrestadorUpdateManyWithoutCriadoPorNestedInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutLiberacoesDeRaioXInativadasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tipoDeConta?: Prisma.EnumTipoDeContaFieldUpdateOperationsInput | $Enums.TipoDeConta
+  localId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agendamentosCriados?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutCriadoPorNestedInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateManyLocalInput = {
@@ -763,6 +984,8 @@ export type UsuarioUpdateWithoutLocalInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   agendamentosCriados?: Prisma.AgendamentoDePrestadorUpdateManyWithoutCriadoPorNestedInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutUsuarioNestedInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUpdateManyWithoutInativadoPorNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutLocalInput = {
@@ -777,6 +1000,8 @@ export type UsuarioUncheckedUpdateWithoutLocalInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   agendamentosCriados?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutCriadoPorNestedInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutUsuarioNestedInput
+  liberacoesDeRaioXInativadas?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutInativadoPorNestedInput
 }
 
 export type UsuarioUncheckedUpdateManyWithoutLocalInput = {
@@ -799,10 +1024,14 @@ export type UsuarioUncheckedUpdateManyWithoutLocalInput = {
 
 export type UsuarioCountOutputType = {
   agendamentosCriados: number
+  liberacoesDeRaioX: number
+  liberacoesDeRaioXInativadas: number
 }
 
 export type UsuarioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   agendamentosCriados?: boolean | UsuarioCountOutputTypeCountAgendamentosCriadosArgs
+  liberacoesDeRaioX?: boolean | UsuarioCountOutputTypeCountLiberacoesDeRaioXArgs
+  liberacoesDeRaioXInativadas?: boolean | UsuarioCountOutputTypeCountLiberacoesDeRaioXInativadasArgs
 }
 
 /**
@@ -822,6 +1051,20 @@ export type UsuarioCountOutputTypeCountAgendamentosCriadosArgs<ExtArgs extends r
   where?: Prisma.AgendamentoDePrestadorWhereInput
 }
 
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountLiberacoesDeRaioXArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LiberacaoDeRaioXWhereInput
+}
+
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountLiberacoesDeRaioXInativadasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LiberacaoDeRaioXWhereInput
+}
+
 
 export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -837,6 +1080,8 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   local?: boolean | Prisma.Usuario$localArgs<ExtArgs>
   agendamentosCriados?: boolean | Prisma.Usuario$agendamentosCriadosArgs<ExtArgs>
+  liberacoesDeRaioX?: boolean | Prisma.Usuario$liberacoesDeRaioXArgs<ExtArgs>
+  liberacoesDeRaioXInativadas?: boolean | Prisma.Usuario$liberacoesDeRaioXInativadasArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["usuario"]>
 
@@ -888,6 +1133,8 @@ export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   local?: boolean | Prisma.Usuario$localArgs<ExtArgs>
   agendamentosCriados?: boolean | Prisma.Usuario$agendamentosCriadosArgs<ExtArgs>
+  liberacoesDeRaioX?: boolean | Prisma.Usuario$liberacoesDeRaioXArgs<ExtArgs>
+  liberacoesDeRaioXInativadas?: boolean | Prisma.Usuario$liberacoesDeRaioXInativadasArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UsuarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -902,6 +1149,8 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     local: Prisma.$LocalPayload<ExtArgs> | null
     agendamentosCriados: Prisma.$AgendamentoDePrestadorPayload<ExtArgs>[]
+    liberacoesDeRaioX: Prisma.$LiberacaoDeRaioXPayload<ExtArgs>[]
+    liberacoesDeRaioXInativadas: Prisma.$LiberacaoDeRaioXPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1311,6 +1560,8 @@ export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   local<T extends Prisma.Usuario$localArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$localArgs<ExtArgs>>): Prisma.Prisma__LocalClient<runtime.Types.Result.GetResult<Prisma.$LocalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   agendamentosCriados<T extends Prisma.Usuario$agendamentosCriadosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$agendamentosCriadosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgendamentoDePrestadorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  liberacoesDeRaioX<T extends Prisma.Usuario$liberacoesDeRaioXArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$liberacoesDeRaioXArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiberacaoDeRaioXPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  liberacoesDeRaioXInativadas<T extends Prisma.Usuario$liberacoesDeRaioXInativadasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$liberacoesDeRaioXInativadasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiberacaoDeRaioXPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1792,6 +2043,54 @@ export type Usuario$agendamentosCriadosArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.AgendamentoDePrestadorScalarFieldEnum | Prisma.AgendamentoDePrestadorScalarFieldEnum[]
+}
+
+/**
+ * Usuario.liberacoesDeRaioX
+ */
+export type Usuario$liberacoesDeRaioXArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiberacaoDeRaioX
+   */
+  select?: Prisma.LiberacaoDeRaioXSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiberacaoDeRaioX
+   */
+  omit?: Prisma.LiberacaoDeRaioXOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiberacaoDeRaioXInclude<ExtArgs> | null
+  where?: Prisma.LiberacaoDeRaioXWhereInput
+  orderBy?: Prisma.LiberacaoDeRaioXOrderByWithRelationInput | Prisma.LiberacaoDeRaioXOrderByWithRelationInput[]
+  cursor?: Prisma.LiberacaoDeRaioXWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LiberacaoDeRaioXScalarFieldEnum | Prisma.LiberacaoDeRaioXScalarFieldEnum[]
+}
+
+/**
+ * Usuario.liberacoesDeRaioXInativadas
+ */
+export type Usuario$liberacoesDeRaioXInativadasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiberacaoDeRaioX
+   */
+  select?: Prisma.LiberacaoDeRaioXSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiberacaoDeRaioX
+   */
+  omit?: Prisma.LiberacaoDeRaioXOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiberacaoDeRaioXInclude<ExtArgs> | null
+  where?: Prisma.LiberacaoDeRaioXWhereInput
+  orderBy?: Prisma.LiberacaoDeRaioXOrderByWithRelationInput | Prisma.LiberacaoDeRaioXOrderByWithRelationInput[]
+  cursor?: Prisma.LiberacaoDeRaioXWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LiberacaoDeRaioXScalarFieldEnum | Prisma.LiberacaoDeRaioXScalarFieldEnum[]
 }
 
 /**

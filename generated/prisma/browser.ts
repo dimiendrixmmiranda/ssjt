@@ -92,3 +92,8 @@ export type PacienteDoProtocoloDeExame = Prisma.PacienteDoProtocoloDeExameModel
  * 
  */
 export type AgenteComunitario = Prisma.AgenteComunitarioModel
+/**
+ * Model LiberacaoDeRaioX
+ * 
+ */
+export type LiberacaoDeRaioX = Prisma.LiberacaoDeRaioXModel

@@ -218,6 +218,9 @@ model Usuario {
   localId Int?
   local   Local? @relation(fields: [localId], references: [id])
   agendamentosCriados AgendamentoDePrestador[]
+  
+  liberacoesDeRaioX LiberacaoDeRaioX[]
+  liberacoesDeRaioXInativadas LiberacaoDeRaioX[]@relation("UsuarioInativouLiberacaoRaioX")
 
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
@@ -353,6 +356,7 @@ model Prestador {
   encaminhamentosSolicitados Encaminhamento[]
   encaminhamentosExecutados Encaminhamento[] @relation("PrestadorExecutante")
   agendamentosDePrestadores AgendamentoDePrestador[]
+  liberacoesDeRaioX LiberacaoDeRaioX[]
 
   ativo     Boolean   @default(true)
   createdAt DateTime  @default(now())
@@ -620,4 +624,29 @@ model AgenteComunitario {
   atualizadoEm DateTime @updatedAt
 
   @@index([nome])
+}
+
+model LiberacaoDeRaioX {
+  id             Int      @id @default(autoincrement())
+  nomePaciente   String
+  dataNascimento DateTime @db.Date
+  tipoRaioX      String
+
+  usuarioId String
+  usuario   Usuario @relation(fields: [usuarioId], references: [id])
+
+  // Médico solicitante
+  medicoSolicitanteId Int?
+  medicoSolicitante Prestador? @relation(fields: [medicoSolicitanteId], references: [id])
+
+  dataHora DateTime @default(now())
+
+  ativo           Boolean   @default(true)
+  inativadoEm     DateTime?
+  inativadoPorId  String?
+  inativadoPor    Usuario?  @relation("UsuarioInativouLiberacaoRaioX",fields: [inativadoPorId],references: [id])
+
+  @@index([nomePaciente])
+  @@index([dataHora])
+  @@index([ativo])
 }

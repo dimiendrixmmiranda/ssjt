@@ -411,7 +411,8 @@ export const ModelName = {
   Encaminhamento: 'Encaminhamento',
   ProtocoloDeExame: 'ProtocoloDeExame',
   PacienteDoProtocoloDeExame: 'PacienteDoProtocoloDeExame',
-  AgenteComunitario: 'AgenteComunitario'
+  AgenteComunitario: 'AgenteComunitario',
+  LiberacaoDeRaioX: 'LiberacaoDeRaioX'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario"
+    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario" | "liberacaoDeRaioX"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1541,6 +1542,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LiberacaoDeRaioX: {
+      payload: Prisma.$LiberacaoDeRaioXPayload<ExtArgs>
+      fields: Prisma.LiberacaoDeRaioXFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LiberacaoDeRaioXFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LiberacaoDeRaioXFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload>
+        }
+        findFirst: {
+          args: Prisma.LiberacaoDeRaioXFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LiberacaoDeRaioXFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload>
+        }
+        findMany: {
+          args: Prisma.LiberacaoDeRaioXFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload>[]
+        }
+        create: {
+          args: Prisma.LiberacaoDeRaioXCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload>
+        }
+        createMany: {
+          args: Prisma.LiberacaoDeRaioXCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LiberacaoDeRaioXCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload>[]
+        }
+        delete: {
+          args: Prisma.LiberacaoDeRaioXDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload>
+        }
+        update: {
+          args: Prisma.LiberacaoDeRaioXUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload>
+        }
+        deleteMany: {
+          args: Prisma.LiberacaoDeRaioXDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LiberacaoDeRaioXUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LiberacaoDeRaioXUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload>[]
+        }
+        upsert: {
+          args: Prisma.LiberacaoDeRaioXUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiberacaoDeRaioXPayload>
+        }
+        aggregate: {
+          args: Prisma.LiberacaoDeRaioXAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLiberacaoDeRaioX>
+        }
+        groupBy: {
+          args: Prisma.LiberacaoDeRaioXGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LiberacaoDeRaioXGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LiberacaoDeRaioXCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LiberacaoDeRaioXCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1865,6 +1940,22 @@ export const AgenteComunitarioScalarFieldEnum = {
 } as const
 
 export type AgenteComunitarioScalarFieldEnum = (typeof AgenteComunitarioScalarFieldEnum)[keyof typeof AgenteComunitarioScalarFieldEnum]
+
+
+export const LiberacaoDeRaioXScalarFieldEnum = {
+  id: 'id',
+  nomePaciente: 'nomePaciente',
+  dataNascimento: 'dataNascimento',
+  tipoRaioX: 'tipoRaioX',
+  usuarioId: 'usuarioId',
+  medicoSolicitanteId: 'medicoSolicitanteId',
+  dataHora: 'dataHora',
+  ativo: 'ativo',
+  inativadoEm: 'inativadoEm',
+  inativadoPorId: 'inativadoPorId'
+} as const
+
+export type LiberacaoDeRaioXScalarFieldEnum = (typeof LiberacaoDeRaioXScalarFieldEnum)[keyof typeof LiberacaoDeRaioXScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2461,6 +2552,7 @@ export type GlobalOmitConfig = {
   protocoloDeExame?: Prisma.ProtocoloDeExameOmit
   pacienteDoProtocoloDeExame?: Prisma.PacienteDoProtocoloDeExameOmit
   agenteComunitario?: Prisma.AgenteComunitarioOmit
+  liberacaoDeRaioX?: Prisma.LiberacaoDeRaioXOmit
 }
 
 /* Types for Logging */

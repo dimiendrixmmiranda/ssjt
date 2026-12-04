@@ -18,6 +18,8 @@ interface SolicitacaoDeRetornoProps {
     dataDaUltimaConsulta: string
     opcaoDeRetorno: string
     dataEmissao: string
+    cpf: string
+    agenteComunitario: string
 }
 
 const styles = StyleSheet.create({
@@ -95,20 +97,44 @@ const styles = StyleSheet.create({
 function Campo({
     nome,
     valor,
-    width,
+    width = "100%",
 }: {
-    nome: string
-    valor: string,
-    width: string,
+    nome: string;
+    valor: string;
+    width?: string;
 }) {
     return (
-        <View style={styles.campo}>
-            <Text style={{ position: 'absolute', bottom: 5, right: 0, width: `${width}`, height: 2, backgroundColor: 'black' }} />
-            <Text style={{ position: 'absolute', bottom: 5, right: 0, width: `${width}`, height: 2, backgroundColor: 'black' }} />
-            <Text style={styles.rotulo}>{nome}:</Text>
-            <Text style={styles.valor}>{valor || "Não informado"}</Text>
+        <View
+            style={{
+                width,
+                flexDirection: "row",
+                alignItems: "flex-end",
+                borderBottomWidth: 1,
+                borderBottomColor: "#000",
+                paddingBottom: 3,
+                marginBottom: 8,
+                gap: 4,
+            }}
+        >
+            <Text
+                style={{
+                    fontSize: 14,
+                    fontWeight: "bold",
+                }}
+            >
+                {nome}:
+            </Text>
+
+            <Text
+                style={{
+                    fontSize: 14,
+                    flex: 1,
+                }}
+            >
+                {valor?.trim() || "Não informado"}
+            </Text>
         </View>
-    )
+    );
 }
 
 function formatarData(data: string) {
@@ -125,6 +151,7 @@ export default function SolicitacaoDeRetorno({
     nomePaciente,
     dataDeNascimento,
     endereco,
+    cpf,
     telefone,
     especialidade,
     medico,
@@ -151,48 +178,61 @@ export default function SolicitacaoDeRetorno({
                 <Campo
                     nome="Nome do paciente"
                     valor={nomePaciente}
-                    width="74%"
+                    width="100%"
                 />
 
-                <Campo
-                    nome="Data de nascimento"
-                    valor={formatarData(dataDeNascimento)}
-                    width="72%"
-                />
+                <View style={{ display: 'flex', flexDirection: 'row', gap: 20, width: '100%' }}>
+                    <Campo
+                        nome="CPF"
+                        valor={cpf}
+                        width="50%"
+                    />
+                    <Campo
+                        nome="Data de nascimento"
+                        valor={formatarData(dataDeNascimento)}
+                        width="50%"
+                    />
+                </View>
 
                 <Campo
                     nome="Endereço"
                     valor={endereco}
-                    width="86%"
+                    width="100%"
                 />
-
-                <Campo
-                    nome="Telefone"
-                    valor={telefone}
-                    width="87%"
-                />
+                <View style={{ display: 'flex', flexDirection: 'row', gap: 20, width: '100%' }}>
+                    <Campo
+                        nome="Agente Comunitario"
+                        valor={cpf}
+                        width="60%"
+                    />
+                    <Campo
+                        nome="Telefone"
+                        valor={telefone}
+                        width="40%"
+                    />
+                </View>
 
                 <Campo
                     nome="Especialidade"
                     valor={especialidade}
-                    width="80%"
+                    width="100%"
                 />
 
                 <Campo
                     nome="Médico"
                     valor={medico}
-                    width="89%"
+                    width="100%"
                 />
                 <Campo
                     nome="Data da última consulta"
                     valor={dataDaUltimaConsulta}
-                    width="66%"
+                    width="100%"
                 />
 
                 <Campo
                     nome="Opção de retorno"
                     valor={opcaoDeRetorno.replaceAll('_', ' ').toLowerCase()}
-                    width="74.5%"
+                    width="100%"
                 />
                 <Text style={styles.dataEmissao}>
                     Data de emissão: {dataEmissao}

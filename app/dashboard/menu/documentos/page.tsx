@@ -29,6 +29,7 @@ import { useMemo } from "react"
 import SolicitacaoDeRetorno from "@/components/pdf/documentosPDF/SolicitacaoDeRetorno"
 import { PrestadorComRelacoes, usePrestadores } from "@/hooks/usePrestadores"
 import CabecalhoDadosEncaminhamento from "@/components/pdf/documentosPDF/CabecalhoDadosEncaminhamento"
+import { useAgentesComunitarios } from "@/hooks/useAgentesComunitarios"
 
 type TipoDocumento =
     | "SOLICITACAO_DE_RETORNO"
@@ -44,6 +45,7 @@ type TipoDocumento =
 export default function Page() {
     const { locais } = useLocais()
     const { prestadores } = usePrestadores()
+    const { agentes } = useAgentesComunitarios()
 
     const opcoesUnidadesDoCliente = opcoesDeLocais(locais)
     const medicos = prestadores.filter(prestador => prestador.tipo === 'MEDICO')
@@ -59,6 +61,7 @@ export default function Page() {
     const [horarioDaConsulta, setHorarioDaConsulta] = useState("")
 
     const [nomeDoPaciente, setNomeDoPaciente] = useState("")
+    const [CPF, setCPF] = useState("")
     const [dataDeNascimentoDoPaciente, setDataDeNascimentoDoPaciente] = useState("")
     const [dataDeAgendamento, setDataDeAgendamento] = useState("")
     const [horaDoAgendamento, setHoraDoAgendamento] = useState("")
@@ -78,6 +81,7 @@ export default function Page() {
     const [opcaoDeRetorno, setOpcaoDeRetorno] = useState('')
     const [retornarEm, setRetornarEm] = useState("")
     const [telefone, setTelefone] = useState("")
+    const [agenteComunitarioSelecionado, setAgenteComunitarioSelecionado] = useState("")
 
     const especialidadesDisponiveis = useMemo(() => {
         const especialidades = new Map<string, string>()
@@ -117,6 +121,15 @@ export default function Page() {
             label: medico.nome
         }))
     ]
+
+    const opcoesAgentesComunitarios = [
+        { valor: "", label: "Selecione o agente comunitário" },
+        ...agentes.map((agente) => ({
+            valor: String(agente.id),
+            label: agente.nome
+        }))
+    ]
+
 
     const especialidadesFiltradas = especialidadesDisponiveis.filter(item =>
         normalizarTexto(item.nome).includes(
@@ -222,6 +235,8 @@ export default function Page() {
                             especialidade={buscarEspecialidade}
                             medico={nomeMedicoSelecionado}
                             opcaoDeRetorno={opcaoDeRetorno}
+                            agenteComunitario={agenteComunitario}
+                            cpf={CPF}
                             dataEmissao={new Date().toLocaleDateString("pt-BR")}
                         />
                     )
@@ -361,6 +376,8 @@ export default function Page() {
                     <SolicitacaoDeRetorno
                         dataDaUltimaConsulta={dataDaUltimaConsulta}
                         nomePaciente={nomeDoPaciente}
+                        cpf={CPF}
+                        agenteComunitario={agenteComunitario}
                         dataDeNascimento={dataDeNascimentoDoPaciente}
                         endereco={enderecoDoPaciente}
                         telefone={telefone}
@@ -463,7 +480,8 @@ export default function Page() {
         nomeLocalSelecionado,
         dataDaConsulta,
         horarioDaConsulta,
-
+        CPF,
+        agenteComunitario,
         telefone,
         buscarEspecialidade,
         especialidadeSelecionada,
@@ -831,7 +849,7 @@ export default function Page() {
 
             {/* Dialog */}
             <Dialog
-                header={documentoSelecionado}
+                header={documentoSelecionado.replaceAll('_', ' ')}
                 visible={dialogDocumentoSelecionado}
                 className="max-w-[1000px] w-full h-[100%] 2xl:h-[90%]"
                 onHide={() => {
@@ -857,6 +875,7 @@ export default function Page() {
                                             setValor={setNomeDoPaciente}
                                             placeholder="Digite o nome completo do paciente..."
                                         />
+
                                         <InputTexto
                                             icone={<TiEdit />}
                                             label="Endereço"
@@ -866,21 +885,32 @@ export default function Page() {
                                             setValor={setEnderecoDoPaciente}
                                             placeholder="Digite o endereço do paciente..."
                                         />
+                                        <div className="grid grid-cols-[200px_1fr] gap-4">
+                                            <div className="flex flex-col gap-1">
+                                                <label htmlFor="dataDeNascimentoDoPaciente" className="font-semibold">
+                                                    Data de nascimento
+                                                </label>
 
-                                        <div className="flex flex-col gap-1">
-                                            <label htmlFor="dataDeNascimentoDoPaciente" className="font-semibold">
-                                                Data de nascimento
-                                            </label>
-
-                                            <input
-                                                type="text"
-                                                id="dataDeNascimentoDoPaciente"
-                                                value={dataDeNascimentoDoPaciente}
-                                                onChange={(e) => setDataDeNascimentoDoPaciente(formatarData(e.target.value))}
-                                                placeholder="DD/MM/AAAA"
-                                                maxLength={10}
-                                                inputMode="numeric"
-                                                className="border border-verde rounded-lg p-2"
+                                                <input
+                                                    type="text"
+                                                    id="dataDeNascimentoDoPaciente"
+                                                    value={dataDeNascimentoDoPaciente}
+                                                    onChange={(e) => setDataDeNascimentoDoPaciente(formatarData(e.target.value))}
+                                                    placeholder="DD/MM/AAAA"
+                                                    maxLength={10}
+                                                    inputMode="numeric"
+                                                    className="border border-verde rounded-lg p-2"
+                                                />
+                                            </div>
+                                            <InputTexto
+                                                icone={<TiEdit />}
+                                                label="CPF"
+                                                id="cpf"
+                                                nome="cpf"
+                                                valor={CPF}
+                                                setValor={setCPF}
+                                                placeholder="Digite o CPF"
+                                                estiloPersonalizado="gap-1"
                                             />
                                         </div>
 
@@ -945,6 +975,29 @@ export default function Page() {
                                             opcoes={opcoesMedicos}
                                         />
 
+                                        <div className="grid grid-cols-[1fr_190px] gap-4">
+                                            <div>
+                                                <InputSelect
+                                                    icone={<AiOutlineSelect />}
+                                                    id="agenteComunitario"
+                                                    label="Agente Comunitário de Saúde"
+                                                    nome="agenteComunitario"
+                                                    setValor={setAgenteComunitarioSelecionado}
+                                                    valor={agenteComunitarioSelecionado}
+                                                    opcoes={opcoesAgentesComunitarios}
+                                                />
+                                            </div>
+                                            <InputTexto
+                                                icone={<TiEdit />}
+                                                label="Telefone"
+                                                id="telefone"
+                                                nome="telefone"
+                                                valor={telefone}
+                                                setValor={setTelefone}
+                                                placeholder="Digite o telefone do paciente..."
+                                            />
+                                        </div>
+
                                         <div className="flex flex-col gap-1">
                                             <label htmlFor="dataDaUltimaConsulta" className="font-semibold">
                                                 Data da ultima consulta
@@ -961,16 +1014,6 @@ export default function Page() {
                                                 className="border border-verde rounded-lg p-2"
                                             />
                                         </div>
-
-                                        <InputTexto
-                                            icone={<TiEdit />}
-                                            label="Telefone"
-                                            id="telefone"
-                                            nome="telefone"
-                                            valor={telefone}
-                                            setValor={setTelefone}
-                                            placeholder="Digite o telefone do paciente..."
-                                        />
 
                                         <InputSelect
                                             icone={<AiOutlineSelect />}
