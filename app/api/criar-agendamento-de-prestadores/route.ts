@@ -148,7 +148,12 @@ export async function GET(request: NextRequest) {
                             },
                         },
                     },
-
+                    especialidade: true,
+                    procedimentosSelecionados: {
+                        include: {
+                            procedimento: true,
+                        },
+                    },
                     unidadeDeAtendimento: true,
                 },
 
@@ -191,6 +196,9 @@ export async function POST(request: NextRequest) {
             periodo,
             salaNumero,
             observacoes,
+
+            especialidadeId,
+            procedimentosSelecionadosIds,
         } = corpo;
 
         // 1. Validar campos obrigatórios
@@ -233,6 +241,93 @@ export async function POST(request: NextRequest) {
                 { mensagem: "Prestador, unidade ou sala inválidos." },
                 { status: 400 }
             );
+        }
+
+        // Especialidade é opcional
+        if (
+            especialidadeId !== undefined &&
+            especialidadeId !== null &&
+            (!Number.isInteger(especialidadeId) || especialidadeId <= 0)
+        ) {
+            return NextResponse.json(
+                { mensagem: "Especialidade inválida." },
+                { status: 400 }
+            );
+        }
+
+        // Procedimentos são opcionais
+        if (
+            procedimentosSelecionadosIds !== undefined &&
+            !Array.isArray(procedimentosSelecionadosIds)
+        ) {
+            return NextResponse.json(
+                { mensagem: "Lista de procedimentos inválida." },
+                { status: 400 }
+            );
+        }
+
+        const idsDosProcedimentos: number[] =
+            procedimentosSelecionadosIds ?? [];
+
+        if (
+            !idsDosProcedimentos.every(
+                (id: unknown) => Number.isInteger(id) && Number(id) > 0
+            )
+        ) {
+            return NextResponse.json(
+                { mensagem: "Um ou mais procedimentos são inválidos." },
+                { status: 400 }
+            );
+        }
+
+        // Remover IDs repetidos, caso sejam enviados
+        const procedimentosUnicos = [...new Set(idsDosProcedimentos)];
+
+        if (especialidadeId !== undefined && especialidadeId !== null) {
+            const especialidadeDoPrestador =
+                await prisma.prestadorEspecialidade.findUnique({
+                    where: {
+                        prestadorId_especialidadeId: {
+                            prestadorId,
+                            especialidadeId,
+                        },
+                    },
+                });
+
+            if (!especialidadeDoPrestador) {
+                return NextResponse.json(
+                    {
+                        mensagem:
+                            "Esta especialidade não está vinculada ao prestador selecionado.",
+                    },
+                    { status: 400 }
+                );
+            }
+        }
+
+        if (procedimentosUnicos.length > 0) {
+            const procedimentosDoPrestador =
+                await prisma.prestadorProcedimento.findMany({
+                    where: {
+                        prestadorId,
+                        procedimentoId: {
+                            in: procedimentosUnicos,
+                        },
+                    },
+                });
+
+            if (
+                procedimentosDoPrestador.length !==
+                procedimentosUnicos.length
+            ) {
+                return NextResponse.json(
+                    {
+                        mensagem:
+                            "Um ou mais procedimentos não estão vinculados ao prestador selecionado.",
+                    },
+                    { status: 400 }
+                );
+            }
         }
 
         // 4. Validar período
@@ -319,22 +414,69 @@ export async function POST(request: NextRequest) {
             await prisma.agendamentoDePrestador.create({
                 data: {
                     data: dataConvertida,
-                    prestadorId,
-                    unidadeDeAtendimentoId,
+
+                    // Relações: conectar pelos IDs
+                    prestador: {
+                        connect: {
+                            id: prestadorId,
+                        },
+                    },
+
+                    unidadeDeAtendimento: {
+                        connect: {
+                            id: unidadeDeAtendimentoId,
+                        },
+                    },
+
+                    criadoPor: {
+                        connect: {
+                            id: sessao.user.id,
+                        },
+                    },
+
                     periodo,
                     salaNumero,
+
                     observacoes:
                         typeof observacoes === "string" &&
                             observacoes.trim() !== ""
                             ? observacoes.trim()
                             : null,
-                    criadoPorId: sessao.user.id,
+
+                    // Especialidade escolhida para o agendamento
+                    ...(especialidadeId != null && {
+                        especialidade: {
+                            connect: {
+                                id: especialidadeId,
+                            },
+                        },
+                    }),
+
+                    // Procedimentos selecionados
+                    procedimentosSelecionados: {
+                        create: procedimentosUnicos.map(
+                            (procedimentoId) => ({
+                                procedimento: {
+                                    connect: {
+                                        id: procedimentoId,
+                                    },
+                                },
+                            })
+                        ),
+                    },
                 },
 
                 include: {
                     prestador: true,
                     unidadeDeAtendimento: true,
                     criadoPor: true,
+                    especialidade: true,
+
+                    procedimentosSelecionados: {
+                        include: {
+                            procedimento: true,
+                        },
+                    },
                 },
             });
 

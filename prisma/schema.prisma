@@ -298,6 +298,7 @@ model Especialidade {
 
   prestadores    PrestadorEspecialidade[]
   tiposDeCirurgia TipoDeCirurgia[]
+  agendamentos AgendamentoDePrestador[]
 
   encaminhamentosComoEspecialidadeDoMedico Encaminhamento[] @relation("EspecialidadeDoMedico")
   encaminhamentosComoDestino Encaminhamento[] @relation("EspecialidadeEncaminhada")
@@ -305,6 +306,7 @@ model Especialidade {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
 model Procedimento {
   id        Int             @id @default(autoincrement())
   nome      String          @unique
@@ -314,6 +316,7 @@ model Procedimento {
 
   prestadores PrestadorProcedimento[]
   encaminhamentos Encaminhamento[]
+  agendamentos AgendamentoProcedimento[]
 
   ativo     Boolean         @default(true)
   createdAt DateTime        @default(now())
@@ -334,6 +337,18 @@ model MembroProcedimento {
   encaminhamentos Encaminhamento[]
 
   @@unique([nome, procedimentoId])
+}
+
+model AgendamentoProcedimento {
+  agendamentoDePrestadorId Int
+  procedimentoId Int
+
+  agendamentoDePrestador AgendamentoDePrestador @relation(fields: [agendamentoDePrestadorId],references: [id],onDelete: Cascade)
+
+  procedimento Procedimento @relation(fields: [procedimentoId],references: [id])
+
+  @@id([agendamentoDePrestadorId, procedimentoId])
+  @@index([procedimentoId])
 }
 
 model Prestador {
@@ -389,24 +404,28 @@ model AgendamentoDePrestador {
   data DateTime @db.Date
 
   prestadorId Int
-  prestador Prestador @relation(fields: [prestadorId],references: [id])
+  prestador Prestador @relation(fields: [prestadorId], references: [id])
 
   unidadeDeAtendimentoId Int
-  unidadeDeAtendimento Local @relation(fields: [unidadeDeAtendimentoId],references: [id])
+  unidadeDeAtendimento Local @relation(fields: [unidadeDeAtendimentoId], references: [id])
 
   periodo PeriodoDeAtendimento
   salaNumero Int
   observacoes String?
 
+  especialidadeId Int?
+  especialidade Especialidade? @relation(fields: [especialidadeId],references: [id])
+
+  procedimentosSelecionados AgendamentoProcedimento[]
+
   criadoPorId String?
-  criadoPor Usuario? @relation(fields: [criadoPorId],references: [id])
+  criadoPor Usuario? @relation(fields: [criadoPorId], references: [id])
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@unique([data, unidadeDeAtendimentoId, salaNumero, periodo])
 }
-
 
 model Paciente {
   id Int @id @default(autoincrement())
@@ -503,7 +522,6 @@ model Paciente {
   @@index([unidadeDeSaudeId])
   @@index([tipoDeCadastro])
 }
-
 
 model Encaminhamento {
   id Int @id

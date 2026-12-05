@@ -72,6 +72,11 @@ export type Procedimento = Prisma.ProcedimentoModel
  */
 export type MembroProcedimento = Prisma.MembroProcedimentoModel
 /**
+ * Model AgendamentoProcedimento
+ * 
+ */
+export type AgendamentoProcedimento = Prisma.AgendamentoProcedimentoModel
+/**
  * Model Prestador
  * 
  */

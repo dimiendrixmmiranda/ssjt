@@ -353,6 +353,26 @@ export const CORES_PRESTADORES = [
     "#0F9B8E", // Verde água
     "#9F1239", // Vinho
     "#A16207", // Dourado escuro
+    "#38BDF8", // Azul céu
+    "#1E8E8A", // Verde oceano
+    "#F43F5E", // Coral rosado
+    "#8B5CF6", // Ametista
+    "#FB923C", // Pêssego intenso
+    "#14B8A6", // Verde água
+    "#E879F9", // Rosa lilás
+    "#A3A3A3", // Cinza médio
+    "#365314", // Verde floresta
+    "#7F1D1D", // Vermelho vinho
+    "#4338CA", // Índigo escuro
+    "#D946EF", // Magenta claro
+    "#92400E", // Marrom âmbar
+    "#0284C7", // Azul oceano claro
+    "#86EFAC", // Verde menta
+    "#C084FC", // Lavanda
+    "#F59E0B", // Âmbar vivo
+    "#64748B", // Cinza ardósia
+    "#BE185D", // Rosa profundo
+    "#166534", // Verde pinho
 ]
 
 

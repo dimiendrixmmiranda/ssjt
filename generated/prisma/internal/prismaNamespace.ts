@@ -403,6 +403,7 @@ export const ModelName = {
   Especialidade: 'Especialidade',
   Procedimento: 'Procedimento',
   MembroProcedimento: 'MembroProcedimento',
+  AgendamentoProcedimento: 'AgendamentoProcedimento',
   Prestador: 'Prestador',
   PrestadorEspecialidade: 'PrestadorEspecialidade',
   PrestadorProcedimento: 'PrestadorProcedimento',
@@ -428,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario" | "liberacaoDeRaioX"
+    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "agendamentoProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario" | "liberacaoDeRaioX"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -873,6 +874,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.MembroProcedimentoCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.MembroProcedimentoCountAggregateOutputType> | number
+        }
+      }
+    }
+    AgendamentoProcedimento: {
+      payload: Prisma.$AgendamentoProcedimentoPayload<ExtArgs>
+      fields: Prisma.AgendamentoProcedimentoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AgendamentoProcedimentoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AgendamentoProcedimentoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload>
+        }
+        findFirst: {
+          args: Prisma.AgendamentoProcedimentoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AgendamentoProcedimentoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload>
+        }
+        findMany: {
+          args: Prisma.AgendamentoProcedimentoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload>[]
+        }
+        create: {
+          args: Prisma.AgendamentoProcedimentoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload>
+        }
+        createMany: {
+          args: Prisma.AgendamentoProcedimentoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AgendamentoProcedimentoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload>[]
+        }
+        delete: {
+          args: Prisma.AgendamentoProcedimentoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload>
+        }
+        update: {
+          args: Prisma.AgendamentoProcedimentoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload>
+        }
+        deleteMany: {
+          args: Prisma.AgendamentoProcedimentoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AgendamentoProcedimentoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AgendamentoProcedimentoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload>[]
+        }
+        upsert: {
+          args: Prisma.AgendamentoProcedimentoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgendamentoProcedimentoPayload>
+        }
+        aggregate: {
+          args: Prisma.AgendamentoProcedimentoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAgendamentoProcedimento>
+        }
+        groupBy: {
+          args: Prisma.AgendamentoProcedimentoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AgendamentoProcedimentoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AgendamentoProcedimentoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AgendamentoProcedimentoCountAggregateOutputType> | number
         }
       }
     }
@@ -1744,6 +1819,14 @@ export const MembroProcedimentoScalarFieldEnum = {
 export type MembroProcedimentoScalarFieldEnum = (typeof MembroProcedimentoScalarFieldEnum)[keyof typeof MembroProcedimentoScalarFieldEnum]
 
 
+export const AgendamentoProcedimentoScalarFieldEnum = {
+  agendamentoDePrestadorId: 'agendamentoDePrestadorId',
+  procedimentoId: 'procedimentoId'
+} as const
+
+export type AgendamentoProcedimentoScalarFieldEnum = (typeof AgendamentoProcedimentoScalarFieldEnum)[keyof typeof AgendamentoProcedimentoScalarFieldEnum]
+
+
 export const PrestadorScalarFieldEnum = {
   id: 'id',
   nome: 'nome',
@@ -1786,6 +1869,7 @@ export const AgendamentoDePrestadorScalarFieldEnum = {
   periodo: 'periodo',
   salaNumero: 'salaNumero',
   observacoes: 'observacoes',
+  especialidadeId: 'especialidadeId',
   criadoPorId: 'criadoPorId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2543,6 +2627,7 @@ export type GlobalOmitConfig = {
   especialidade?: Prisma.EspecialidadeOmit
   procedimento?: Prisma.ProcedimentoOmit
   membroProcedimento?: Prisma.MembroProcedimentoOmit
+  agendamentoProcedimento?: Prisma.AgendamentoProcedimentoOmit
   prestador?: Prisma.PrestadorOmit
   prestadorEspecialidade?: Prisma.PrestadorEspecialidadeOmit
   prestadorProcedimento?: Prisma.PrestadorProcedimentoOmit

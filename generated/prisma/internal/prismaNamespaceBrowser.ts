@@ -57,6 +57,7 @@ export const ModelName = {
   Especialidade: 'Especialidade',
   Procedimento: 'Procedimento',
   MembroProcedimento: 'MembroProcedimento',
+  AgendamentoProcedimento: 'AgendamentoProcedimento',
   Prestador: 'Prestador',
   PrestadorEspecialidade: 'PrestadorEspecialidade',
   PrestadorProcedimento: 'PrestadorProcedimento',
@@ -174,6 +175,14 @@ export const MembroProcedimentoScalarFieldEnum = {
 export type MembroProcedimentoScalarFieldEnum = (typeof MembroProcedimentoScalarFieldEnum)[keyof typeof MembroProcedimentoScalarFieldEnum]
 
 
+export const AgendamentoProcedimentoScalarFieldEnum = {
+  agendamentoDePrestadorId: 'agendamentoDePrestadorId',
+  procedimentoId: 'procedimentoId'
+} as const
+
+export type AgendamentoProcedimentoScalarFieldEnum = (typeof AgendamentoProcedimentoScalarFieldEnum)[keyof typeof AgendamentoProcedimentoScalarFieldEnum]
+
+
 export const PrestadorScalarFieldEnum = {
   id: 'id',
   nome: 'nome',
@@ -216,6 +225,7 @@ export const AgendamentoDePrestadorScalarFieldEnum = {
   periodo: 'periodo',
   salaNumero: 'salaNumero',
   observacoes: 'observacoes',
+  especialidadeId: 'especialidadeId',
   criadoPorId: 'criadoPorId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

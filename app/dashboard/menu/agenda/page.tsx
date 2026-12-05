@@ -22,14 +22,16 @@ import { LinhaAgendaPDF } from "@/components/pdf/TabelaAgenda";
 import { DocumentoAgenda } from "@/components/pdf/DocumentoAgenda";
 import { CalendarioPeriodo } from "@/components/agenda/CalendarioPeriodo";
 import { GiMagnifyingGlass } from "react-icons/gi";
+import { Especialidade } from "@/generated/prisma/client";
 
 export default function Page() {
     type AgendamentoDaAgenda = (typeof agendamentoDePrestadores)[number]
 
     const { usuarios } = useUsuarios()
-    const { locais } = useLocais()
+    const { locais, carregandoLocais } = useLocais()
     const { prestadores, carregando } = usePrestadores()
     const { agendamentoDePrestadores, buscarAgendamentoDePrestadores } = useAgendamentoDePrestadores()
+
 
     const locaisNoMunicipio = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio === 'DENTRO_DO_MUNICIPIO')
 
@@ -42,6 +44,16 @@ export default function Page() {
     const [tipoDePrestador, setTipoDePrestador] = useState<TipoDoPrestador>(TipoDoPrestador.MEDICO)
     const [buscarPrestador, setBuscarPrestador] = useState("")
     const [prestadorAtual, setPrestadorAtual] = useState<(typeof prestadores)[number] | null>(null)
+
+    // Especialidade e procedimento selecionado para o agendamento
+    const [especialidadeSelecionadaId, setEspecialidadeSelecionadaId] = useState<number | null>(null)
+    const [procedimentosSelecionadosIds, setProcedimentosSelecionadosIds] = useState<number[]>([])
+    const todosProcedimentosSelecionados = prestadorAtual
+        ? prestadorAtual.procedimentos.length > 0 &&
+        prestadorAtual.procedimentos.every((item) =>
+            procedimentosSelecionadosIds.includes(item.procedimento.id)
+        )
+        : false;
 
     const [periodoDeAtendimento, setPeriodoDeAtendimento] = useState<PeriodoDeAtendimento>(PeriodoDeAtendimento.MANHA)
     const [salaDeAtendimento, setSalaDeAtendimento] = useState<number | null>(null)
@@ -81,6 +93,7 @@ export default function Page() {
     }
 
     // Executa o cadastro após a confirmação
+
     async function cadastrarAgendamento() {
         try {
             setCarregandoCadastro(true)
@@ -92,10 +105,25 @@ export default function Page() {
                 },
                 body: JSON.stringify({
                     data: formatarDataISO(dataSelecionada!),
+
                     prestadorId: prestadorAtual!.id,
                     unidadeDeAtendimentoId: unidadeDeAtendimento!.id,
+
                     periodo: periodoDeAtendimento,
                     salaNumero: salaDeAtendimento,
+
+                    // Médico: envia a especialidade escolhida
+                    especialidadeId:
+                        prestadorAtual!.tipo === TipoDoPrestador.MEDICO
+                            ? especialidadeSelecionadaId
+                            : null,
+
+                    // Prestador de serviços: envia os exames selecionados
+                    procedimentosSelecionadosIds:
+                        prestadorAtual!.tipo ===
+                            TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS
+                            ? [...new Set(procedimentosSelecionadosIds)]
+                            : [],
                 }),
             })
 
@@ -105,7 +133,8 @@ export default function Page() {
 
             if (!resposta.ok) {
                 throw new Error(
-                    resultado.mensagem || "Não foi possível cadastrar o agendamento."
+                    resultado.mensagem ||
+                    "Não foi possível cadastrar o agendamento."
                 )
             }
 
@@ -113,9 +142,9 @@ export default function Page() {
 
             setTituloResultado("Agendamento cadastrado!")
             setMensagemResultado(
-                resultado.mensagem || "O atendimento foi cadastrado com sucesso."
+                resultado.mensagem ||
+                "O atendimento foi cadastrado com sucesso."
             )
-
 
             limparAtendimento()
             setSalaDeAtendimento(null)
@@ -239,15 +268,48 @@ export default function Page() {
 
         setPrestadorAtual(prestador)
         setBuscarPrestador("")
+
+        // Limpa a seleção anterior
+        setEspecialidadeSelecionadaId(null)
+        setProcedimentosSelecionadosIds([])
     }
 
     function removerPrestador() {
         setPrestadorAtual(null)
         setBuscarPrestador("")
+
+        setEspecialidadeSelecionadaId(null)
+        setProcedimentosSelecionadosIds([])
     }
 
     function limparAtendimento() {
         removerPrestador()
+    }
+
+    function selecionarProcedimento(procedimentoId: number) {
+        setProcedimentosSelecionadosIds((selecionados) => {
+            if (selecionados.includes(procedimentoId)) {
+                return selecionados.filter(
+                    (id) => id !== procedimentoId
+                )
+            }
+
+            return [...selecionados, procedimentoId]
+        })
+    }
+
+    function selecionarTodosProcedimentos() {
+        if (!prestadorAtual) return;
+
+        const todosIds = prestadorAtual.procedimentos.map(
+            (item) => item.procedimento.id
+        );
+
+        if (todosProcedimentosSelecionados) {
+            setProcedimentosSelecionadosIds([]);
+        } else {
+            setProcedimentosSelecionadosIds(todosIds);
+        }
     }
 
     // Formata a data sem sofrer alteração de fuso horário
@@ -281,6 +343,30 @@ export default function Page() {
         if (!prestadorAtual) {
             setTituloResultado("Prestador não selecionado")
             setMensagemResultado("Selecione um médico ou prestador de serviços médicos.")
+            setDialogResultado(true)
+            return
+        }
+        if (
+            prestadorAtual.tipo === TipoDoPrestador.MEDICO &&
+            especialidadeSelecionadaId === null
+        ) {
+            setTituloResultado("Especialidade não selecionada")
+            setMensagemResultado(
+                "Selecione a especialidade que será atendida neste dia."
+            )
+            setDialogResultado(true)
+            return
+        }
+
+        if (
+            prestadorAtual.tipo ===
+            TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS &&
+            procedimentosSelecionadosIds.length === 0
+        ) {
+            setTituloResultado("Exame não selecionado")
+            setMensagemResultado(
+                "Selecione pelo menos um exame que será realizado neste dia."
+            )
             setDialogResultado(true)
             return
         }
@@ -580,6 +666,24 @@ export default function Page() {
         )
     })
 
+    if (carregandoLocais) {
+        return (
+            <Template>
+                <div className="text-verde-escuro flex flex-col justify-center items-center gap-4 min-h-[100vh] max-h-[100vh] overflow-y-scroll p-4">
+                    <h3 className="font-bold text-6xl">Carregando...</h3>
+                </div>
+            </Template>
+        )
+    }
+
+    function alterarTipoDePrestador(tipo: TipoDoPrestador) {
+        setTipoDePrestador(tipo)
+
+        removerPrestador()
+
+        setEspecialidadeSelecionadaId(null)
+        setProcedimentosSelecionadosIds([])
+    }
 
     return (
         <Template>
@@ -673,7 +777,7 @@ export default function Page() {
                             onSelecionarData={setDataSelecionada}
                         />
                     </div>
-                    <div className="bg-white rounded-xl shadow-sm border overflow-hidden w-full overflow-y-scroll barra-de-rolagem-1">
+                    <div className="bg-white rounded-xl shadow-sm border  overflow-y-scroll max-h-[445px] w-full barra-de-rolagem-1">
                         {
                             filtroPorDiaAgendaGeralDePrestadores.length <= 0 ? (
                                 <div className="p-4 w-full h-full flex justify-center items-center">
@@ -743,6 +847,7 @@ export default function Page() {
                         }
                     </div>
                     <div className="bg-white rounded-xl shadow-sm border w-full min-w-0 col-span-2 p-4 flex flex-col gap-4 h-[380px] min-h-0 overflow-y-auto overflow-x-hidden barra-de-rolagem-1">
+                        <h4 className="font-bold text-2xl text-verde-escuro">Lista de Prestadores Agendados no Mês</h4>
                         <div className="relative">
                             <GiMagnifyingGlass className="absolute top-[50%] left-2 text-2xl text-black" style={{ transform: 'translate(0,-50%)' }} />
                             <input className="border border-verde bg-verde/20 text-black p-2 text-lg rounded-lg w-full pl-10" placeholder="Buscar por nome do prestador ou especialidade..." type="search" name="buscarPrestadorGeral" id="buscarPrestadorGeral" value={buscarPrestadorGeral} onChange={(e) => setBuscarPrestadorGeral(e.target.value)} />
@@ -815,25 +920,143 @@ export default function Page() {
                 </div>
             </Dialog>
 
+            {/* Adicionar */}
             <Dialog header={localSelecionado?.nome} visible={dialogAgenda} className="max-w-[1000px] w-full" onHide={() => { setDialogAgenda(false); setDataSelecionada(new Date()) }}>
                 <div className="grid grid-cols-2 gap-4 mt-2">
-                    <div className="flex h-full">
+                    <div className="flex h-fit">
                         <Calendario
                             eventos={eventosCalendario}
                             dataSelecionada={dataSelecionada}
                             onSelecionarData={setDataSelecionada}
                         />
                     </div>
-                    <div className="p-4 border border-verde-escuro rounded-lg flex flex-col gap-2 text-verde-escuro">
-                        <h3>Adicionar Atendimento</h3>
-                        <div className="grid grid-cols-2 gap-4">
-                            <button type="button" className={`border border-verde-escuro rounded-lg py-1 shadow-[0px_0px_2px_1px_var(--verde-escuro)] ${tipoDePrestador === TipoDoPrestador.MEDICO ? 'bg-verde-escuro text-white' : ''}`} onClick={() => setTipoDePrestador(TipoDoPrestador.MEDICO)}>
-                                <p>Médico</p>
+                    <div className="p-4 border border-verde-escuro rounded-lg flex flex-col gap-4 text-verde-escuro">
+                        <div>
+                            <h2 className="capitalize font-bold text-xl text-center">{formatarDataPersonalizado(dataSelecionada!)}</h2>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2">
+                            <button type="button" className={`border border-verde-escuro rounded-lg py-1 shadow-[0px_0px_2px_1px_var(--verde-escuro)] ${periodoDeAtendimentoDoDiaSelecionado === PeriodoDeAtendimento.MANHA ? 'bg-verde-escuro text-white' : ''}`} onClick={() => setPeriodoDeAtendimentoDoDiaSelecionado(PeriodoDeAtendimento.MANHA)}>
+                                <p>Manhã</p>
                             </button>
-                            <button type="button" className={`border border-verde-escuro rounded-lg py-1 shadow-[0px_0px_2px_1px_var(--verde-escuro)] ${tipoDePrestador === TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS ? 'bg-verde-escuro text-white' : ''}`} onClick={() => setTipoDePrestador(TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS)}>
-                                <p>Prestador de Serviços Médicos</p>
+                            <button type="button" className={`border border-verde-escuro rounded-lg py-1 shadow-[0px_0px_2px_1px_var(--verde-escuro)] ${periodoDeAtendimentoDoDiaSelecionado === PeriodoDeAtendimento.TARDE ? 'bg-verde-escuro text-white' : ''}`} onClick={() => setPeriodoDeAtendimentoDoDiaSelecionado(PeriodoDeAtendimento.TARDE)}>
+                                <p>Tarde</p>
+                            </button>
+                            <button type="button" className={`border border-verde-escuro rounded-lg py-1 shadow-[0px_0px_2px_1px_var(--verde-escuro)] ${periodoDeAtendimentoDoDiaSelecionado === PeriodoDeAtendimento.NOITE ? 'bg-verde-escuro text-white' : ''}`} onClick={() => setPeriodoDeAtendimentoDoDiaSelecionado(PeriodoDeAtendimento.NOITE)}>
+                                <p>Noite</p>
                             </button>
                         </div>
+                        <div>
+                            <ul className="grid grid-cols-2 w-full gap-4">
+                                {Array.from(
+                                    { length: localSelecionado?.quantidadeDeSalas ?? 0 },
+                                    (_, index) => {
+                                        const numeroSala = index + 1
+
+                                        const agendamento = agendamentosDoDiaPeriodo.find(
+                                            (item) => item.salaNumero === numeroSala
+                                        )
+
+                                        console.log(agendamento)
+
+                                        const usuario = buscarUsuarioPorId(agendamento?.criadoPorId!)
+
+                                        return (
+                                            <li
+                                                key={numeroSala}
+                                                className={`rounded-lg border p-4 flex flex-col gap-2 min-h-[140px] ${agendamento
+                                                    ? "border-verde-escuro"
+                                                    : "border-zinc-300"
+                                                    }`}
+                                            >
+                                                {/* Identificação da sala */}
+                                                <div className="flex justify-between items-center">
+                                                    <div className="flex items-center gap-2 text-sm">
+                                                        <button
+                                                            type="button"
+                                                            disabled={!agendamento}
+                                                            className="rounded-lg border border-amber-600 text-amber-600 p-2 disabled:opacity-30 disabled:cursor-not-allowed"
+                                                            onClick={() => abrirEdicaoAgendamento(agendamento!)}
+                                                        >
+                                                            <FiEdit />
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            disabled={!agendamento}
+                                                            className="rounded-lg border border-red-600 text-red-600 p-2 disabled:opacity-30 disabled:cursor-not-allowed"
+                                                            onClick={() => {
+                                                                if (agendamento) {
+                                                                    confirmarExclusaoAgendamento(agendamento.id)
+                                                                }
+                                                            }}
+                                                        >
+                                                            <FaRegTrashAlt />
+                                                        </button>
+                                                    </div>
+                                                    <p className="text-sm">
+                                                        Sala {numeroSala}
+                                                    </p>
+                                                </div>
+
+                                                {agendamento ? (
+                                                    <>
+                                                        <h3 className="font-bold text-xl line-clamp-1">
+                                                            {agendamento.prestador.nome}
+                                                        </h3>
+
+                                                        <span className="text-lg truncate">
+                                                            {agendamento.prestador.tipo === TipoDoPrestador.MEDICO
+                                                                ? "Médico"
+                                                                : "Prestador de Serviços Médicos"}
+                                                        </span>
+                                                        <div>
+                                                            <p className="line-clamp-1 text-xs">Criado por {usuario?.nome}</p>
+                                                        </div>
+                                                    </>
+                                                ) : (
+                                                    <h3 className="font-bold text-xl mx-auto my-auto">
+                                                        VAZIO
+                                                    </h3>
+                                                )}
+                                            </li>
+                                        )
+                                    }
+                                )}
+                            </ul>
+                        </div>
+                    </div>
+                    <div className="p-4 border border-verde-escuro rounded-lg flex flex-col gap-2 text-verde-escuro col-span-2">
+                        <h3 className="font-bold text-xl">Adicionar Atendimento</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                            <button
+                                type="button"
+                                className={`border border-verde-escuro rounded-lg py-1 ${tipoDePrestador === TipoDoPrestador.MEDICO
+                                    ? "bg-verde-escuro text-white"
+                                    : ""
+                                    }`}
+                                onClick={() =>
+                                    alterarTipoDePrestador(TipoDoPrestador.MEDICO)
+                                }
+                            >
+                                Médico
+                            </button>
+
+                            <button
+                                type="button"
+                                className={`border border-verde-escuro rounded-lg py-1 ${tipoDePrestador ===
+                                    TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS
+                                    ? "bg-verde-escuro text-white"
+                                    : ""
+                                    }`}
+                                onClick={() =>
+                                    alterarTipoDePrestador(
+                                        TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS
+                                    )
+                                }
+                            >
+                                Prestador de Serviços Médicos
+                            </button>
+                        </div>
+
                         {/* Seleção do prestador */}
                         <div className="flex flex-col gap-3">
                             <label
@@ -940,6 +1163,122 @@ export default function Page() {
                                 </div>
                             )}
                         </div>
+
+
+                        {/* Especialidade ou exames do prestador selecionado */}
+                        {prestadorAtual && (
+                            <div className="flex flex-col gap-4">
+
+                                {/* Médico: selecionar uma especialidade */}
+                                {prestadorAtual.tipo === TipoDoPrestador.MEDICO && (
+                                    <div className="flex flex-col gap-2">
+
+                                        <label
+                                            htmlFor="especialidadeSelecionada"
+                                            className="font-bold text-lg"
+                                        >
+                                            Especialidade do atendimento:
+                                        </label>
+
+                                        <select
+                                            id="especialidadeSelecionada"
+                                            value={especialidadeSelecionadaId ?? ""}
+                                            onChange={(e) =>
+                                                setEspecialidadeSelecionadaId(
+                                                    e.target.value
+                                                        ? Number(e.target.value)
+                                                        : null
+                                                )
+                                            }
+                                            className="w-full border border-zinc-300 rounded-lg px-3 py-2 outline-none focus:border-verde focus:ring-1 focus:ring-verde"
+                                        >
+                                            <option value="">
+                                                Selecione uma especialidade
+                                            </option>
+
+                                            {prestadorAtual.especialidades.map((item) => (
+                                                <option
+                                                    key={item.especialidade.id}
+                                                    value={item.especialidade.id}
+                                                >
+                                                    {item.especialidade.nome}
+                                                </option>
+                                            ))}
+                                        </select>
+
+                                        {prestadorAtual.especialidades.length === 0 && (
+                                            <p className="text-sm text-red-600">
+                                                Este médico não possui especialidades cadastradas.
+                                            </p>
+                                        )}
+                                    </div>
+                                )}
+
+                                {/* Prestador de serviços médicos: selecionar exames */}
+                                {prestadorAtual.tipo ===
+                                    TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS && (
+                                        <div className="flex flex-col gap-2">
+
+                                            <h3 className="font-bold text-lg">
+                                                Exames realizados neste dia:
+                                            </h3>
+
+                                            <p className="text-sm text-zinc-500">
+                                                Selecione os exames que serão realizados
+                                                neste atendimento.
+                                            </p>
+
+                                            <div className="border border-zinc-300 rounded-lg divide-y grid grid-cols-2 gap-4">
+                                                <label className="flex items-center gap-3 p-3 cursor-pointer hover:bg-verde/10">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={todosProcedimentosSelecionados}
+                                                        onChange={selecionarTodosProcedimentos}
+                                                        className="w-4 h-4 accent-verde"
+                                                    />
+                                                    Todos
+                                                </label>
+                                                {prestadorAtual.procedimentos.length > 0 ? (
+                                                    prestadorAtual.procedimentos.map((item) => (
+                                                        <label
+                                                            key={item.procedimento.id}
+                                                            className="flex items-center gap-3 p-3 cursor-pointer hover:bg-verde/10"
+                                                        >
+                                                            <input
+                                                                type="checkbox"
+                                                                checked={procedimentosSelecionadosIds.includes(
+                                                                    item.procedimento.id
+                                                                )}
+                                                                onChange={() =>
+                                                                    selecionarProcedimento(
+                                                                        item.procedimento.id
+                                                                    )
+                                                                }
+                                                                className="w-4 h-4 accent-verde"
+                                                            />
+
+                                                            <span>
+                                                                {item.procedimento.nome}
+                                                            </span>
+                                                        </label>
+                                                    ))
+                                                ) : (
+                                                    <p className="p-3 text-sm text-red-600">
+                                                        Este prestador não possui exames cadastrados.
+                                                    </p>
+                                                )}
+
+                                            </div>
+
+                                            <p className="text-sm text-zinc-500">
+                                                {procedimentosSelecionadosIds.length} exame(s) selecionado(s)
+                                            </p>
+                                        </div>
+                                    )}
+
+                            </div>
+                        )}
+
                         <InputSelect icone={<MdOutlineLocationCity />} id="unidadeDeAtendimento" label="Selecione a unidade de atendimento" nome="unidadeDeAtendimento" setValor={setUnidadeDeAtendimento} valor={unidadeDeAtendimento} opcoes={[{ valor: localSelecionado ?? null, label: localSelecionado?.nome ?? "" }]} />
 
                         <div className="flex flex-col gap-2">
@@ -956,17 +1295,18 @@ export default function Page() {
                                 </button>
                             </div>
                         </div>
+
                         <div className="flex flex-col gap-2">
                             <p>Selecione uma sala:</p>
 
-                            <ul className="grid grid-cols-5 gap-2">
+                            <ul className="grid grid-cols-5 gap-4">
                                 {Array.from(
                                     { length: localSelecionado?.quantidadeDeSalas ?? 0 },
                                     (_, index) => (
                                         <li key={index}>
                                             <button
                                                 type="button"
-                                                className={`border border-verde-escuro rounded-lg w-[70px] h-[40px] shadow-[0px_0px_2px_1px_var(--verde-escuro)] ${salaDeAtendimento === index + 1
+                                                className={`border border-verde-escuro rounded-lg w-full h-[40px] shadow-[0px_0px_2px_1px_var(--verde-escuro)] ${salaDeAtendimento === index + 1
                                                     ? "bg-verde-escuro text-white"
                                                     : ""
                                                     }`}
@@ -979,7 +1319,8 @@ export default function Page() {
                                 )}
                             </ul>
                         </div>
-                        <div className="flex items-center gap-3 ml-auto mt-auto">
+
+                        <div className="flex items-center gap-3 ml-auto mt-4">
                             <button
                                 type="button"
                                 onClick={() => {
@@ -1001,98 +1342,6 @@ export default function Page() {
                                 <HiSaveAs className="text-2xl" />
                                 <p>Salvar</p>
                             </button>
-                        </div>
-                    </div>
-                    <div className="col-span-2 p-4 border border-verde-escuro rounded-lg flex flex-col gap-6 text-verde-escuro h-fit">
-                        <div>
-                            <h2 className="capitalize font-bold text-2xl">{formatarDataPersonalizado(dataSelecionada!)}</h2>
-                        </div>
-                        <div className="grid grid-cols-3 gap-2">
-                            <button type="button" className={`border border-verde-escuro rounded-lg py-1 shadow-[0px_0px_2px_1px_var(--verde-escuro)] ${periodoDeAtendimentoDoDiaSelecionado === PeriodoDeAtendimento.MANHA ? 'bg-verde-escuro text-white' : ''}`} onClick={() => setPeriodoDeAtendimentoDoDiaSelecionado(PeriodoDeAtendimento.MANHA)}>
-                                <p>Manhã</p>
-                            </button>
-                            <button type="button" className={`border border-verde-escuro rounded-lg py-1 shadow-[0px_0px_2px_1px_var(--verde-escuro)] ${periodoDeAtendimentoDoDiaSelecionado === PeriodoDeAtendimento.TARDE ? 'bg-verde-escuro text-white' : ''}`} onClick={() => setPeriodoDeAtendimentoDoDiaSelecionado(PeriodoDeAtendimento.TARDE)}>
-                                <p>Tarde</p>
-                            </button>
-                            <button type="button" className={`border border-verde-escuro rounded-lg py-1 shadow-[0px_0px_2px_1px_var(--verde-escuro)] ${periodoDeAtendimentoDoDiaSelecionado === PeriodoDeAtendimento.NOITE ? 'bg-verde-escuro text-white' : ''}`} onClick={() => setPeriodoDeAtendimentoDoDiaSelecionado(PeriodoDeAtendimento.NOITE)}>
-                                <p>Noite</p>
-                            </button>
-                        </div>
-                        <div>
-                            <ul className="grid grid-cols-4 w-full gap-4">
-                                {Array.from(
-                                    { length: localSelecionado?.quantidadeDeSalas ?? 0 },
-                                    (_, index) => {
-                                        const numeroSala = index + 1
-
-                                        const agendamento = agendamentosDoDiaPeriodo.find(
-                                            (item) => item.salaNumero === numeroSala
-                                        )
-
-                                        const usuario = buscarUsuarioPorId(agendamento?.criadoPorId!)
-
-                                        return (
-                                            <li
-                                                key={numeroSala}
-                                                className={`rounded-lg border p-4 flex flex-col gap-2 min-h-[140px] ${agendamento
-                                                    ? "border-verde-escuro"
-                                                    : "border-zinc-300"
-                                                    }`}
-                                            >
-                                                {/* Identificação da sala */}
-                                                <div className="flex justify-between items-center">
-                                                    <div className="flex items-center gap-2 text-sm">
-                                                        <button
-                                                            type="button"
-                                                            disabled={!agendamento}
-                                                            className="rounded-lg border border-amber-600 text-amber-600 p-2 disabled:opacity-30 disabled:cursor-not-allowed"
-                                                            onClick={() => abrirEdicaoAgendamento(agendamento!)}
-                                                        >
-                                                            <FiEdit />
-                                                        </button>
-                                                        <button
-                                                            type="button"
-                                                            disabled={!agendamento}
-                                                            className="rounded-lg border border-red-600 text-red-600 p-2 disabled:opacity-30 disabled:cursor-not-allowed"
-                                                            onClick={() => {
-                                                                if (agendamento) {
-                                                                    confirmarExclusaoAgendamento(agendamento.id)
-                                                                }
-                                                            }}
-                                                        >
-                                                            <FaRegTrashAlt />
-                                                        </button>
-                                                    </div>
-                                                    <p className="text-sm">
-                                                        Sala {numeroSala}
-                                                    </p>
-                                                </div>
-
-                                                {agendamento ? (
-                                                    <>
-                                                        <h3 className="font-bold text-xl">
-                                                            {agendamento.prestador.nome}
-                                                        </h3>
-
-                                                        <span className="text-lg truncate">
-                                                            {agendamento.prestador.tipo === TipoDoPrestador.MEDICO
-                                                                ? "Médico"
-                                                                : "Prestador de Serviços Médicos"}
-                                                        </span>
-                                                        <div>
-                                                            <p className="line-clamp-1 text-xs">Criado por {usuario?.nome}</p>
-                                                        </div>
-                                                    </>
-                                                ) : (
-                                                    <h3 className="font-bold text-xl mx-auto my-auto">
-                                                        VAZIO
-                                                    </h3>
-                                                )}
-                                            </li>
-                                        )
-                                    }
-                                )}
-                            </ul>
                         </div>
                     </div>
                     <div className="col-span-2 p-4 border border-verde-escuro rounded-lg flex flex-col gap-6 text-verde-escuro h-fit">

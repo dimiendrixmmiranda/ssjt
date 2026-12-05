@@ -53,7 +53,8 @@ export default function Page() {
     const { buscarProtocolos, protocolos } = useProtocoloDeExame()
     const { agentes } = useAgentesComunitarios()
 
-
+    console.log(protocolos)
+    
     const localMunicipal = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio == 'DENTRO_DO_MUNICIPIO')
 
     const [dialogCriarNovoProtocolo, setDialogCriarNovoProtocolo] = useState(false);

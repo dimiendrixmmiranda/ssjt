@@ -5,12 +5,12 @@ import { useEffect, useState } from "react";
 
 export function useLocais() {
     const [locais, setLocais] = useState<Local[]>([])
-    const [carregando, setCarregando] = useState(true)
+    const [carregandoLocais, setCarregandoLocais] = useState(true)
     const [erro, setErro] = useState("")
 
     async function buscarLocais() {
         try {
-            setCarregando(true)
+            setCarregandoLocais(true)
             setErro("")
 
             const resposta = await fetch("/api/criar-local")
@@ -29,7 +29,7 @@ export function useLocais() {
                     : "Erro ao buscar locais."
             )
         } finally {
-            setCarregando(false)
+            setCarregandoLocais(false)
         }
     }
 
@@ -39,7 +39,7 @@ export function useLocais() {
 
     return {
         locais,
-        carregando,
+        carregandoLocais,
         erro,
         buscarLocais,
     }

@@ -179,7 +179,7 @@ export default function Page() {
                 dataNascimento: dataDeNascimento,
                 tipoRaioX: buscarRaioX(tipoDeRaioX),
                 medicoSolicitante: String(medicoSolicitante?.nome),
-                nomeUsuario: "Sistema de Saúde",
+                nomeUsuario: dados.usuario?.nome ?? "Não informado",
                 dataHora: new Date(),
             });
 

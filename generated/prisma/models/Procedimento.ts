@@ -235,6 +235,7 @@ export type ProcedimentoWhereInput = {
   membros?: Prisma.MembroProcedimentoListRelationFilter
   prestadores?: Prisma.PrestadorProcedimentoListRelationFilter
   encaminhamentos?: Prisma.EncaminhamentoListRelationFilter
+  agendamentos?: Prisma.AgendamentoProcedimentoListRelationFilter
 }
 
 export type ProcedimentoOrderByWithRelationInput = {
@@ -248,6 +249,7 @@ export type ProcedimentoOrderByWithRelationInput = {
   membros?: Prisma.MembroProcedimentoOrderByRelationAggregateInput
   prestadores?: Prisma.PrestadorProcedimentoOrderByRelationAggregateInput
   encaminhamentos?: Prisma.EncaminhamentoOrderByRelationAggregateInput
+  agendamentos?: Prisma.AgendamentoProcedimentoOrderByRelationAggregateInput
 }
 
 export type ProcedimentoWhereUniqueInput = Prisma.AtLeast<{
@@ -264,6 +266,7 @@ export type ProcedimentoWhereUniqueInput = Prisma.AtLeast<{
   membros?: Prisma.MembroProcedimentoListRelationFilter
   prestadores?: Prisma.PrestadorProcedimentoListRelationFilter
   encaminhamentos?: Prisma.EncaminhamentoListRelationFilter
+  agendamentos?: Prisma.AgendamentoProcedimentoListRelationFilter
 }, "id" | "nome" | "codigo">
 
 export type ProcedimentoOrderByWithAggregationInput = {
@@ -304,6 +307,7 @@ export type ProcedimentoCreateInput = {
   membros?: Prisma.MembroProcedimentoCreateNestedManyWithoutProcedimentoInput
   prestadores?: Prisma.PrestadorProcedimentoCreateNestedManyWithoutProcedimentoInput
   encaminhamentos?: Prisma.EncaminhamentoCreateNestedManyWithoutProcedimentoInput
+  agendamentos?: Prisma.AgendamentoProcedimentoCreateNestedManyWithoutProcedimentoInput
 }
 
 export type ProcedimentoUncheckedCreateInput = {
@@ -317,6 +321,7 @@ export type ProcedimentoUncheckedCreateInput = {
   membros?: Prisma.MembroProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
   prestadores?: Prisma.PrestadorProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
   encaminhamentos?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutProcedimentoInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
 }
 
 export type ProcedimentoUpdateInput = {
@@ -329,6 +334,7 @@ export type ProcedimentoUpdateInput = {
   membros?: Prisma.MembroProcedimentoUpdateManyWithoutProcedimentoNestedInput
   prestadores?: Prisma.PrestadorProcedimentoUpdateManyWithoutProcedimentoNestedInput
   encaminhamentos?: Prisma.EncaminhamentoUpdateManyWithoutProcedimentoNestedInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUpdateManyWithoutProcedimentoNestedInput
 }
 
 export type ProcedimentoUncheckedUpdateInput = {
@@ -342,6 +348,7 @@ export type ProcedimentoUncheckedUpdateInput = {
   membros?: Prisma.MembroProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
   prestadores?: Prisma.PrestadorProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
   encaminhamentos?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutProcedimentoNestedInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
 }
 
 export type ProcedimentoCreateManyInput = {
@@ -439,6 +446,20 @@ export type ProcedimentoUpdateOneRequiredWithoutMembrosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProcedimentoUpdateToOneWithWhereWithoutMembrosInput, Prisma.ProcedimentoUpdateWithoutMembrosInput>, Prisma.ProcedimentoUncheckedUpdateWithoutMembrosInput>
 }
 
+export type ProcedimentoCreateNestedOneWithoutAgendamentosInput = {
+  create?: Prisma.XOR<Prisma.ProcedimentoCreateWithoutAgendamentosInput, Prisma.ProcedimentoUncheckedCreateWithoutAgendamentosInput>
+  connectOrCreate?: Prisma.ProcedimentoCreateOrConnectWithoutAgendamentosInput
+  connect?: Prisma.ProcedimentoWhereUniqueInput
+}
+
+export type ProcedimentoUpdateOneRequiredWithoutAgendamentosNestedInput = {
+  create?: Prisma.XOR<Prisma.ProcedimentoCreateWithoutAgendamentosInput, Prisma.ProcedimentoUncheckedCreateWithoutAgendamentosInput>
+  connectOrCreate?: Prisma.ProcedimentoCreateOrConnectWithoutAgendamentosInput
+  upsert?: Prisma.ProcedimentoUpsertWithoutAgendamentosInput
+  connect?: Prisma.ProcedimentoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProcedimentoUpdateToOneWithWhereWithoutAgendamentosInput, Prisma.ProcedimentoUpdateWithoutAgendamentosInput>, Prisma.ProcedimentoUncheckedUpdateWithoutAgendamentosInput>
+}
+
 export type ProcedimentoCreateNestedOneWithoutPrestadoresInput = {
   create?: Prisma.XOR<Prisma.ProcedimentoCreateWithoutPrestadoresInput, Prisma.ProcedimentoUncheckedCreateWithoutPrestadoresInput>
   connectOrCreate?: Prisma.ProcedimentoCreateOrConnectWithoutPrestadoresInput
@@ -478,6 +499,7 @@ export type ProcedimentoCreateWithoutMembrosInput = {
   updatedAt?: Date | string
   prestadores?: Prisma.PrestadorProcedimentoCreateNestedManyWithoutProcedimentoInput
   encaminhamentos?: Prisma.EncaminhamentoCreateNestedManyWithoutProcedimentoInput
+  agendamentos?: Prisma.AgendamentoProcedimentoCreateNestedManyWithoutProcedimentoInput
 }
 
 export type ProcedimentoUncheckedCreateWithoutMembrosInput = {
@@ -490,6 +512,7 @@ export type ProcedimentoUncheckedCreateWithoutMembrosInput = {
   updatedAt?: Date | string
   prestadores?: Prisma.PrestadorProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
   encaminhamentos?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutProcedimentoInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
 }
 
 export type ProcedimentoCreateOrConnectWithoutMembrosInput = {
@@ -517,6 +540,7 @@ export type ProcedimentoUpdateWithoutMembrosInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   prestadores?: Prisma.PrestadorProcedimentoUpdateManyWithoutProcedimentoNestedInput
   encaminhamentos?: Prisma.EncaminhamentoUpdateManyWithoutProcedimentoNestedInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUpdateManyWithoutProcedimentoNestedInput
 }
 
 export type ProcedimentoUncheckedUpdateWithoutMembrosInput = {
@@ -527,6 +551,73 @@ export type ProcedimentoUncheckedUpdateWithoutMembrosInput = {
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prestadores?: Prisma.PrestadorProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
+  encaminhamentos?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutProcedimentoNestedInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
+}
+
+export type ProcedimentoCreateWithoutAgendamentosInput = {
+  nome: string
+  codigo: string
+  tipo?: $Enums.TipoProcedimento
+  ativo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  membros?: Prisma.MembroProcedimentoCreateNestedManyWithoutProcedimentoInput
+  prestadores?: Prisma.PrestadorProcedimentoCreateNestedManyWithoutProcedimentoInput
+  encaminhamentos?: Prisma.EncaminhamentoCreateNestedManyWithoutProcedimentoInput
+}
+
+export type ProcedimentoUncheckedCreateWithoutAgendamentosInput = {
+  id?: number
+  nome: string
+  codigo: string
+  tipo?: $Enums.TipoProcedimento
+  ativo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  membros?: Prisma.MembroProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
+  prestadores?: Prisma.PrestadorProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
+  encaminhamentos?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutProcedimentoInput
+}
+
+export type ProcedimentoCreateOrConnectWithoutAgendamentosInput = {
+  where: Prisma.ProcedimentoWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProcedimentoCreateWithoutAgendamentosInput, Prisma.ProcedimentoUncheckedCreateWithoutAgendamentosInput>
+}
+
+export type ProcedimentoUpsertWithoutAgendamentosInput = {
+  update: Prisma.XOR<Prisma.ProcedimentoUpdateWithoutAgendamentosInput, Prisma.ProcedimentoUncheckedUpdateWithoutAgendamentosInput>
+  create: Prisma.XOR<Prisma.ProcedimentoCreateWithoutAgendamentosInput, Prisma.ProcedimentoUncheckedCreateWithoutAgendamentosInput>
+  where?: Prisma.ProcedimentoWhereInput
+}
+
+export type ProcedimentoUpdateToOneWithWhereWithoutAgendamentosInput = {
+  where?: Prisma.ProcedimentoWhereInput
+  data: Prisma.XOR<Prisma.ProcedimentoUpdateWithoutAgendamentosInput, Prisma.ProcedimentoUncheckedUpdateWithoutAgendamentosInput>
+}
+
+export type ProcedimentoUpdateWithoutAgendamentosInput = {
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo?: Prisma.EnumTipoProcedimentoFieldUpdateOperationsInput | $Enums.TipoProcedimento
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  membros?: Prisma.MembroProcedimentoUpdateManyWithoutProcedimentoNestedInput
+  prestadores?: Prisma.PrestadorProcedimentoUpdateManyWithoutProcedimentoNestedInput
+  encaminhamentos?: Prisma.EncaminhamentoUpdateManyWithoutProcedimentoNestedInput
+}
+
+export type ProcedimentoUncheckedUpdateWithoutAgendamentosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo?: Prisma.EnumTipoProcedimentoFieldUpdateOperationsInput | $Enums.TipoProcedimento
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  membros?: Prisma.MembroProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
   prestadores?: Prisma.PrestadorProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
   encaminhamentos?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutProcedimentoNestedInput
 }
@@ -540,6 +631,7 @@ export type ProcedimentoCreateWithoutPrestadoresInput = {
   updatedAt?: Date | string
   membros?: Prisma.MembroProcedimentoCreateNestedManyWithoutProcedimentoInput
   encaminhamentos?: Prisma.EncaminhamentoCreateNestedManyWithoutProcedimentoInput
+  agendamentos?: Prisma.AgendamentoProcedimentoCreateNestedManyWithoutProcedimentoInput
 }
 
 export type ProcedimentoUncheckedCreateWithoutPrestadoresInput = {
@@ -552,6 +644,7 @@ export type ProcedimentoUncheckedCreateWithoutPrestadoresInput = {
   updatedAt?: Date | string
   membros?: Prisma.MembroProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
   encaminhamentos?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutProcedimentoInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
 }
 
 export type ProcedimentoCreateOrConnectWithoutPrestadoresInput = {
@@ -579,6 +672,7 @@ export type ProcedimentoUpdateWithoutPrestadoresInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   membros?: Prisma.MembroProcedimentoUpdateManyWithoutProcedimentoNestedInput
   encaminhamentos?: Prisma.EncaminhamentoUpdateManyWithoutProcedimentoNestedInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUpdateManyWithoutProcedimentoNestedInput
 }
 
 export type ProcedimentoUncheckedUpdateWithoutPrestadoresInput = {
@@ -591,6 +685,7 @@ export type ProcedimentoUncheckedUpdateWithoutPrestadoresInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   membros?: Prisma.MembroProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
   encaminhamentos?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutProcedimentoNestedInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
 }
 
 export type ProcedimentoCreateWithoutEncaminhamentosInput = {
@@ -602,6 +697,7 @@ export type ProcedimentoCreateWithoutEncaminhamentosInput = {
   updatedAt?: Date | string
   membros?: Prisma.MembroProcedimentoCreateNestedManyWithoutProcedimentoInput
   prestadores?: Prisma.PrestadorProcedimentoCreateNestedManyWithoutProcedimentoInput
+  agendamentos?: Prisma.AgendamentoProcedimentoCreateNestedManyWithoutProcedimentoInput
 }
 
 export type ProcedimentoUncheckedCreateWithoutEncaminhamentosInput = {
@@ -614,6 +710,7 @@ export type ProcedimentoUncheckedCreateWithoutEncaminhamentosInput = {
   updatedAt?: Date | string
   membros?: Prisma.MembroProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
   prestadores?: Prisma.PrestadorProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUncheckedCreateNestedManyWithoutProcedimentoInput
 }
 
 export type ProcedimentoCreateOrConnectWithoutEncaminhamentosInput = {
@@ -641,6 +738,7 @@ export type ProcedimentoUpdateWithoutEncaminhamentosInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   membros?: Prisma.MembroProcedimentoUpdateManyWithoutProcedimentoNestedInput
   prestadores?: Prisma.PrestadorProcedimentoUpdateManyWithoutProcedimentoNestedInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUpdateManyWithoutProcedimentoNestedInput
 }
 
 export type ProcedimentoUncheckedUpdateWithoutEncaminhamentosInput = {
@@ -653,6 +751,7 @@ export type ProcedimentoUncheckedUpdateWithoutEncaminhamentosInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   membros?: Prisma.MembroProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
   prestadores?: Prisma.PrestadorProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
+  agendamentos?: Prisma.AgendamentoProcedimentoUncheckedUpdateManyWithoutProcedimentoNestedInput
 }
 
 
@@ -664,12 +763,14 @@ export type ProcedimentoCountOutputType = {
   membros: number
   prestadores: number
   encaminhamentos: number
+  agendamentos: number
 }
 
 export type ProcedimentoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   membros?: boolean | ProcedimentoCountOutputTypeCountMembrosArgs
   prestadores?: boolean | ProcedimentoCountOutputTypeCountPrestadoresArgs
   encaminhamentos?: boolean | ProcedimentoCountOutputTypeCountEncaminhamentosArgs
+  agendamentos?: boolean | ProcedimentoCountOutputTypeCountAgendamentosArgs
 }
 
 /**
@@ -703,6 +804,13 @@ export type ProcedimentoCountOutputTypeCountEncaminhamentosArgs<ExtArgs extends 
   where?: Prisma.EncaminhamentoWhereInput
 }
 
+/**
+ * ProcedimentoCountOutputType without action
+ */
+export type ProcedimentoCountOutputTypeCountAgendamentosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AgendamentoProcedimentoWhereInput
+}
+
 
 export type ProcedimentoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -715,6 +823,7 @@ export type ProcedimentoSelect<ExtArgs extends runtime.Types.Extensions.Internal
   membros?: boolean | Prisma.Procedimento$membrosArgs<ExtArgs>
   prestadores?: boolean | Prisma.Procedimento$prestadoresArgs<ExtArgs>
   encaminhamentos?: boolean | Prisma.Procedimento$encaminhamentosArgs<ExtArgs>
+  agendamentos?: boolean | Prisma.Procedimento$agendamentosArgs<ExtArgs>
   _count?: boolean | Prisma.ProcedimentoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["procedimento"]>
 
@@ -753,6 +862,7 @@ export type ProcedimentoInclude<ExtArgs extends runtime.Types.Extensions.Interna
   membros?: boolean | Prisma.Procedimento$membrosArgs<ExtArgs>
   prestadores?: boolean | Prisma.Procedimento$prestadoresArgs<ExtArgs>
   encaminhamentos?: boolean | Prisma.Procedimento$encaminhamentosArgs<ExtArgs>
+  agendamentos?: boolean | Prisma.Procedimento$agendamentosArgs<ExtArgs>
   _count?: boolean | Prisma.ProcedimentoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProcedimentoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -764,6 +874,7 @@ export type $ProcedimentoPayload<ExtArgs extends runtime.Types.Extensions.Intern
     membros: Prisma.$MembroProcedimentoPayload<ExtArgs>[]
     prestadores: Prisma.$PrestadorProcedimentoPayload<ExtArgs>[]
     encaminhamentos: Prisma.$EncaminhamentoPayload<ExtArgs>[]
+    agendamentos: Prisma.$AgendamentoProcedimentoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1170,6 +1281,7 @@ export interface Prisma__ProcedimentoClient<T, Null = never, ExtArgs extends run
   membros<T extends Prisma.Procedimento$membrosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Procedimento$membrosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembroProcedimentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   prestadores<T extends Prisma.Procedimento$prestadoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Procedimento$prestadoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrestadorProcedimentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   encaminhamentos<T extends Prisma.Procedimento$encaminhamentosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Procedimento$encaminhamentosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncaminhamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  agendamentos<T extends Prisma.Procedimento$agendamentosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Procedimento$agendamentosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgendamentoProcedimentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1668,6 +1780,30 @@ export type Procedimento$encaminhamentosArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.EncaminhamentoScalarFieldEnum | Prisma.EncaminhamentoScalarFieldEnum[]
+}
+
+/**
+ * Procedimento.agendamentos
+ */
+export type Procedimento$agendamentosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AgendamentoProcedimento
+   */
+  select?: Prisma.AgendamentoProcedimentoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AgendamentoProcedimento
+   */
+  omit?: Prisma.AgendamentoProcedimentoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AgendamentoProcedimentoInclude<ExtArgs> | null
+  where?: Prisma.AgendamentoProcedimentoWhereInput
+  orderBy?: Prisma.AgendamentoProcedimentoOrderByWithRelationInput | Prisma.AgendamentoProcedimentoOrderByWithRelationInput[]
+  cursor?: Prisma.AgendamentoProcedimentoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AgendamentoProcedimentoScalarFieldEnum | Prisma.AgendamentoProcedimentoScalarFieldEnum[]
 }
 
 /**
