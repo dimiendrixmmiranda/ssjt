@@ -621,6 +621,8 @@ model PacienteDoProtocoloDeExame {
 
   tiposDeExames String[] @default([])
 
+  endereco String?
+
   agenteComunitarioId Int?
   agenteComunitario AgenteComunitario? @relation(fields: [agenteComunitarioId],references: [id],onDelete: SetNull)
   recebido Boolean @default(false)

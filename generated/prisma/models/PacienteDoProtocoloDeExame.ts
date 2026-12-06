@@ -43,6 +43,7 @@ export type PacienteDoProtocoloDeExameMinAggregateOutputType = {
   protocoloDeExameId: number | null
   nomeDoPaciente: string | null
   dataDeNascimento: Date | null
+  endereco: string | null
   agenteComunitarioId: number | null
   recebido: boolean | null
   criadoEm: Date | null
@@ -54,6 +55,7 @@ export type PacienteDoProtocoloDeExameMaxAggregateOutputType = {
   protocoloDeExameId: number | null
   nomeDoPaciente: string | null
   dataDeNascimento: Date | null
+  endereco: string | null
   agenteComunitarioId: number | null
   recebido: boolean | null
   criadoEm: Date | null
@@ -66,6 +68,7 @@ export type PacienteDoProtocoloDeExameCountAggregateOutputType = {
   nomeDoPaciente: number
   dataDeNascimento: number
   tiposDeExames: number
+  endereco: number
   agenteComunitarioId: number
   recebido: number
   criadoEm: number
@@ -91,6 +94,7 @@ export type PacienteDoProtocoloDeExameMinAggregateInputType = {
   protocoloDeExameId?: true
   nomeDoPaciente?: true
   dataDeNascimento?: true
+  endereco?: true
   agenteComunitarioId?: true
   recebido?: true
   criadoEm?: true
@@ -102,6 +106,7 @@ export type PacienteDoProtocoloDeExameMaxAggregateInputType = {
   protocoloDeExameId?: true
   nomeDoPaciente?: true
   dataDeNascimento?: true
+  endereco?: true
   agenteComunitarioId?: true
   recebido?: true
   criadoEm?: true
@@ -114,6 +119,7 @@ export type PacienteDoProtocoloDeExameCountAggregateInputType = {
   nomeDoPaciente?: true
   dataDeNascimento?: true
   tiposDeExames?: true
+  endereco?: true
   agenteComunitarioId?: true
   recebido?: true
   criadoEm?: true
@@ -213,6 +219,7 @@ export type PacienteDoProtocoloDeExameGroupByOutputType = {
   nomeDoPaciente: string
   dataDeNascimento: Date
   tiposDeExames: string[]
+  endereco: string | null
   agenteComunitarioId: number | null
   recebido: boolean
   criadoEm: Date
@@ -248,6 +255,7 @@ export type PacienteDoProtocoloDeExameWhereInput = {
   nomeDoPaciente?: Prisma.StringFilter<"PacienteDoProtocoloDeExame"> | string
   dataDeNascimento?: Prisma.DateTimeFilter<"PacienteDoProtocoloDeExame"> | Date | string
   tiposDeExames?: Prisma.StringNullableListFilter<"PacienteDoProtocoloDeExame">
+  endereco?: Prisma.StringNullableFilter<"PacienteDoProtocoloDeExame"> | string | null
   agenteComunitarioId?: Prisma.IntNullableFilter<"PacienteDoProtocoloDeExame"> | number | null
   recebido?: Prisma.BoolFilter<"PacienteDoProtocoloDeExame"> | boolean
   criadoEm?: Prisma.DateTimeFilter<"PacienteDoProtocoloDeExame"> | Date | string
@@ -262,6 +270,7 @@ export type PacienteDoProtocoloDeExameOrderByWithRelationInput = {
   nomeDoPaciente?: Prisma.SortOrder
   dataDeNascimento?: Prisma.SortOrder
   tiposDeExames?: Prisma.SortOrder
+  endereco?: Prisma.SortOrderInput | Prisma.SortOrder
   agenteComunitarioId?: Prisma.SortOrderInput | Prisma.SortOrder
   recebido?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
@@ -279,6 +288,7 @@ export type PacienteDoProtocoloDeExameWhereUniqueInput = Prisma.AtLeast<{
   nomeDoPaciente?: Prisma.StringFilter<"PacienteDoProtocoloDeExame"> | string
   dataDeNascimento?: Prisma.DateTimeFilter<"PacienteDoProtocoloDeExame"> | Date | string
   tiposDeExames?: Prisma.StringNullableListFilter<"PacienteDoProtocoloDeExame">
+  endereco?: Prisma.StringNullableFilter<"PacienteDoProtocoloDeExame"> | string | null
   agenteComunitarioId?: Prisma.IntNullableFilter<"PacienteDoProtocoloDeExame"> | number | null
   recebido?: Prisma.BoolFilter<"PacienteDoProtocoloDeExame"> | boolean
   criadoEm?: Prisma.DateTimeFilter<"PacienteDoProtocoloDeExame"> | Date | string
@@ -293,6 +303,7 @@ export type PacienteDoProtocoloDeExameOrderByWithAggregationInput = {
   nomeDoPaciente?: Prisma.SortOrder
   dataDeNascimento?: Prisma.SortOrder
   tiposDeExames?: Prisma.SortOrder
+  endereco?: Prisma.SortOrderInput | Prisma.SortOrder
   agenteComunitarioId?: Prisma.SortOrderInput | Prisma.SortOrder
   recebido?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
@@ -313,6 +324,7 @@ export type PacienteDoProtocoloDeExameScalarWhereWithAggregatesInput = {
   nomeDoPaciente?: Prisma.StringWithAggregatesFilter<"PacienteDoProtocoloDeExame"> | string
   dataDeNascimento?: Prisma.DateTimeWithAggregatesFilter<"PacienteDoProtocoloDeExame"> | Date | string
   tiposDeExames?: Prisma.StringNullableListFilter<"PacienteDoProtocoloDeExame">
+  endereco?: Prisma.StringNullableWithAggregatesFilter<"PacienteDoProtocoloDeExame"> | string | null
   agenteComunitarioId?: Prisma.IntNullableWithAggregatesFilter<"PacienteDoProtocoloDeExame"> | number | null
   recebido?: Prisma.BoolWithAggregatesFilter<"PacienteDoProtocoloDeExame"> | boolean
   criadoEm?: Prisma.DateTimeWithAggregatesFilter<"PacienteDoProtocoloDeExame"> | Date | string
@@ -323,6 +335,7 @@ export type PacienteDoProtocoloDeExameCreateInput = {
   nomeDoPaciente: string
   dataDeNascimento: Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameCreatetiposDeExamesInput | string[]
+  endereco?: string | null
   recebido?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -336,6 +349,7 @@ export type PacienteDoProtocoloDeExameUncheckedCreateInput = {
   nomeDoPaciente: string
   dataDeNascimento: Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameCreatetiposDeExamesInput | string[]
+  endereco?: string | null
   agenteComunitarioId?: number | null
   recebido?: boolean
   criadoEm?: Date | string
@@ -346,6 +360,7 @@ export type PacienteDoProtocoloDeExameUpdateInput = {
   nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
   dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameUpdatetiposDeExamesInput | string[]
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recebido?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -359,6 +374,7 @@ export type PacienteDoProtocoloDeExameUncheckedUpdateInput = {
   nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
   dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameUpdatetiposDeExamesInput | string[]
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   recebido?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -371,6 +387,7 @@ export type PacienteDoProtocoloDeExameCreateManyInput = {
   nomeDoPaciente: string
   dataDeNascimento: Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameCreatetiposDeExamesInput | string[]
+  endereco?: string | null
   agenteComunitarioId?: number | null
   recebido?: boolean
   criadoEm?: Date | string
@@ -381,6 +398,7 @@ export type PacienteDoProtocoloDeExameUpdateManyMutationInput = {
   nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
   dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameUpdatetiposDeExamesInput | string[]
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recebido?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -392,6 +410,7 @@ export type PacienteDoProtocoloDeExameUncheckedUpdateManyInput = {
   nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
   dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameUpdatetiposDeExamesInput | string[]
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   recebido?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -422,6 +441,7 @@ export type PacienteDoProtocoloDeExameCountOrderByAggregateInput = {
   nomeDoPaciente?: Prisma.SortOrder
   dataDeNascimento?: Prisma.SortOrder
   tiposDeExames?: Prisma.SortOrder
+  endereco?: Prisma.SortOrder
   agenteComunitarioId?: Prisma.SortOrder
   recebido?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
@@ -439,6 +459,7 @@ export type PacienteDoProtocoloDeExameMaxOrderByAggregateInput = {
   protocoloDeExameId?: Prisma.SortOrder
   nomeDoPaciente?: Prisma.SortOrder
   dataDeNascimento?: Prisma.SortOrder
+  endereco?: Prisma.SortOrder
   agenteComunitarioId?: Prisma.SortOrder
   recebido?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
@@ -450,6 +471,7 @@ export type PacienteDoProtocoloDeExameMinOrderByAggregateInput = {
   protocoloDeExameId?: Prisma.SortOrder
   nomeDoPaciente?: Prisma.SortOrder
   dataDeNascimento?: Prisma.SortOrder
+  endereco?: Prisma.SortOrder
   agenteComunitarioId?: Prisma.SortOrder
   recebido?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
@@ -559,6 +581,7 @@ export type PacienteDoProtocoloDeExameCreateWithoutProtocoloDeExameInput = {
   nomeDoPaciente: string
   dataDeNascimento: Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameCreatetiposDeExamesInput | string[]
+  endereco?: string | null
   recebido?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -570,6 +593,7 @@ export type PacienteDoProtocoloDeExameUncheckedCreateWithoutProtocoloDeExameInpu
   nomeDoPaciente: string
   dataDeNascimento: Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameCreatetiposDeExamesInput | string[]
+  endereco?: string | null
   agenteComunitarioId?: number | null
   recebido?: boolean
   criadoEm?: Date | string
@@ -611,6 +635,7 @@ export type PacienteDoProtocoloDeExameScalarWhereInput = {
   nomeDoPaciente?: Prisma.StringFilter<"PacienteDoProtocoloDeExame"> | string
   dataDeNascimento?: Prisma.DateTimeFilter<"PacienteDoProtocoloDeExame"> | Date | string
   tiposDeExames?: Prisma.StringNullableListFilter<"PacienteDoProtocoloDeExame">
+  endereco?: Prisma.StringNullableFilter<"PacienteDoProtocoloDeExame"> | string | null
   agenteComunitarioId?: Prisma.IntNullableFilter<"PacienteDoProtocoloDeExame"> | number | null
   recebido?: Prisma.BoolFilter<"PacienteDoProtocoloDeExame"> | boolean
   criadoEm?: Prisma.DateTimeFilter<"PacienteDoProtocoloDeExame"> | Date | string
@@ -621,6 +646,7 @@ export type PacienteDoProtocoloDeExameCreateWithoutAgenteComunitarioInput = {
   nomeDoPaciente: string
   dataDeNascimento: Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameCreatetiposDeExamesInput | string[]
+  endereco?: string | null
   recebido?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -633,6 +659,7 @@ export type PacienteDoProtocoloDeExameUncheckedCreateWithoutAgenteComunitarioInp
   nomeDoPaciente: string
   dataDeNascimento: Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameCreatetiposDeExamesInput | string[]
+  endereco?: string | null
   recebido?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -669,6 +696,7 @@ export type PacienteDoProtocoloDeExameCreateManyProtocoloDeExameInput = {
   nomeDoPaciente: string
   dataDeNascimento: Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameCreatetiposDeExamesInput | string[]
+  endereco?: string | null
   agenteComunitarioId?: number | null
   recebido?: boolean
   criadoEm?: Date | string
@@ -679,6 +707,7 @@ export type PacienteDoProtocoloDeExameUpdateWithoutProtocoloDeExameInput = {
   nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
   dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameUpdatetiposDeExamesInput | string[]
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recebido?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -690,6 +719,7 @@ export type PacienteDoProtocoloDeExameUncheckedUpdateWithoutProtocoloDeExameInpu
   nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
   dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameUpdatetiposDeExamesInput | string[]
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   recebido?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -701,6 +731,7 @@ export type PacienteDoProtocoloDeExameUncheckedUpdateManyWithoutProtocoloDeExame
   nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
   dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameUpdatetiposDeExamesInput | string[]
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   recebido?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -713,6 +744,7 @@ export type PacienteDoProtocoloDeExameCreateManyAgenteComunitarioInput = {
   nomeDoPaciente: string
   dataDeNascimento: Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameCreatetiposDeExamesInput | string[]
+  endereco?: string | null
   recebido?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -722,6 +754,7 @@ export type PacienteDoProtocoloDeExameUpdateWithoutAgenteComunitarioInput = {
   nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
   dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameUpdatetiposDeExamesInput | string[]
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recebido?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -734,6 +767,7 @@ export type PacienteDoProtocoloDeExameUncheckedUpdateWithoutAgenteComunitarioInp
   nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
   dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameUpdatetiposDeExamesInput | string[]
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recebido?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -745,6 +779,7 @@ export type PacienteDoProtocoloDeExameUncheckedUpdateManyWithoutAgenteComunitari
   nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
   dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tiposDeExames?: Prisma.PacienteDoProtocoloDeExameUpdatetiposDeExamesInput | string[]
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recebido?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -758,6 +793,7 @@ export type PacienteDoProtocoloDeExameSelect<ExtArgs extends runtime.Types.Exten
   nomeDoPaciente?: boolean
   dataDeNascimento?: boolean
   tiposDeExames?: boolean
+  endereco?: boolean
   agenteComunitarioId?: boolean
   recebido?: boolean
   criadoEm?: boolean
@@ -772,6 +808,7 @@ export type PacienteDoProtocoloDeExameSelectCreateManyAndReturn<ExtArgs extends 
   nomeDoPaciente?: boolean
   dataDeNascimento?: boolean
   tiposDeExames?: boolean
+  endereco?: boolean
   agenteComunitarioId?: boolean
   recebido?: boolean
   criadoEm?: boolean
@@ -786,6 +823,7 @@ export type PacienteDoProtocoloDeExameSelectUpdateManyAndReturn<ExtArgs extends 
   nomeDoPaciente?: boolean
   dataDeNascimento?: boolean
   tiposDeExames?: boolean
+  endereco?: boolean
   agenteComunitarioId?: boolean
   recebido?: boolean
   criadoEm?: boolean
@@ -800,13 +838,14 @@ export type PacienteDoProtocoloDeExameSelectScalar = {
   nomeDoPaciente?: boolean
   dataDeNascimento?: boolean
   tiposDeExames?: boolean
+  endereco?: boolean
   agenteComunitarioId?: boolean
   recebido?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
 }
 
-export type PacienteDoProtocoloDeExameOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "protocoloDeExameId" | "nomeDoPaciente" | "dataDeNascimento" | "tiposDeExames" | "agenteComunitarioId" | "recebido" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["pacienteDoProtocoloDeExame"]>
+export type PacienteDoProtocoloDeExameOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "protocoloDeExameId" | "nomeDoPaciente" | "dataDeNascimento" | "tiposDeExames" | "endereco" | "agenteComunitarioId" | "recebido" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["pacienteDoProtocoloDeExame"]>
 export type PacienteDoProtocoloDeExameInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   protocoloDeExame?: boolean | Prisma.ProtocoloDeExameDefaultArgs<ExtArgs>
   agenteComunitario?: boolean | Prisma.PacienteDoProtocoloDeExame$agenteComunitarioArgs<ExtArgs>
@@ -832,6 +871,7 @@ export type $PacienteDoProtocoloDeExamePayload<ExtArgs extends runtime.Types.Ext
     nomeDoPaciente: string
     dataDeNascimento: Date
     tiposDeExames: string[]
+    endereco: string | null
     agenteComunitarioId: number | null
     recebido: boolean
     criadoEm: Date
@@ -1266,6 +1306,7 @@ export interface PacienteDoProtocoloDeExameFieldRefs {
   readonly nomeDoPaciente: Prisma.FieldRef<"PacienteDoProtocoloDeExame", 'String'>
   readonly dataDeNascimento: Prisma.FieldRef<"PacienteDoProtocoloDeExame", 'DateTime'>
   readonly tiposDeExames: Prisma.FieldRef<"PacienteDoProtocoloDeExame", 'String[]'>
+  readonly endereco: Prisma.FieldRef<"PacienteDoProtocoloDeExame", 'String'>
   readonly agenteComunitarioId: Prisma.FieldRef<"PacienteDoProtocoloDeExame", 'Int'>
   readonly recebido: Prisma.FieldRef<"PacienteDoProtocoloDeExame", 'Boolean'>
   readonly criadoEm: Prisma.FieldRef<"PacienteDoProtocoloDeExame", 'DateTime'>

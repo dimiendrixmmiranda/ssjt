@@ -320,3 +320,77 @@ export async function PUT(request: Request, { params }: Contexto) {
         )
     }
 }
+
+import { auth } from "@/auth"
+
+export async function DELETE(
+    request: Request,
+    { params }: Contexto
+) {
+    try {
+        const sessao = await auth()
+
+        if (!sessao?.user?.id) {
+            return NextResponse.json(
+                { erro: "Não autorizado." },
+                { status: 401 }
+            )
+        }
+
+        const { id } = await params
+        const prestadorId = Number(id)
+
+        if (!Number.isInteger(prestadorId) || prestadorId <= 0) {
+            return NextResponse.json(
+                { erro: "ID do prestador inválido." },
+                { status: 400 }
+            )
+        }
+
+        const prestadorExistente = await prisma.prestador.findUnique({
+            where: { id: prestadorId },
+            select: { id: true },
+        })
+
+        if (!prestadorExistente) {
+            return NextResponse.json(
+                { erro: "Prestador não encontrado." },
+                { status: 404 }
+            )
+        }
+
+        await prisma.prestador.delete({
+            where: { id: prestadorId },
+        })
+
+        return NextResponse.json({
+            mensagem: "Prestador excluído com sucesso.",
+        })
+
+    } catch (erro) {
+        console.error("Erro ao excluir prestador:", erro)
+
+        const erroPrisma = erro as { code?: string }
+
+        if (erroPrisma.code === "P2003") {
+            return NextResponse.json(
+                {
+                    erro: "Não é possível excluir este prestador porque ele possui registros vinculados.",
+                },
+                { status: 409 }
+            )
+        }
+
+        if (erroPrisma.code === "P2025") {
+            return NextResponse.json(
+                { erro: "Prestador não encontrado." },
+                { status: 404 }
+            )
+        }
+
+        return NextResponse.json(
+            { erro: "Erro ao excluir prestador." },
+            { status: 500 }
+        )
+    }
+}

@@ -107,6 +107,8 @@ export async function PATCH(
                             (exame: string) => exame.trim()
                         ),
 
+                        endereco: paciente.endereco,
+
                         agenteComunitarioId: paciente.agenteComunitarioId
                             ? Number(paciente.agenteComunitarioId)
                             : null,

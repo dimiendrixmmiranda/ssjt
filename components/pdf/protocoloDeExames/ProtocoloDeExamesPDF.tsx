@@ -9,6 +9,7 @@ import {
 
 import CabecalhoProtocolo from "./CabecalhoProtocolo"
 import TabelaProtocolo from "./TabelaProtocolo"
+import { formatarDataHora } from "@/utils/formatarDataEHora"
 
 interface PacienteDoProtocolo {
     id: number
@@ -79,12 +80,23 @@ export default function ProtocoloDeExamesPDF({
                             unidadeDeAtendimento={protocolo.unidadeDeAtendimento.nome}
                             dataDaRealizacaoDoExame={protocolo.dataDaRealizacaoDoExame}
                         />
-
                         <TabelaProtocolo
                             pacientes={protocolo.listaDePacientes}
                             prestador={protocolo.prestador.nome}
                             agentes={agentes}
                         />
+                        <View style={{ marginTop: 'auto', marginBottom: 20, display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
+                            <View>
+                                <Text>
+                                    Assinatura do Responsável: ____________________________________
+                                </Text>
+                            </View>
+                            <View>
+                                <Text>
+                                    {formatarDataHora(new Date())}
+                                </Text>
+                            </View>
+                        </View>
                     </View>
                     <Text
                         style={styles.rodape}

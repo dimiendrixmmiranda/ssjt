@@ -1,8 +1,9 @@
 import BotaoDeAcao from "@/components/botaoDeAcao/BotaoDeAcao"
+import { useUsuarios } from "@/hooks/useListaDeUsuarios"
 import { signOut } from "next-auth/react"
 import Image from "next/image"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { BiSolidLocationPlus } from "react-icons/bi"
 import { BsMoon } from "react-icons/bs"
 import { FaHome, FaProcedures, FaRegBell, FaUserPlus } from "react-icons/fa"
@@ -14,12 +15,73 @@ import { LuUserCog } from "react-icons/lu"
 import { RiServiceLine } from "react-icons/ri"
 import { SiModelcontextprotocol } from "react-icons/si"
 import { TbNotebook } from "react-icons/tb"
+import { useEffect, useState } from "react";
 
 interface TemplateProps {
     children: React.ReactNode
 }
 
+interface UsuarioLogado {
+    id: string;
+    nome: string;
+    email: string;
+    imagem: string | null;
+    ativo: boolean;
+    tipoDeConta: string;
+    dataDeNascimento: string;
+    localId: number | null;
+    createdAt: string;
+    updatedAt: string;
+    local: {
+        id: number;
+        nome: string;
+    } | null;
+}
 export default function Template({ children }: TemplateProps) {
+    const router = useRouter()
+
+    const [usuarioLogado, setUsuarioLogado] = useState<UsuarioLogado | null>(null)
+    const [carregandoUsuario, setCarregandoUsuario] = useState(true)
+    console.log(usuarioLogado?.tipoDeConta)
+    useEffect(() => {
+        let ativo = true
+
+        async function buscarUsuarioLogado() {
+            try {
+                const resposta = await fetch("/api/usuario-logado")
+
+                if (!resposta.ok) {
+                    router.replace("/")
+                    return
+                }
+
+                const dados = await resposta.json()
+
+                if (!dados.usuario) {
+                    router.replace("/")
+                    return
+                }
+
+                if (ativo) {
+                    setUsuarioLogado(dados.usuario)
+                }
+            } catch (erro) {
+                console.error("Erro ao buscar usuário logado:", erro)
+                router.replace("/")
+            } finally {
+                if (ativo) {
+                    setCarregandoUsuario(false)
+                }
+            }
+        }
+
+        buscarUsuarioLogado()
+
+        return () => {
+            ativo = false
+        }
+    }, [router])
+
     const pathname = usePathname()
 
     async function handleSair() {
@@ -28,9 +90,23 @@ export default function Template({ children }: TemplateProps) {
         })
     }
 
+    if (carregandoUsuario) {
+        return (
+            <div className="h-screen w-full flex items-center justify-center">
+                <p className="text-4xl font-bold text-verde">
+                    Carregando dashboard...
+                </p>
+            </div>
+        )
+    }
+
+    if (!usuarioLogado) {
+        return null
+    }
+
     return (
-        <section className="h-screen overflow-hidden lg:grid lg:grid-cols-[300px_minmax(0,1fr)]">
-            <div className="w-full h-screen flex flex-col font-oswald font-bold bg-white border-r-2 border-verde-escuro overflow-hidden">
+        <section className="h-[100vh] lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:grid-rows-[1fr_30px]">
+            <div className="w-full flex flex-col font-oswald font-bold bg-white border-r-2 border-verde-escuro overflow-hidden row-start-1 row-end-2 col-start-1 col-end-1">
                 <div className="py-4">
                     <div className="relative w-full h-[180px]">
                         <Image alt="Logo do sistema SSJT" src={'/logo/logo-sistema-de-saude.png'} fill className="object-contain p-2" />
@@ -44,13 +120,13 @@ export default function Template({ children }: TemplateProps) {
                                 <p>Início</p>
                             </Link>
                         </li>
-                        <li>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/criar-usuario'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/criar-usuario' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <FaUserPlus />
                                 <p>Criar Usuário</p>
                             </Link>
                         </li>
-                        <li>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/criar-local'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/criar-local' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <BiSolidLocationPlus />
                                 <p>Criar Local</p>
@@ -80,19 +156,19 @@ export default function Template({ children }: TemplateProps) {
                                 <p>Criar Prestador</p>
                             </Link>
                         </li>
-                        <li>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/criar-paciente'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/criar-paciente' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <FaUserPen />
                                 <p>Criar Paciente</p>
                             </Link>
                         </li>
-                        <li>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/consultas-e-exames'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/consultas-e-exames' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <FaUserPen />
                                 <p>Consultas e Exames</p>
                             </Link>
                         </li>
-                        <li>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/documentos'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/documentos' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <GrDocumentDownload />
                                 <p>Documentos</p>
@@ -104,13 +180,13 @@ export default function Template({ children }: TemplateProps) {
                                 <p>Protocolo de Exames</p>
                             </Link>
                         </li>
-                        <li>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/agentes-comunitarios'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/agentes-comunitarios' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <SiModelcontextprotocol />
                                 <p>Agentes Comunitários</p>
                             </Link>
                         </li>
-                        <li>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/liberacao-raiox'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/liberacao-raiox' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <FaUserDoctor />
                                 <p>Liberação de Raio-X</p>
@@ -135,8 +211,25 @@ export default function Template({ children }: TemplateProps) {
                         </div> */}
                 </div>
             </div>
-            <div className="min-w-0 min-h-0 w-full h-screen max-w-full overflow-y-auto">
+            <div className="min-w-0 min-h-0 w-full max-w-full overflow-y-auto col-start-2 col-end-3 row-start-1 row-end-2 h-full">
                 {children}
+            </div>
+            <div className="bg-verde-escuro row-start-2 row-end-3 col-start-1 col-end-3 border-t-2 border-white p-1 px-4 flex items-center justify-between text-[.65em] xl:text-[.8em] 2xl:text-[.95em]">
+                <div className="text-white">
+                    <p>Usuário Logado: <b>{usuarioLogado?.nome}</b></p>
+                </div>
+                <div className="text-white">
+                    <p>Unidade: <b>{usuarioLogado?.local?.nome || "Não Informado"}</b></p>
+                </div>
+                <div className="text-white">
+                    <p>Tipo de conta: <b>{usuarioLogado?.tipoDeConta.replaceAll('_', ' ')}</b></p>
+                </div>
+                <div className="text-white">
+                    <p>Produzido por <b>Dimi Endrix Martins Miranda</b></p>
+                </div>
+                <div className="text-white">
+                    <p>Versão <b>1.5.2</b></p>
+                </div>
             </div>
         </section>
     )

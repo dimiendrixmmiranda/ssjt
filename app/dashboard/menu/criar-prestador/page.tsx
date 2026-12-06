@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Template from "../Template"
 import { RiServiceLine } from "react-icons/ri"
 import InputTexto from "@/components/inputs/InputTexto"
@@ -15,14 +15,15 @@ import { PrestadorComRelacoes, usePrestadores } from "@/hooks/usePrestadores"
 import { FiEdit } from "react-icons/fi"
 import { Dialog } from "primereact/dialog"
 import InputSelect from "@/components/inputs/InputSelect"
-import { MdOutlineHomeRepairService } from "react-icons/md"
+import { MdOutlineFilterList, MdOutlineFilterListOff, MdOutlineHomeRepairService } from "react-icons/md"
 import { useLocais } from "@/hooks/useListaDeLocais"
+import { Paginator, PaginatorPageChangeEvent } from "primereact/paginator"
 
 export default function Page() {
     const { especialidades } = useEspecialidades()
     const { procedimentos } = useProcedimentos()
     const { locais } = useLocais()
-    const { prestadores, buscarPrestadores } = usePrestadores()
+    const { prestadores, buscarPrestadores, carregandoPrestadores } = usePrestadores()
 
     const [tipo, setTipo] = useState<TipoDoPrestador>(TipoDoPrestador.MEDICO)
     const [nomeDoPrestador, setNomeDoPrestador] = useState('')
@@ -128,6 +129,65 @@ export default function Page() {
 
     const [buscarEspecialidadeEdicao, setBuscarEspecialidadeEdicao] = useState("")
     const [buscarProcedimentoEdicao, setBuscarProcedimentoEdicao] = useState("")
+
+    const [filtroPorNome, setFiltroPorNome] = useState("")
+    const [filtroPorEspecialidadeProcedimento, setFiltroPorEspecialidadeProcedimento] = useState("")
+
+    const [nomeAplicado, setNomeAplicado] = useState("")
+    const [especialidadeProcedimentoAplicado, setEspecialidadeProcedimentoAplicado] = useState("")
+
+    const [first, setFirst] = useState(0)
+    const [rows, setRows] = useState(8)
+
+    const [dialogExcluirPrestador, setDialogExcluirPrestador] = useState(false)
+    const [prestadorParaExcluir, setPrestadorParaExcluir] = useState<number | null>(null)
+
+    const prestadoresFiltrados = prestadores.filter((prestador) => {
+        const nomePrestador = prestador.nome.toLowerCase()
+
+        const correspondeNome = nomePrestador.includes(
+            nomeAplicado.toLowerCase()
+        )
+
+        const especialidadesDoPrestador = prestador.especialidades
+            .map((item) => item.especialidade.nome)
+            .join(" ")
+            .toLowerCase()
+
+        const procedimentosDoPrestador = prestador.procedimentos
+            .map((item) => item.procedimento.nome)
+            .join(" ")
+            .toLowerCase()
+
+        const especialidadesEProcedimentos =
+            `${especialidadesDoPrestador} ${procedimentosDoPrestador}`
+
+        const correspondeEspecialidadeProcedimento =
+            especialidadesEProcedimentos.includes(
+                especialidadeProcedimentoAplicado.toLowerCase()
+            )
+
+        return correspondeNome && correspondeEspecialidadeProcedimento
+    })
+
+    function handleFiltrar() {
+        setNomeAplicado(filtroPorNome.trim())
+        setEspecialidadeProcedimentoAplicado(
+            filtroPorEspecialidadeProcedimento.trim()
+        )
+
+        setFirst(0)
+    }
+
+    function handleLimparFiltros() {
+        setFiltroPorNome("")
+        setFiltroPorEspecialidadeProcedimento("")
+
+        setNomeAplicado("")
+        setEspecialidadeProcedimentoAplicado("")
+
+        setFirst(0)
+    }
 
     async function cadastrarPrestador() {
         setDialogConfirmacao(false)
@@ -440,9 +500,59 @@ export default function Page() {
         )
     }
 
+    const totalPrestadores = prestadoresFiltrados.length
+
+    const prestadoresPaginados = prestadoresFiltrados.slice(
+        first,
+        first + rows
+    )
+
+    useEffect(() => {
+        const ultimoFirstPossivel =
+            totalPrestadores > 0
+                ? Math.floor((totalPrestadores - 1) / rows) * rows
+                : 0
+
+        if (first > ultimoFirstPossivel) {
+            setFirst(ultimoFirstPossivel)
+        }
+    }, [first, rows, totalPrestadores])
+
+    async function handleExcluirPrestador(id: number) {
+        try {
+            const resposta = await fetch(`/api/criar-prestador/${id}`, {
+                method: "DELETE",
+            })
+
+            const resultado = await resposta.json()
+
+            if (!resposta.ok) {
+                throw new Error(resultado.erro)
+            }
+
+            await buscarPrestadores()
+
+            // Feche o diálogo de confirmação, se houver.
+            setDialogExcluirPrestador(false)
+
+        } catch (erro) {
+            console.error("Erro ao excluir prestador:", erro)
+        }
+    }
+
+    if (carregandoPrestadores) {
+        return (
+            <Template>
+                <div className="text-verde-escuro flex flex-col justify-center items-center gap-4 min-h-[100vh] max-h-[100vh] overflow-y-scroll p-4">
+                    <h3 className="font-bold text-6xl">Carregando...</h3>
+                </div>
+            </Template>
+        )
+    }
+
     return (
         <Template>
-            <div className="p-4 text-verde-escuro flex flex-col gap-4 max-h-[100vh] overflow-y-scroll">
+            <div className="p-4 text-verde-escuro flex flex-col gap-4">
                 <div className="flex items-center gap-2">
                     <div className="font-bold text-5xl">
                         <RiServiceLine />
@@ -714,20 +824,80 @@ export default function Page() {
                             <FaList />
                             <h2>Prestadores já cadastradas</h2>
                         </div>
-                        {/* <div className="grid grid-cols-2 gap-4">
-                                                <div className="flex flex-col">
-                                                    <label htmlFor="filtroPorNome">Buscar por nome do local:</label>
-                                                    <input type="search" name="filtroPorNome" id="filtroPorNome" value={filtroPorNome} onChange={(e) => setFiltroPorNome(e.target.value)} className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]" />
-                                                </div>
-                                                <div className="flex flex-col">
-                                                    <label htmlFor="filtroPorCidade">Buscar por cidade:</label>
-                                                    <input type="search" name="filtroPorCidade" id="filtroPorCidade" value={filtroPorCidade} onChange={(e) => setFiltroPorCidade(e.target.value)} className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]" />
-                                                </div>
-                                            </div> */}
+
+
+                        <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
+                            {/* Filtro por nome */}
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor="filtroPorNome">
+                                    Buscar por nome do prestador:
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="filtroPorNome"
+                                    value={filtroPorNome}
+                                    onChange={(e) => setFiltroPorNome(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault()
+                                            handleFiltrar()
+                                        }
+                                    }}
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]"
+                                />
+                            </div>
+
+                            {/* Filtro por especialidade/procedimento */}
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor="filtroPorEspecialidadeProcedimento">
+                                    Buscar por especialidade/procedimento:
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="filtroPorEspecialidadeProcedimento"
+                                    value={filtroPorEspecialidadeProcedimento}
+                                    onChange={(e) =>
+                                        setFiltroPorEspecialidadeProcedimento(e.target.value)
+                                    }
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault()
+                                            handleFiltrar()
+                                        }
+                                    }}
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]"
+                                />
+                            </div>
+
+                            {/* Botões */}
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={handleLimparFiltros}
+                                    className="flex items-center gap-2 border border-red-600 text-red-600 p-2 rounded-lg hover:bg-red-600 hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterListOff />
+                                    <span>Limpar</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={handleFiltrar}
+                                    className="flex items-center gap-2 border border-verde p-2 rounded-lg hover:bg-verde hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterList />
+                                    <span>Filtrar</span>
+                                </button>
+                            </div>
+                        </div>
+
                         <div className="w-full min-w-0 max-w-full overflow-x-auto">
-                            <table className="w-[900px] table-fixed border-collapse text-left xl:w-full">
+                            <table className="w-[950px] table-fixed border-collapse text-left xl:w-full">
                                 <thead>
                                     <tr className="border-b-2 border-verde-escuro">
+                                        <th className="w-[50px] p-2">Cor</th>
                                         <th className="w-[250px] p-2">Nome do prestador</th>
                                         <th className="w-[180px] p-2 text-center">Tipo</th>
                                         <th className="w-[240px] p-2">Especialidade/Procedimento</th>
@@ -740,11 +910,11 @@ export default function Page() {
                                 </thead>
 
                                 <tbody>
-                                    {prestadores.length > 0 ? (
-                                        prestadores.map((prestador) => {
-                                            console.log(prestador) // aqui aparece a lista de procedimentos e especialdiades 
+                                    {prestadoresPaginados.length > 0 ? (
+                                        prestadoresPaginados.map((prestador) => {
                                             return (
                                                 <tr key={prestador.id} className="border-b border-gray-300">
+                                                    <td className="p-2 flex justify-center items-center mt-5"><div className="w-5 h-5 rounded-full" style={{backgroundColor: `${prestador.cor}`}}/></td>
                                                     <td className="p-2">{prestador.nome}</td>
                                                     <td className="p-2 capitalize text-center">{prestador.tipo.replaceAll('_', ' ').toLowerCase()}</td>
                                                     <td className="my-auto">
@@ -806,7 +976,10 @@ export default function Page() {
 
                                                             <button
                                                                 type="button"
-                                                                onClick={() => abrirConfirmacaoExclusao(prestador)}
+                                                                onClick={() => {
+                                                                    setPrestadorParaExcluir(prestador.id)
+                                                                    setDialogExcluirPrestador(true)
+                                                                }}
                                                                 className="rounded-lg border h-7 w-11 border-red-600 flex justify-center items-center text-red-600 hover:bg-red-600 hover:text-white"
                                                                 title="Excluir"
                                                             >
@@ -828,14 +1001,37 @@ export default function Page() {
                                         })
                                     ) : (
                                         <tr>
-                                            <td colSpan={3} className="p-4 text-center">
-                                                Nenhuma especialidade cadastrada.
+                                            <td colSpan={8} className="p-4 text-center">
+                                                Nenhum prestador encontrado com os filtros informados.
                                             </td>
                                         </tr>
                                     )}
                                 </tbody>
                             </table>
                         </div>
+
+
+                        <div className="flex justify-between items-center gap-3">
+                            <p className="text-sm text-gray-600">
+                                Mostrando {totalPrestadores > 0 ? first + 1 : 0} a{" "}
+                                {Math.min(first + rows, totalPrestadores)} de{" "}
+                                {totalPrestadores} prestadores
+                            </p>
+                            <div className="flex-1">
+                                <Paginator
+                                    first={first}
+                                    rows={rows}
+                                    totalRecords={totalPrestadores}
+                                    rowsPerPageOptions={[8, 16, 24, 32]}
+                                    onPageChange={(event: PaginatorPageChangeEvent) => {
+                                        setFirst(event.first)
+                                        setRows(event.rows)
+                                    }}
+                                    template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
+                                />
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -933,12 +1129,12 @@ export default function Page() {
                         <label className="font-semibold">Cor do prestador</label>
 
                         <div className="flex flex-wrap gap-3">
-                            {CORES_PRESTADORES.map((cor) => {
+                            {CORES_PRESTADORES.map((cor, i) => {
                                 const indisponivel = corEstaEmUso(cor)
 
                                 return (
                                     <button
-                                        key={cor}
+                                        key={i}
                                         type="button"
                                         disabled={indisponivel}
                                         onClick={() => setCorSelecionada(cor)}
@@ -1211,6 +1407,22 @@ export default function Page() {
                 textoConfirmar="Entendi"
                 aoConfirmar={() => setDialogResultado(false)}
                 aoCancelar={() => setDialogResultado(false)}
+            />
+
+            <DialogPersonalizado
+                visivel={dialogExcluirPrestador}
+                titulo="Excluir prestador"
+                mensagem="Tem certeza de que deseja excluir este prestador? Essa ação não poderá ser desfeita."
+                textoConfirmar="Excluir"
+                aoConfirmar={() => {
+                    if (prestadorParaExcluir !== null) {
+                        handleExcluirPrestador(prestadorParaExcluir)
+                    }
+                }}
+                aoCancelar={() => {
+                    setDialogExcluirPrestador(false)
+                    setPrestadorParaExcluir(null)
+                }}
             />
         </Template>
     )

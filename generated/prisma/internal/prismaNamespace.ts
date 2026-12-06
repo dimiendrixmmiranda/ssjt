@@ -2007,6 +2007,7 @@ export const PacienteDoProtocoloDeExameScalarFieldEnum = {
   nomeDoPaciente: 'nomeDoPaciente',
   dataDeNascimento: 'dataDeNascimento',
   tiposDeExames: 'tiposDeExames',
+  endereco: 'endereco',
   agenteComunitarioId: 'agenteComunitarioId',
   recebido: 'recebido',
   criadoEm: 'criadoEm',

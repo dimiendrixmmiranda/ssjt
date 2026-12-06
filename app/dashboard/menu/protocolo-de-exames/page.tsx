@@ -47,14 +47,14 @@ type ProtocoloComRelacionamentos = Prisma.ProtocoloDeExameGetPayload<{
 }>
 
 export default function Page() {
-    const { prestadores } = usePrestadores()
+    const { prestadores, carregandoPrestadores } = usePrestadores()
     const { procedimentos } = useProcedimentos()
     const { locais } = useLocais()
-    const { buscarProtocolos, protocolos } = useProtocoloDeExame()
+    const { buscarProtocolos, protocolos, atualizarProtocoloNaLista, removerProtocoloDaLista } = useProtocoloDeExame()
     const { agentes } = useAgentesComunitarios()
 
     console.log(protocolos)
-    
+
     const localMunicipal = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio == 'DENTRO_DO_MUNICIPIO')
 
     const [dialogCriarNovoProtocolo, setDialogCriarNovoProtocolo] = useState(false);
@@ -65,6 +65,7 @@ export default function Page() {
     const [dataDeNascimentoDoPaciente, setDataDeNascimentoDoPaciente] = useState("")
     const [tipoDoExameRealizado, setTipoDoExameRealizado] = useState("")
     const [listaDeTiposDoExameRealizado, setListaDeTiposDoExameRealizado] = useState<string[]>([])
+    const [endereco, setEndereco] = useState("")
     const [agenteComunitarioSelecionado, setAgenteComunitarioSelecionado] = useState("")
 
     const [unidadeDeAtendimento, setUnidadeDeAtendimento] = useState<number | null>(null)
@@ -82,7 +83,12 @@ export default function Page() {
     const [dialogProtocoloAtual, setDialogProtocoloAtual] = useState(false);
 
     const [agenteParaGerarProtocolo, setAgenteParaGerarProtocolo] = useState("")
-    
+
+    const [dialogExcluirPaciente, setDialogExcluirPaciente] = useState(false)
+    const [pacienteParaExcluir, setPacienteParaExcluir] = useState<{ id: number; nome: string } | null>(null)
+
+    const [carregandoExclusao, setCarregandoExclusao] = useState(false);
+
     const prestadoresFiltrados = prestadores.filter((prestador) =>
         prestador.nome
             .toLowerCase()
@@ -131,6 +137,7 @@ export default function Page() {
         setUnidadeDeAtendimento(null)
         setDataDaRealizacaoDoExame("")
         setAgenteComunitarioSelecionado("")
+        setEndereco("")
     }
 
 
@@ -184,7 +191,6 @@ export default function Page() {
         }
     }
 
-
     async function adicionarPacienteAoProtocolo() {
         if (!protocoloAtual) {
             setTituloResultado("Erro")
@@ -236,6 +242,7 @@ export default function Page() {
                                 nomeDoPaciente: inputNomeDoPaciente.trim(),
                                 dataDeNascimento: dataDeNascimentoDoPaciente,
                                 tiposDeExames,
+                                endereco,
                                 agenteComunitarioId: agenteComunitarioSelecionado
                                     ? Number(agenteComunitarioSelecionado)
                                     : null,
@@ -254,8 +261,7 @@ export default function Page() {
                 )
             }
 
-            // Atualiza o protocolo que está aberto
-            setProtocoloAtual(resultado.protocolo)
+
 
             // Limpa os campos do paciente
             setInputNomeDoPaciente("")
@@ -263,9 +269,10 @@ export default function Page() {
             setTipoDoExameRealizado("")
             setListaDeTiposDoExameRealizado([])
             setAgenteComunitarioSelecionado('')
+            setEndereco("")
 
-            // Atualiza a listagem de protocolos
-            await buscarProtocolos()
+            setProtocoloAtual(resultado.protocolo)
+            atualizarProtocoloNaLista(resultado.protocolo)
 
             setTituloResultado("Cadastro realizado!")
             setMensagemResultado(
@@ -299,12 +306,26 @@ export default function Page() {
     ]
 
     const pacientesParaGerarProtocolo =
-        protocoloAtual?.listaDePacientes.filter(paciente => {
+        protocoloAtual?.listaDePacientes.filter((paciente) => {
+            // Ignora pacientes sem exames vinculados
+            if (
+                !Array.isArray(paciente.tiposDeExames) ||
+                paciente.tiposDeExames.length === 0
+            ) {
+                return false
+            }
+
+            // Se selecionou todos os agentes, inclui todos
             if (agenteParaGerarProtocolo === "TODOS") {
                 return true
             }
 
-            return paciente.agenteComunitarioId === Number(agenteParaGerarProtocolo)
+            // Se selecionou um agente específico
+            return (
+                agenteParaGerarProtocolo !== "" &&
+                paciente.agenteComunitarioId ===
+                Number(agenteParaGerarProtocolo)
+            )
         }) ?? []
 
     async function excluirProtocolo() {
@@ -329,7 +350,16 @@ export default function Page() {
             setDialogProtocoloAtual(false)
             setProtocoloAtual(null)
 
-            await buscarProtocolos()
+            if (protocoloAtual) {
+                atualizarProtocoloNaLista({
+                    ...protocoloAtual,
+                    listaDePacientes:
+                        protocoloAtual.listaDePacientes.filter(
+                            (paciente) =>
+                                paciente.id !== pacienteParaExcluir?.id
+                        )
+                })
+            }
 
             setTituloResultado("Protocolo excluído!")
             setMensagemResultado("O protocolo e seus registros foram excluídos com sucesso.")
@@ -343,6 +373,67 @@ export default function Page() {
             setCarregando(false)
             setDialogResultado(true)
         }
+    }
+
+
+    async function excluirPacienteDoProtocolo() {
+        if (!protocoloAtual || !pacienteParaExcluir) return;
+
+        try {
+            setCarregandoExclusao(true);
+
+            const resposta = await fetch(
+                `/api/protocolo-de-exames/${protocoloAtual.id}/pacientes/${pacienteParaExcluir.id}`,
+                {
+                    method: "DELETE",
+                }
+            );
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    resultado.mensagem || "Erro ao excluir paciente."
+                );
+            }
+
+            // Atualiza a lista exibida no diálogo do protocolo
+            setProtocoloAtual((protocoloAnterior) => {
+                if (!protocoloAnterior) return null;
+
+                return {
+                    ...protocoloAnterior,
+                    listaDePacientes: protocoloAnterior.listaDePacientes.filter(
+                        (paciente) => paciente.id !== pacienteParaExcluir.id
+                    ),
+                };
+            });
+
+            await buscarProtocolos();
+
+            setDialogExcluirPaciente(false);
+            setPacienteParaExcluir(null);
+
+            // Aqui você pode abrir seu DialogPersonalizado
+            // informando que o paciente foi excluído.
+        } catch (erro) {
+            console.error(erro);
+
+            // Aqui você pode abrir seu DialogPersonalizado
+            // informando o erro.
+        } finally {
+            setCarregandoExclusao(false);
+        }
+    }
+
+    if (carregandoPrestadores) {
+        return (
+            <Template>
+                <div className="text-verde-escuro flex flex-col justify-center items-center gap-4 min-h-[100vh] max-h-[100vh] overflow-y-scroll p-4">
+                    <h3 className="font-bold text-6xl">Carregando...</h3>
+                </div>
+            </Template>
+        )
     }
 
     return (
@@ -598,6 +689,16 @@ export default function Page() {
                             </div>
                         </div>
                         <div>
+                            <InputTexto
+                                icone={<MdDriveFileRenameOutline />}
+                                id="endereco"
+                                label="Endereço"
+                                nome="endereco"
+                                placeholder="Endereço do paciente:"
+                                setValor={setEndereco}
+                                valor={endereco} />
+                        </div>
+                        <div>
                             <ul className="grid grid-cols-2 gap-2">
                                 {
                                     listaDeTiposDoExameRealizado.map((exame, i) => {
@@ -673,13 +774,14 @@ export default function Page() {
                         <div className="flex flex-col w-full overflow-x-auto">
                             <div className="min-w-max">
                                 {/* Cabeçalho */}
-                                <ul className="grid grid-cols-[300px_140px_200px_300px_300px_80px] w-full font-bold border-b p-2">
+                                <ul className="grid grid-cols-[300px_140px_200px_300px_300px_300px_80px] gap-4 w-full font-bold border-b p-2">
                                     <li>Nome</li>
                                     <li>DN</li>
                                     <li>Prestador</li>
                                     <li>Tipo do Exame</li>
+                                    <li>Endereço</li>
                                     <li>Agente</li>
-                                    <li>Ações</li>
+                                    <li className="mx-auto text-center">Ações</li>
                                 </ul>
 
                                 {/* Lista com scroll vertical */}
@@ -693,7 +795,7 @@ export default function Page() {
                                             return (
                                                 <div
                                                     key={paciente.id}
-                                                    className="grid grid-cols-[300px_140px_200px_300px_300px_80px] w-full border-b p-2"
+                                                    className="grid grid-cols-[300px_140px_200px_300px_300px_300px_80px] gap-4 w-full border-b p-2"
                                                 >
                                                     <div className="capitalize">{paciente.nomeDoPaciente}</div>
 
@@ -710,11 +812,23 @@ export default function Page() {
                                                             <div key={i}>{tipo}</div>
                                                         ))}
                                                     </div>
+                                                    <div className="capitalize">
+                                                        {
+                                                            paciente.endereco ? paciente.endereco : 'Nao Informado'
+                                                        }
+                                                    </div>
 
                                                     <div>{agente?.nome}</div>
 
-                                                    <div>
-                                                        <button className="p-2 rounded-lg text-lg font-bold border border-red-500 text-red-500">
+                                                    <div className="flex items-center justify-center">
+                                                        <button className="p-2 rounded-lg text-lg font-bold border border-red-500 text-red-500" onClick={() => {
+                                                            setPacienteParaExcluir({
+                                                                id: paciente.id,
+                                                                nome: paciente.nomeDoPaciente,
+                                                            });
+
+                                                            setDialogExcluirPaciente(true);
+                                                        }}>
                                                             <HiMiniTrash />
                                                         </button>
                                                     </div>
@@ -753,69 +867,86 @@ export default function Page() {
                         </PDFDownloadLink>
                     )}
 
-                    <div className="rounded-lg border border-verde text-black p-4 h-full flex flex-row gap-4 justify-between items-center">
-                        <div className="flex flex-col gap-2">
-                            <p className="font-bold text-2xl">Gerar protocolo específico para agente</p>
-                            <div>
-                                <InputSelect
-                                    icone={<AiOutlineSelect />}
-                                    id="agenteParaGerarProtocolo"
-                                    label="Agente Comunitário de Saúde"
-                                    nome="agenteParaGerarProtocolo"
-                                    setValor={setAgenteParaGerarProtocolo}
-                                    valor={agenteParaGerarProtocolo}
-                                    opcoes={opcoesAgentesComunitarios}
-                                />
-                            </div>
+                    <div className="rounded-lg border border-verde text-black p-4 flex flex-row gap-4 justify-between items-center">
+                        <div className="flex flex-col gap-2 flex-1">
+                            <p className="font-bold text-2xl">
+                                Gerar protocolo específico para agente
+                            </p>
+
+                            <InputSelect
+                                icone={<AiOutlineSelect />}
+                                id="agenteParaGerarProtocolo"
+                                label="Agente Comunitário de Saúde"
+                                nome="agenteParaGerarProtocolo"
+                                setValor={setAgenteParaGerarProtocolo}
+                                valor={agenteParaGerarProtocolo}
+                                opcoes={opcoesAgentesComunitarios}
+                            />
                         </div>
 
-                        {protocoloAtual && agenteParaGerarProtocolo !== "" && (
-                            <PDFDownloadLink
-                                document={
-                                    <ProtocoloDeExamesPorAgentePDF
-                                        protocolo={{
-                                            ...protocoloAtual,
-                                            listaDePacientes: pacientesParaGerarProtocolo,
-                                        }}
-                                        agente={{
-                                            id: agenteParaGerarProtocolo === "TODOS"
-                                                ? 0
-                                                : Number(agenteParaGerarProtocolo),
-                                            nome: agenteParaGerarProtocolo === "TODOS"
-                                                ? "Todos os agentes"
-                                                : agentes.find(
-                                                    agente => agente.id === Number(agenteParaGerarProtocolo)
-                                                )?.nome ?? "Agente não identificado",
-                                        }}
-                                    />
-                                }
-                                fileName={
-                                    agenteParaGerarProtocolo === "TODOS"
-                                        ? `protocolo-todos-os-agentes-${protocoloAtual.id}.pdf`
-                                        : `protocolo-agente-${agenteParaGerarProtocolo}.pdf`
-                                }
-                                className="w-fit ml-auto"
-                            >
-                                {({ loading }) => (
-                                    <button
-                                        type="button"
-                                        disabled={loading || pacientesParaGerarProtocolo.length === 0}
-                                        className="flex items-center gap-2 rounded-lg px-4 h-[45px] bg-verde-escuro text-white font-bold disabled:opacity-50"
-                                    >
-                                        <FaFilePdf />
-                                        <p>
-                                            {loading
-                                                ? "Gerando..."
-                                                : pacientesParaGerarProtocolo.length === 0
-                                                    ? "Nenhum paciente encontrado"
+                        <div className="mt-auto">
+                            {protocoloAtual &&
+                                agenteParaGerarProtocolo !== "" &&
+                                pacientesParaGerarProtocolo.length > 0 ? (
+                                <PDFDownloadLink
+                                    document={
+                                        <ProtocoloDeExamesPorAgentePDF
+                                            protocolo={{
+                                                ...protocoloAtual,
+                                                listaDePacientes:
+                                                    pacientesParaGerarProtocolo,
+                                            }}
+                                            agente={{
+                                                id:
+                                                    agenteParaGerarProtocolo === "TODOS"
+                                                        ? 0
+                                                        : Number(agenteParaGerarProtocolo),
+                                                nome:
+                                                    agenteParaGerarProtocolo === "TODOS"
+                                                        ? "Todos os agentes"
+                                                        : agentes.find(
+                                                            (agente) =>
+                                                                agente.id ===
+                                                                Number(
+                                                                    agenteParaGerarProtocolo
+                                                                )
+                                                        )?.nome ?? "Agente não identificado",
+                                            }}
+                                        />
+                                    }
+                                    fileName={
+                                        agenteParaGerarProtocolo === "TODOS"
+                                            ? `protocolo-todos-os-agentes-${protocoloAtual.id}.pdf`
+                                            : `protocolo-agente-${agenteParaGerarProtocolo}.pdf`
+                                    }
+                                >
+                                    {({ loading }) => (
+                                        <button
+                                            type="button"
+                                            disabled={loading}
+                                            className="flex items-center gap-2 rounded-lg px-4 h-[43px] bg-verde-escuro text-white font-bold disabled:opacity-50"
+                                        >
+                                            <FaFilePdf />
+                                            <p>
+                                                {loading
+                                                    ? "Gerando..."
                                                     : "Gerar Protocolo"}
-                                        </p>
-                                    </button>
-                                )}
-                            </PDFDownloadLink>
-                        )}
+                                            </p>
+                                        </button>
+                                    )}
+                                </PDFDownloadLink>
+                            ) : (
+                                <button
+                                    type="button"
+                                    disabled
+                                    className="flex items-center gap-2 rounded-lg px-4 h-[43px] bg-gray-300 text-gray-500 font-bold cursor-not-allowed opacity-60 mt-auto"
+                                >
+                                    <FaFilePdf />
+                                    <p>Gerar Protocolo</p>
+                                </button>
+                            )}
+                        </div>
                     </div>
-
                     <div className="pb-6" />
                 </div>
             </Dialog>
@@ -854,6 +985,52 @@ export default function Page() {
                 }}
                 aoCancelar={() => setDialogExcluir(false)}
             />
+
+            <Dialog
+                header="Excluir paciente"
+                visible={dialogExcluirPaciente}
+                className="max-w-[450px] w-full"
+                onHide={() => {
+                    if (carregandoExclusao) return;
+
+                    setDialogExcluirPaciente(false);
+                    setPacienteParaExcluir(null);
+                }}
+            >
+                <div className="flex flex-col gap-4">
+                    <p>
+                        Tem certeza que deseja excluir o paciente{" "}
+                        <strong>{pacienteParaExcluir?.nome}</strong> deste protocolo?
+                    </p>
+
+                    <p className="text-sm text-gray-500">
+                        Essa ação não poderá ser desfeita.
+                    </p>
+
+                    <div className="flex justify-end gap-2">
+                        <button
+                            type="button"
+                            disabled={carregandoExclusao}
+                            onClick={() => {
+                                setDialogExcluirPaciente(false);
+                                setPacienteParaExcluir(null);
+                            }}
+                            className="px-4 py-2 rounded border"
+                        >
+                            Cancelar
+                        </button>
+
+                        <button
+                            type="button"
+                            disabled={carregandoExclusao}
+                            onClick={excluirPacienteDoProtocolo}
+                            className="px-4 py-2 rounded bg-red-600 text-white hover:bg-red-700 disabled:opacity-50"
+                        >
+                            {carregandoExclusao ? "Excluindo..." : "Excluir"}
+                        </button>
+                    </div>
+                </div>
+            </Dialog>
         </Template>
     )
 }

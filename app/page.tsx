@@ -101,7 +101,7 @@ export default function Home() {
 			<main className="relative flex-1 overflow-hidden">
 				{gerarImagemDeFundo('-left-[200px]')}
 				{gerarImagemDeFundo('-right-[200px]')}
-				<div className="absolute inset-0 flex justify-center items-center z-[999] 2xl:mt-6">
+				<div className="absolute inset-0 flex flex-col gap-4 justify-center items-center z-[999] 2xl:mt-6">
 					<form
 						onSubmit={handleSubmit}
 						className="
@@ -152,11 +152,6 @@ export default function Home() {
 								placeholder="*********"
 							/>
 						</div>
-						{/* {erro && (
-							<span className="text-red-500 text-sm">
-								{erro}
-							</span>
-						)} */}
 						<div className="flex flex-col gap-2 mt-3">
 							<button
 								className="bg-verde w-full py-2 text-white text-lg rounded-lg disabled:opacity-50"

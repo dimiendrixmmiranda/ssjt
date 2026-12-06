@@ -286,7 +286,7 @@ export default function Page() {
 
     return (
         <Template>
-            <div className="text-verde-escuro flex flex-col gap-4 max-h-[100vh] overflow-y-scroll p-4">
+            <div className="text-verde-escuro flex flex-col gap-4 p-4">
                 <div className="text-verde-escuro flex flex-col gap-4">
                     <div className="flex items-center gap-2">
                         <div className="font-bold text-5xl">

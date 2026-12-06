@@ -23,15 +23,16 @@ import { DocumentoAgenda } from "@/components/pdf/DocumentoAgenda";
 import { CalendarioPeriodo } from "@/components/agenda/CalendarioPeriodo";
 import { GiMagnifyingGlass } from "react-icons/gi";
 import { Especialidade } from "@/generated/prisma/client";
+import { useProcedimentos } from "@/hooks/useProcedimentos";
 
 export default function Page() {
     type AgendamentoDaAgenda = (typeof agendamentoDePrestadores)[number]
 
     const { usuarios } = useUsuarios()
     const { locais, carregandoLocais } = useLocais()
-    const { prestadores, carregando } = usePrestadores()
+    const { prestadores, carregandoPrestadores } = usePrestadores()
     const { agendamentoDePrestadores, buscarAgendamentoDePrestadores } = useAgendamentoDePrestadores()
-
+    const { procedimentos } = useProcedimentos()
 
     const locaisNoMunicipio = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio === 'DENTRO_DO_MUNICIPIO')
 
@@ -75,7 +76,7 @@ export default function Page() {
     const [editarPeriodo, setEditarPeriodo] = useState<PeriodoDeAtendimento>(PeriodoDeAtendimento.MANHA)
     const [editarSala, setEditarSala] = useState<number | null>(null)
     const [carregandoEdicao, setCarregandoEdicao] = useState(false)
-
+    const [editarProcedimentosSelecionadosIds, setEditarProcedimentosSelecionadosIds] = useState<number[]>([])
 
     const [dialogGerarPdfAgendaDePrestadores, setDialogGerarPdfAgendaDePrestadores] = useState(false)
 
@@ -204,6 +205,11 @@ export default function Page() {
                         data: editarData,
                         periodo: editarPeriodo,
                         salaNumero: editarSala,
+                        procedimentosSelecionadosIds:
+                            agendamentoAtual.prestador.tipo ===
+                                TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS
+                                ? editarProcedimentosSelecionadosIds
+                                : [],
                     }),
                 }
             )
@@ -416,6 +422,13 @@ export default function Page() {
         setEditarData(String(agendamento.data).slice(0, 10))
         setEditarPeriodo(agendamento.periodo)
         setEditarSala(agendamento.salaNumero)
+
+        // Carrega os procedimentos que já estão selecionados
+        setEditarProcedimentosSelecionadosIds(
+            agendamento.procedimentosSelecionados?.map(
+                (item) => item.procedimentoId
+            ) ?? []
+        )
 
         setDialogAtualizarAgendamentoPrestador(true)
     }
@@ -666,6 +679,12 @@ export default function Page() {
         )
     })
 
+    const acharProcedimento = (id: number) => {
+        return procedimentos.find(
+            procedimento => procedimento.id === id
+        )?.nome ?? "Procedimento não encontrado"
+    }
+
     if (carregandoLocais) {
         return (
             <Template>
@@ -685,9 +704,46 @@ export default function Page() {
         setProcedimentosSelecionadosIds([])
     }
 
+    function selecionarProcedimentoNaEdicao(procedimentoId: number) {
+        setEditarProcedimentosSelecionadosIds((selecionados) => {
+            if (selecionados.includes(procedimentoId)) {
+                return selecionados.filter(
+                    (id) => id !== procedimentoId
+                )
+            }
+
+            return [...selecionados, procedimentoId]
+        })
+    }
+
+    const procedimentosDisponiveisNaEdicao =
+        agendamentoAtual?.prestador.procedimentos ?? []
+
+    const todosProcedimentosSelecionadosNaEdicao =
+        procedimentosDisponiveisNaEdicao.length > 0 &&
+        procedimentosDisponiveisNaEdicao.every((item) =>
+            editarProcedimentosSelecionadosIds.includes(
+                item.procedimento.id
+            )
+        )
+
+    function selecionarTodosProcedimentosNaEdicao() {
+        if (todosProcedimentosSelecionadosNaEdicao) {
+            setEditarProcedimentosSelecionadosIds([])
+        } else {
+            setEditarProcedimentosSelecionadosIds(
+                procedimentosDisponiveisNaEdicao.map(
+                    (item) => item.procedimento.id
+                )
+            )
+        }
+    }
+
+    console.log(agendamentoAtual)
+
     return (
         <Template>
-            <div className="text-verde-escuro flex flex-col gap-4 max-h-[100vh] overflow-y-scroll p-4">
+            <div className="text-verde-escuro flex flex-col gap-4 p-4">
                 <div className="flex items-center gap-2">
                     <div className="font-bold text-5xl">
                         <BsCalendar2Week />
@@ -801,6 +857,7 @@ export default function Page() {
                                                             <div className="flex flex-col">
                                                                 <h3 className="font-bold text-xl">{agendamentoPrestador.prestador.nome}</h3>
                                                                 <p className="-mt-1.5">{agendamentoPrestador.prestador.especialidades.map(esp => esp.especialidade.nome)}</p>
+                                                                <p className="mt-1 line-clamp-1">{agendamentoPrestador.prestador.procedimentos.map(pro => pro.procedimento.nome)}</p>
                                                             </div>
                                                         </div>
                                                         <div className="flex flex-col gap-2 mt-2">
@@ -865,6 +922,7 @@ export default function Page() {
                                                 <div className="flex flex-col">
                                                     <h3 className="font-bold text-xl">{agendamentoPrestador.prestador.nome}</h3>
                                                     <p className="-mt-1.5">{agendamentoPrestador.prestador.especialidades.map(esp => esp.especialidade.nome)}</p>
+                                                    <p className="mt-1 line-clamp-1">{agendamentoPrestador.prestador.procedimentos.map(pro => `${pro.procedimento.nome}, `)}</p>
                                                 </div>
                                                 <div className="ml-auto">
                                                     <button
@@ -956,14 +1014,12 @@ export default function Page() {
                                             (item) => item.salaNumero === numeroSala
                                         )
 
-                                        console.log(agendamento)
-
                                         const usuario = buscarUsuarioPorId(agendamento?.criadoPorId!)
 
                                         return (
                                             <li
                                                 key={numeroSala}
-                                                className={`rounded-lg border p-4 flex flex-col gap-2 min-h-[140px] ${agendamento
+                                                className={`rounded-lg border p-2 flex flex-col gap-2 min-h-[140px] ${agendamento
                                                     ? "border-verde-escuro"
                                                     : "border-zinc-300"
                                                     }`}
@@ -1003,11 +1059,24 @@ export default function Page() {
                                                             {agendamento.prestador.nome}
                                                         </h3>
 
-                                                        <span className="text-lg truncate">
+                                                        <span className="text-lg truncate leading-5">
                                                             {agendamento.prestador.tipo === TipoDoPrestador.MEDICO
                                                                 ? "Médico"
                                                                 : "Prestador de Serviços Médicos"}
                                                         </span>
+                                                        <div>
+                                                            <ul className="max-h-[40px] overflow-hidden overflow-y-scroll">
+                                                                {
+                                                                    agendamento.procedimentosSelecionados?.map((procedimento, i) => {
+                                                                        return (
+                                                                            <li key={i} className="line-clamp-2 leading-5">
+                                                                                {acharProcedimento(procedimento.procedimentoId)}
+                                                                            </li>
+                                                                        )
+                                                                    })
+                                                                }
+                                                            </ul>
+                                                        </div>
                                                         <div>
                                                             <p className="line-clamp-1 text-xs">Criado por {usuario?.nome}</p>
                                                         </div>
@@ -1092,7 +1161,7 @@ export default function Page() {
                             {/* Resultados da pesquisa */}
                             {buscarPrestador.trim() !== "" && (
                                 <div className="border border-zinc-300 rounded-lg overflow-hidden">
-                                    {carregando ? (
+                                    {carregandoPrestadores ? (
                                         <p className="p-3 text-sm text-gray-500">
                                             Carregando prestadores...
                                         </p>
@@ -1415,6 +1484,7 @@ export default function Page() {
                 </div>
             </Dialog>
 
+            {/* Editar */}
             <Dialog
                 header="Editar agendamento"
                 visible={dialogAtualizarAgendamentoPrestador}
@@ -1443,6 +1513,69 @@ export default function Page() {
                                     : "Prestador de Serviços Médicos"}
                             </span>
                         </div>
+
+                        {/* Prestador de serviços médicos: selecionar exames */}
+                        {agendamentoAtual.prestador.tipo ===
+                            TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS && (
+                                <div className="flex flex-col gap-2">
+                                    <h3 className="font-bold text-lg">
+                                        Exames realizados neste dia:
+                                    </h3>
+
+                                    <p className="text-sm text-zinc-500">
+                                        Selecione os exames que serão realizados neste atendimento.
+                                    </p>
+
+                                    <div className="border border-zinc-300 rounded-lg grid grid-cols-2 gap-4">
+                                        {/* Selecionar todos */}
+                                        <label className="flex items-center gap-3 p-3 cursor-pointer hover:bg-verde/10">
+                                            <input
+                                                type="checkbox"
+                                                checked={todosProcedimentosSelecionadosNaEdicao}
+                                                onChange={selecionarTodosProcedimentosNaEdicao}
+                                                className="w-4 h-4 accent-verde"
+                                            />
+
+                                            <span>Todos</span>
+                                        </label>
+
+                                        {/* Procedimentos disponíveis para este prestador */}
+                                        {procedimentosDisponiveisNaEdicao.length > 0 ? (
+                                            procedimentosDisponiveisNaEdicao.map((item) => (
+                                                <label
+                                                    key={item.procedimento.id}
+                                                    className="flex items-center gap-3 p-3 cursor-pointer hover:bg-verde/10"
+                                                >
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={editarProcedimentosSelecionadosIds.includes(
+                                                            item.procedimento.id
+                                                        )}
+                                                        onChange={() =>
+                                                            selecionarProcedimentoNaEdicao(
+                                                                item.procedimento.id
+                                                            )
+                                                        }
+                                                        className="w-4 h-4 accent-verde"
+                                                    />
+
+                                                    <span>
+                                                        {item.procedimento.nome}
+                                                    </span>
+                                                </label>
+                                            ))
+                                        ) : (
+                                            <p className="p-3 text-sm text-red-600 col-span-2">
+                                                Este prestador não possui procedimentos cadastrados.
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    <p className="text-sm text-zinc-500">
+                                        {editarProcedimentosSelecionadosIds.length} procedimento(s) selecionado(s)
+                                    </p>
+                                </div>
+                            )}
 
                         {/* Nova data */}
                         <div className="flex flex-col gap-2">

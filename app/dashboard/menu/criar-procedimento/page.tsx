@@ -2,7 +2,7 @@
 
 import { LiaProceduresSolid } from "react-icons/lia"
 import Template from "../Template"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import InputTexto from "@/components/inputs/InputTexto"
 import { TbAmbulance } from "react-icons/tb"
 import InputCheckbox from "@/components/inputs/InputCheckbox"
@@ -15,9 +15,11 @@ import { Dialog } from "primereact/dialog"
 import { FaList, FaRegTrashAlt } from "react-icons/fa"
 import { FiEdit } from "react-icons/fi"
 import { criarCodigoTresDigitos } from "@/utils/criarCodigoTresDigitos"
+import { Paginator, PaginatorPageChangeEvent } from "primereact/paginator"
+import { MdOutlineFilterList, MdOutlineFilterListOff } from "react-icons/md"
 
 export default function Page() {
-    const { procedimentos, buscarProcedimentos } = useProcedimentos()
+    const { procedimentos, buscarProcedimentos, carregandoProcedimento } = useProcedimentos()
 
     const [nomeProcedimento, setNomeProcedimento] = useState('')
     const [codigo, setCodigo] = useState('')
@@ -45,6 +47,18 @@ export default function Page() {
 
     const [procedimentoAtual, setProcedimentoAtual] =
         useState<typeof procedimentos[number] | null>(null)
+
+    const [first, setFirst] = useState(0)
+    const [rows, setRows] = useState(8)
+
+    const [filtroPorNomeDoProcedimento, setFiltroPorNomeDoProcedimento] = useState("")
+    const [filtroPorCodigo, setFiltroPorCodigo] = useState("")
+
+    const [nomeAplicado, setNomeAplicado] = useState("")
+    const [codigoAplicado, setCodigoAplicado] = useState("")
+
+
+
 
 
     function adicionarMembro() {
@@ -283,9 +297,70 @@ export default function Page() {
         }
     }
 
+    const procedimentosFiltrados = procedimentos.filter((procedimento) => {
+        const nome = procedimento.nome.toLowerCase();
+        const codigo = procedimento.codigo.toLowerCase();
+
+        const correspondeNome = nome.includes(
+            nomeAplicado.toLowerCase()
+        );
+
+        const correspondeCodigo = codigo.includes(
+            codigoAplicado.toLowerCase()
+        );
+
+        return correspondeNome && correspondeCodigo;
+    });
+
+
+    function handleFiltrar() {
+        setNomeAplicado(filtroPorNomeDoProcedimento.trim());
+        setCodigoAplicado(filtroPorCodigo.trim());
+        setFirst(0);
+    }
+
+    function handleLimparFiltros() {
+        setFiltroPorNomeDoProcedimento("");
+        setFiltroPorCodigo("");
+
+        setNomeAplicado("");
+        setCodigoAplicado("");
+
+        setFirst(0);
+    }
+
+    const totalProcedimentos = procedimentosFiltrados.length;
+
+    const procedimentosPaginados = procedimentosFiltrados.slice(
+        first,
+        first + rows
+    );
+
+    useEffect(() => {
+        const ultimoFirstPossivel =
+            totalProcedimentos > 0
+                ? Math.floor((totalProcedimentos - 1) / rows) * rows
+                : 0;
+
+        if (first > ultimoFirstPossivel) {
+            setFirst(ultimoFirstPossivel);
+        }
+    }, [first, rows, totalProcedimentos]);
+
+
+    if (carregandoProcedimento) {
+        return (
+            <Template>
+                <div className="text-verde-escuro flex flex-col justify-center items-center gap-4 min-h-[100vh] max-h-[100vh] overflow-y-scroll p-4">
+                    <h3 className="font-bold text-6xl">Carregando...</h3>
+                </div>
+            </Template>
+        )
+    }
+
     return (
         <Template>
-            <div className="p-4 text-verde-escuro flex flex-col gap-4 max-h-[100vh] overflow-y-scroll">
+            <div className="p-4 text-verde-escuro flex flex-col gap-4">
                 <div className="flex items-center gap-2">
                     <div className="font-bold text-5xl">
                         <LiaProceduresSolid />
@@ -300,7 +375,7 @@ export default function Page() {
                         <div className="grid grid-cols-3 gap-4">
                             <div className="col-span-3">
                                 <InputTexto icone={<TbAmbulance />} id="nomeDaEspecialidade" label="Nome da especialidade" nome="nomeDeEspecialidade" placeholder="Digite o nome da especialidade..." setValor={setNomeProcedimento} valor={nomeProcedimento} />
-                                <div className="grid grid-cols-4 gap-4">
+                                <div className="grid grid-cols-4 gap-4 mt-2">
                                     <InputTexto icone={<TbAmbulance />} id="codigo" label="Código" nome="codigo" placeholder="Digite ou gere um código de 3 dígitos" setValor={setCodigo} valor={codigo} estiloPersonalizado="col-span-3" />
                                     <button type="button" className="rounded-lg border border-verde h-[43px] mt-auto" onClick={() => setCodigo(criarCodigoTresDigitos())}>
                                         <p>Gerar Cógigo</p>
@@ -413,7 +488,71 @@ export default function Page() {
                             <FaList />
                             <h2>Procedimentos cadastrados</h2>
                         </div>
+                        <div className="grid grid-cols-1 md:grid-cols-[1fr_200px_200px] gap-4 items-end">
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor="filtroPorNome">
+                                    Buscar por nome do procedimento:
+                                </label>
 
+                                <input
+                                    type="search"
+                                    name="filtroPorNome"
+                                    id="filtroPorNome"
+                                    value={filtroPorNomeDoProcedimento}
+                                    onChange={(e) =>
+                                        setFiltroPorNomeDoProcedimento(e.target.value)
+                                    }
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault();
+                                            handleFiltrar();
+                                        }
+                                    }}
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]"
+                                />
+                            </div>
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor="filtroPorCodigo">
+                                    Buscar por código:
+                                </label>
+
+                                <input
+                                    type="search"
+                                    name="filtroPorCodigo"
+                                    id="filtroPorCodigo"
+                                    value={filtroPorCodigo}
+                                    onChange={(e) =>
+                                        setFiltroPorCodigo(e.target.value)
+                                    }
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault();
+                                            handleFiltrar();
+                                        }
+                                    }}
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]"
+                                />
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={handleLimparFiltros}
+                                    className="flex items-center gap-2 border border-red-600 text-red-600 p-2 rounded-lg hover:bg-red-600 hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterListOff />
+                                    <span>Limpar</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={handleFiltrar}
+                                    className="flex items-center gap-2 border border-verde p-2 rounded-lg hover:bg-verde hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterList />
+                                    <span>Filtrar</span>
+                                </button>
+                            </div>
+                        </div>
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[650px] text-left">
                                 <thead>
@@ -427,8 +566,8 @@ export default function Page() {
                                 </thead>
 
                                 <tbody>
-                                    {procedimentos.length > 0 ? (
-                                        procedimentos.map((procedimento) => (
+                                    {procedimentosPaginados.length > 0 ? (
+                                        procedimentosPaginados.map((procedimento) => (
                                             <tr key={procedimento.id} className="border-b border-gray-300">
                                                 <td className="p-2">{procedimento.nome}</td>
                                                 <td className="p-2">{procedimento.codigo}</td>
@@ -490,6 +629,28 @@ export default function Page() {
                                 </tbody>
                             </table>
                         </div>
+
+
+                        {/* Paginator */}
+                        <div className="flex flex-col lg:grid lg:grid-cols-[300px_1fr] mt-auto -mb-2 gap-2">
+                            <p className="my-auto text-sm">
+                                Mostrando {totalProcedimentos > 0 ? first + 1 : 0} a{" "}
+                                {Math.min(first + rows, totalProcedimentos)} de{" "}
+                                {totalProcedimentos} registros
+                            </p>
+
+                            <Paginator
+                                first={first}
+                                rows={rows}
+                                totalRecords={totalProcedimentos}
+                                onPageChange={(event: PaginatorPageChangeEvent) => {
+                                    setFirst(event.first)
+                                    setRows(event.rows)
+                                }}
+                                className="my-auto"
+                            />
+                        </div>
+
                     </div>
                 </div>
             </div>

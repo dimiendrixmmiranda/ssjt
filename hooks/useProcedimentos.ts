@@ -11,12 +11,12 @@ export type ProcedimentoComMembros = Prisma.ProcedimentoGetPayload<{
 
 export function useProcedimentos() {
     const [procedimentos, setProcedimentos] = useState<ProcedimentoComMembros[]>([])
-    const [carregando, setCarregando] = useState(true)
+    const [carregandoProcedimento, setCarregandoProcedimento] = useState(true)
     const [erro, setErro] = useState("")
 
     async function buscarProcedimentos() {
         try {
-            setCarregando(true)
+            setCarregandoProcedimento(true)
             setErro("")
 
             const resposta = await fetch("/api/criar-procedimento")
@@ -35,7 +35,7 @@ export function useProcedimentos() {
                     : "Erro ao buscar procedimentos."
             )
         } finally {
-            setCarregando(false)
+            setCarregandoProcedimento(false)
         }
     }
 
@@ -45,7 +45,7 @@ export function useProcedimentos() {
 
     return {
         procedimentos,
-        carregando,
+        carregandoProcedimento,
         erro,
         buscarProcedimentos,
     }

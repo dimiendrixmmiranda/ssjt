@@ -342,7 +342,7 @@ export const CORES_PRESTADORES = [
     "#5B8C5A", // Verde musgo
     "#A855F7", // Lilás
     "#D97706", // Mostarda
-    "#64748B", // Cinza ardósia
+    "#64748D", // Cinza ardósia
     "#08916A", // Verde esmeralda
     "#C026D3", // Fúcsia
     "#1E40AF", // Azul marinho

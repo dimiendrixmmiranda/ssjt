@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { PeriodoDeAtendimento } from "@/generated/prisma/enums";
+import { PeriodoDeAtendimento, TipoDoPrestador } from "@/generated/prisma/enums";
 import { auth } from "@/auth";
 
 interface Params {
@@ -36,7 +36,12 @@ export async function PUT(
 
         const body = await request.json();
 
-        const { data, periodo, salaNumero } = body;
+        const {
+            data,
+            periodo,
+            salaNumero,
+            procedimentosSelecionadosIds,
+        } = body;
 
         // Validação dos campos obrigatórios
         if (!data || !periodo || salaNumero === undefined || salaNumero === null) {
@@ -91,11 +96,23 @@ export async function PUT(
         }
 
         // Busca o agendamento atual
-        const agendamentoAtual = await prisma.agendamentoDePrestador.findUnique({
-            where: {
-                id: agendamentoId,
-            },
-        });
+        const agendamentoAtual =
+            await prisma.agendamentoDePrestador.findUnique({
+                where: {
+                    id: agendamentoId,
+                },
+                include: {
+                    prestador: {
+                        include: {
+                            procedimentos: {
+                                include: {
+                                    procedimento: true,
+                                },
+                            },
+                        },
+                    },
+                },
+            });
 
         if (!agendamentoAtual) {
             return NextResponse.json(
@@ -103,6 +120,7 @@ export async function PUT(
                 { status: 404 }
             );
         }
+
 
         // Busca a unidade de atendimento
         const local = await prisma.local.findUnique({
@@ -149,6 +167,71 @@ export async function PUT(
             );
         }
 
+        if (!Array.isArray(procedimentosSelecionadosIds)) {
+            return NextResponse.json(
+                { erro: "A lista de procedimentos é inválida." },
+                { status: 400 }
+            );
+        }
+
+        const idsProcedimentos = [
+            ...new Set(procedimentosSelecionadosIds),
+        ];
+
+        if (
+            idsProcedimentos.some(
+                (id) => !Number.isInteger(id) || id <= 0
+            )
+        ) {
+            return NextResponse.json(
+                { erro: "Existem procedimentos com IDs inválidos." },
+                { status: 400 }
+            );
+        }
+
+        const ehPrestadorDeServicosMedicos =
+            agendamentoAtual.prestador.tipo ===
+            TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS;
+
+        if (
+            ehPrestadorDeServicosMedicos &&
+            idsProcedimentos.length === 0
+        ) {
+            return NextResponse.json(
+                {
+                    erro: "Selecione pelo menos um procedimento para este prestador.",
+                },
+                { status: 400 }
+            );
+        }
+
+        if (!ehPrestadorDeServicosMedicos && idsProcedimentos.length > 0) {
+            return NextResponse.json(
+                {
+                    erro: "Este tipo de prestador não deve receber procedimentos.",
+                },
+                { status: 400 }
+            );
+        }
+
+        const procedimentosDisponiveisIds =
+            agendamentoAtual.prestador.procedimentos.map(
+                (item) => item.procedimento.id
+            );
+
+        const procedimentoInvalido = idsProcedimentos.some(
+            (id) => !procedimentosDisponiveisIds.includes(id)
+        );
+
+        if (procedimentoInvalido) {
+            return NextResponse.json(
+                {
+                    erro: "Um ou mais procedimentos não pertencem a este prestador.",
+                },
+                { status: 400 }
+            );
+        }
+
         // Atualiza o agendamento
         const agendamento = await prisma.agendamentoDePrestador.update({
             where: {
@@ -159,10 +242,23 @@ export async function PUT(
                 periodo,
                 salaNumero,
                 criadoPorId: sessao.user.id,
+
+                procedimentosSelecionados: {
+                    deleteMany: {},
+
+                    create: idsProcedimentos.map((procedimentoId: number) => ({
+                        procedimentoId,
+                    })),
+                },
             },
             include: {
                 prestador: true,
                 unidadeDeAtendimento: true,
+                procedimentosSelecionados: {
+                    include: {
+                        procedimento: true,
+                    },
+                },
                 criadoPor: {
                     select: {
                         id: true,
@@ -171,7 +267,7 @@ export async function PUT(
                     },
                 },
             },
-        })
+        });
 
         return NextResponse.json(
             {

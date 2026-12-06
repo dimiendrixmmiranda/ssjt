@@ -21,12 +21,12 @@ export type PrestadorComRelacoes = Prisma.PrestadorGetPayload<{
 
 export function usePrestadores() {
     const [prestadores, setPrestadores] = useState<PrestadorComRelacoes[]>([])
-    const [carregando, setCarregando] = useState(true)
+    const [carregandoPrestadores, setCarregandoPrestadores] = useState(true)
     const [erro, setErro] = useState("")
 
     async function buscarPrestadores() {
         try {
-            setCarregando(true)
+            setCarregandoPrestadores(true)
             setErro("")
 
             const resposta = await fetch("/api/criar-prestador")
@@ -46,7 +46,7 @@ export function usePrestadores() {
                     : "Erro ao buscar prestadores."
             )
         } finally {
-            setCarregando(false)
+            setCarregandoPrestadores(false)
         }
     }
 
@@ -56,7 +56,7 @@ export function usePrestadores() {
 
     return {
         prestadores,
-        carregando,
+        carregandoPrestadores,
         erro,
         buscarPrestadores,
     }

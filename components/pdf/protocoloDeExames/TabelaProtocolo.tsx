@@ -11,6 +11,7 @@ interface PacienteDoProtocolo {
     dataDeNascimento: Date | string
     tiposDeExames: string[]
     agenteComunitarioId: number | null
+    endereco?: string
 }
 
 interface TabelaProtocoloProps {
@@ -56,24 +57,28 @@ const styles = StyleSheet.create({
     },
 
     nome: {
-        width: "25%",
+        width: "20%",
     },
 
     nascimento: {
-        width: "12%",
+        width: "10%",
         textAlign: "center",
     },
 
     prestador: {
-        width: "20%",
+        width: "15%",
     },
 
     exames: {
         width: "25%",
     },
 
+    endereco: {
+        width: "20%",
+    },
+
     agente: {
-        width: "18%",
+        width: "10%",
         borderRightWidth: 0,
     },
 
@@ -126,6 +131,10 @@ export default function TabelaProtocolo({
                     <Text style={styles.textoCabecalho}>Tipo do Exame</Text>
                 </View>
 
+                <View style={[styles.celula, styles.endereco]}>
+                    <Text style={styles.textoCabecalho}>Endereço</Text>
+                </View>
+
                 <View style={[styles.celula, styles.agente]}>
                     <Text style={styles.textoCabecalho}>Agente</Text>
                 </View>
@@ -149,19 +158,16 @@ export default function TabelaProtocolo({
                                     {paciente.nomeDoPaciente}
                                 </Text>
                             </View>
-
                             <View style={[styles.celula, styles.nascimento]}>
                                 <Text style={styles.texto}>
                                     {formatarData(paciente.dataDeNascimento)}
                                 </Text>
                             </View>
-
                             <View style={[styles.celula, styles.prestador]}>
                                 <Text style={styles.texto}>
                                     {prestador}
                                 </Text>
                             </View>
-
                             <View style={[styles.celula, styles.exames]}>
                                 {paciente.tiposDeExames.map((tipo, index) => (
                                     <Text
@@ -172,10 +178,16 @@ export default function TabelaProtocolo({
                                     </Text>
                                 ))}
                             </View>
-
+                            <View style={[styles.celula, styles.endereco]}>
+                                <Text style={[styles.texto, styles.exame]}>
+                                    {
+                                        paciente.endereco ? paciente.endereco : 'Não informado'
+                                    }
+                                </Text>
+                            </View>
                             <View style={[styles.celula, styles.agente]}>
                                 <Text style={styles.texto}>
-                                    {agente?.nome ?? "Não informado"}
+                                    {agente?.nome.split(" ")[0] ?? "Não informado"}
                                 </Text>
                             </View>
                         </View>
