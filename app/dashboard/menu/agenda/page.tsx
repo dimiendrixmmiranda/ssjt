@@ -27,7 +27,7 @@ import { useProcedimentos } from "@/hooks/useProcedimentos";
 
 export default function Page() {
     type AgendamentoDaAgenda = (typeof agendamentoDePrestadores)[number]
-
+    
     const { usuarios } = useUsuarios()
     const { locais, carregandoLocais } = useLocais()
     const { prestadores, carregandoPrestadores } = usePrestadores()

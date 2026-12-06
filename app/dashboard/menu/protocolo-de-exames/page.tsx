@@ -3,14 +3,14 @@ import { SiModelcontextprotocol } from "react-icons/si";
 import Template from "../Template";
 import { FaFilePdf, FaPlus } from "react-icons/fa";
 import { Dialog } from 'primereact/dialog';
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { usePrestadores } from "@/hooks/usePrestadores";
 import InputSelect from "@/components/inputs/InputSelect";
 import { AiOutlineClear, AiOutlineSelect } from "react-icons/ai";
 import InputData from "@/components/inputs/InputData";
 import { HiMiniTrash, HiOutlineCalendarDateRange } from "react-icons/hi2";
 import InputTexto from "@/components/inputs/InputTexto";
-import { MdDriveFileRenameOutline } from "react-icons/md";
+import { MdDriveFileRenameOutline, MdOutlineFilterList, MdOutlineFilterListOff } from "react-icons/md";
 import { useProcedimentos } from "@/hooks/useProcedimentos";
 import { HiSaveAs } from "react-icons/hi";
 import { useLocais } from "@/hooks/useListaDeLocais";
@@ -88,6 +88,65 @@ export default function Page() {
     const [pacienteParaExcluir, setPacienteParaExcluir] = useState<{ id: number; nome: string } | null>(null)
 
     const [carregandoExclusao, setCarregandoExclusao] = useState(false);
+
+    const [filtroNomePaciente, setFiltroNomePaciente] = useState("")
+    const [filtroDataNascimento, setFiltroDataNascimento] = useState("")
+
+    const [nomePacienteAplicado, setNomePacienteAplicado] = useState("")
+    const [dataNascimentoAplicada, setDataNascimentoAplicada] = useState("")
+
+    const handleFiltrarPacientes = () => {
+        setNomePacienteAplicado(filtroNomePaciente.trim())
+        setDataNascimentoAplicada(filtroDataNascimento.trim())
+    }
+
+    const handleLimparFiltrosPacientes = () => {
+        setFiltroNomePaciente("")
+        setFiltroDataNascimento("")
+
+        setNomePacienteAplicado("")
+        setDataNascimentoAplicada("")
+    }
+
+    const pacientesFiltrados = useMemo(() => {
+        const pacientes = protocoloAtual?.listaDePacientes ?? []
+
+        const nomeBusca = nomePacienteAplicado
+            .trim()
+            .toLocaleLowerCase("pt-BR")
+
+        const dataBusca = dataNascimentoAplicada
+            .replace(/\D/g, "")
+
+        return pacientes.filter((paciente) => {
+            // Filtro pelo nome
+            const correspondeNome =
+                paciente.nomeDoPaciente
+                    .toLocaleLowerCase("pt-BR")
+                    .includes(nomeBusca)
+
+            // Formata a data de nascimento para DD/MM/AAAA
+            const dataNascimentoFormatada = new Date(
+                paciente.dataDeNascimento
+            ).toLocaleDateString("pt-BR", {
+                timeZone: "UTC",
+            })
+
+            // Permite pesquisar a data com ou sem barras
+            const dataNascimentoNumerica =
+                dataNascimentoFormatada.replace(/\D/g, "")
+
+            const correspondeData =
+                dataBusca === "" ||
+                dataNascimentoNumerica.includes(dataBusca)
+
+            return correspondeNome && correspondeData
+        })
+    }, [
+        protocoloAtual?.listaDePacientes,
+        nomePacienteAplicado,
+        dataNascimentoAplicada,
+    ])
 
     const prestadoresFiltrados = prestadores.filter((prestador) =>
         prestador.nome
@@ -499,6 +558,8 @@ export default function Page() {
                                                         setDialogProtocoloAtual(true)
                                                         setAgenteParaGerarProtocolo("")
 
+                                                        handleLimparFiltrosPacientes()
+
                                                         const prestador = prestadores.find(
                                                             prest => prest.id === protocolo.prestadorId
                                                         )
@@ -770,7 +831,75 @@ export default function Page() {
                         </div>
                     </div>
                     <div className="rounded-lg border border-verde text-black p-4 h-full flex flex-col gap-4">
-                        <h3 className="font-bold text-2xl text-center">Lista de pacientes</h3>
+                        <h3 className="font-bold text-2xl">Lista de pacientes</h3>
+                        {/* Filtro vai ser aqui */}
+                        <div className="flex items-end gap-4 flex-wrap">
+                            {/* Filtro por nome */}
+                            <div className="flex flex-col gap-1 flex-1 min-w-[220px]">
+                                <label htmlFor="filtroNomePaciente">
+                                    Buscar por nome do paciente:
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="filtroNomePaciente"
+                                    value={filtroNomePaciente}
+                                    onChange={(e) => setFiltroNomePaciente(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault()
+                                            handleFiltrarPacientes()
+                                        }
+                                    }}
+                                    placeholder="Digite o nome do paciente..."
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]"
+                                />
+                            </div>
+
+                            {/* Filtro por data de nascimento */}
+                            <div className="flex flex-col gap-1 flex-1 min-w-[220px]">
+                                <label htmlFor="filtroDataNascimento">
+                                    Buscar por data de nascimento:
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="filtroDataNascimento"
+                                    value={filtroDataNascimento}
+                                    onChange={(e) => setFiltroDataNascimento(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault()
+                                            handleFiltrarPacientes()
+                                        }
+                                    }}
+                                    placeholder="DD/MM/AAAA"
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]"
+                                />
+                            </div>
+
+                            {/* Botões */}
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={handleLimparFiltrosPacientes}
+                                    className="flex items-center gap-2 border border-red-600 text-red-600 p-2 rounded-lg hover:bg-red-600 hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterListOff />
+                                    <span>Limpar</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={handleFiltrarPacientes}
+                                    className="flex items-center gap-2 border border-verde p-2 rounded-lg hover:bg-verde hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterList />
+                                    <span>Filtrar</span>
+                                </button>
+                            </div>
+                        </div>
+
                         <div className="flex flex-col w-full overflow-x-auto">
                             <div className="min-w-max">
                                 {/* Cabeçalho */}
@@ -786,8 +915,8 @@ export default function Page() {
 
                                 {/* Lista com scroll vertical */}
                                 <div className="max-h-[400px] overflow-y-auto">
-                                    {(protocoloAtual?.listaDePacientes?.length ?? 0) > 0 ? (
-                                        protocoloAtual?.listaDePacientes.map((paciente, i) => {
+                                    {pacientesFiltrados.length > 0 ? (
+                                        pacientesFiltrados.map((paciente, i) => {
                                             const agente = agentes.find(
                                                 agente => agente.id === paciente.agenteComunitarioId
                                             )
@@ -836,7 +965,11 @@ export default function Page() {
                                             )
                                         })
                                     ) : (
-                                        <p className="p-4">Nenhum paciente adicionado a este protocolo.</p>
+                                        <p className="p-4">
+                                            {protocoloAtual?.listaDePacientes.length === 0
+                                                ? "Nenhum paciente adicionado a este protocolo."
+                                                : "Nenhum paciente encontrado com os filtros informados."}
+                                        </p>
                                     )}
                                 </div>
                             </div>

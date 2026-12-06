@@ -14,6 +14,7 @@ import { FiEdit } from "react-icons/fi";
 import { Dialog } from "primereact/dialog";
 import { criarCodigoTresDigitos } from "@/utils/criarCodigoTresDigitos";
 import { Paginator, PaginatorPageChangeEvent } from "primereact/paginator"
+import { MdOutlineFilterList, MdOutlineFilterListOff } from "react-icons/md";
 
 export default function Page() {
     const { especialidades, buscarEspecialidades } = useEspecialidades()
@@ -39,11 +40,52 @@ export default function Page() {
     const [dialogStatus, setDialogStatus] = useState(false)
     const [dialogExcluir, setDialogExcluir] = useState(false)
 
+    const [filtroPorNome, setFiltroPorNome] = useState('')
+    const [filtroPorCodigo, setFiltroPorCodigo] = useState('')
+
+    const [nomeAplicado, setNomeAplicado] = useState('')
+    const [codigoAplicado, setCodigoAplicado] = useState('')
 
     const [first, setFirst] = useState(0)
     const [rows, setRows] = useState(5)
 
-    const especialidadesPaginadas = especialidades.slice(first, first + rows)
+    function handleFiltrar() {
+        setNomeAplicado(filtroPorNome.trim())
+        setCodigoAplicado(filtroPorCodigo.trim())
+        setFirst(0)
+    }
+
+    function handleLimparFiltros() {
+        setFiltroPorNome('')
+        setFiltroPorCodigo('')
+
+        setNomeAplicado('')
+        setCodigoAplicado('')
+
+        setFirst(0)
+    }
+    function normalizarTexto(texto: string) {
+        return texto
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase("pt-BR")
+    }
+
+    const especialidadesFiltradas = especialidades.filter((especialidade) => {
+        const nomeCorresponde = normalizarTexto(especialidade.nome)
+            .includes(normalizarTexto(nomeAplicado))
+
+        const codigoCorresponde = normalizarTexto(especialidade.codigo)
+            .includes(normalizarTexto(codigoAplicado))
+
+        return nomeCorresponde && codigoCorresponde
+    })
+
+
+    const especialidadesPaginadas = especialidadesFiltradas.slice(
+        first,
+        first + rows
+    )
 
     function aoMudarPagina(event: PaginatorPageChangeEvent) {
         setFirst(event.first)
@@ -267,6 +309,50 @@ export default function Page() {
         }
     }
 
+    async function excluirEspecialidade() {
+        if (!especialidadeAtual) return;
+
+        try {
+            setCarregando(true);
+
+            const resposta = await fetch(
+                `/api/criar-especialidade/${especialidadeAtual.id}`,
+                {
+                    method: "DELETE",
+                }
+            );
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    resultado.erro || "Não foi possível excluir a especialidade."
+                );
+            }
+
+            setTituloResultado("Especialidade excluída!");
+            setMensagemResultado(resultado.mensagem);
+
+            setDialogExcluir(false);
+
+            await buscarEspecialidades();
+
+        } catch (erro) {
+            setTituloResultado("Erro ao excluir especialidade");
+            setMensagemResultado(
+                erro instanceof Error
+                    ? erro.message
+                    : "Ocorreu um erro inesperado."
+            );
+
+        } finally {
+            setCarregando(false);
+            setEspecialidadeAtual(null);
+            setDialogResultado(true);
+        }
+    }
+
+
     return (
         <Template>
             <div className="p-4 text-verde-escuro flex flex-col gap-4">
@@ -370,16 +456,67 @@ export default function Page() {
                             <FaList />
                             <h2>Especialidades já cadastradas</h2>
                         </div>
-                        {/* <div className="grid grid-cols-2 gap-4">
-                            <div className="flex flex-col">
-                                <label htmlFor="filtroPorNome">Buscar por nome do local:</label>
-                                <input type="search" name="filtroPorNome" id="filtroPorNome" value={filtroPorNome} onChange={(e) => setFiltroPorNome(e.target.value)} className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]" />
+                        <div className="grid grid-cols-1 md:grid-cols-[1fr_200px_200px] gap-4 items-end">
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor="filtroPorNome">
+                                    Buscar por nome de especialidade:
+                                </label>
+
+                                <input
+                                    type="search"
+                                    name="filtroPorNome"
+                                    id="filtroPorNome"
+                                    value={filtroPorNome}
+                                    onChange={(e) => setFiltroPorNome(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault();
+                                            handleFiltrar();
+                                        }
+                                    }}
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]"
+                                />
                             </div>
-                            <div className="flex flex-col">
-                                <label htmlFor="filtroPorCidade">Buscar por cidade:</label>
-                                <input type="search" name="filtroPorCidade" id="filtroPorCidade" value={filtroPorCidade} onChange={(e) => setFiltroPorCidade(e.target.value)} className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]" />
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor="filtroPorCodigo">
+                                    Buscar por código:
+                                </label>
+
+                                <input
+                                    type="search"
+                                    name="filtroPorCodigo"
+                                    id="filtroPorCodigo"
+                                    value={filtroPorCodigo}
+                                    onChange={(e) => setFiltroPorCodigo(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault();
+                                            handleFiltrar();
+                                        }
+                                    }}
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]"
+                                />
                             </div>
-                        </div> */}
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={handleLimparFiltros}
+                                    className="flex items-center gap-2 border border-red-600 text-red-600 p-2 rounded-lg hover:bg-red-600 hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterListOff />
+                                    <span>Limpar</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={handleFiltrar}
+                                    className="flex items-center gap-2 border border-verde p-2 rounded-lg hover:bg-verde hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterList />
+                                    <span>Filtrar</span>
+                                </button>
+                            </div>
+                        </div>
                         <div className="w-full min-w-0 max-w-full overflow-x-auto">
                             <table className="w-[760px] table-fixed border-collapse text-left xl:w-full">
                                 <thead>
@@ -400,13 +537,16 @@ export default function Page() {
                                                 <td className="p-2">{especialidade.codigo}</td>
                                                 <td className="p-2">{especialidade.categoria.map(cat => `${cat}, `)}</td>
                                                 <td className="p-2">
-                                                    <p>
-                                                        {
-                                                            especialidade.tiposDeCirurgia.map(tipo => tipo.nome + ",")
-                                                        }
-                                                    </p>
+                                                    <div className="flex flex-col">
+                                                        {especialidade.tiposDeCirurgia.length > 0 ? especialidade.tiposDeCirurgia.map((tipo) => (
+                                                            <span key={tipo.id}>
+                                                                {tipo.nome}
+                                                            </span>
+                                                        )) : (
+                                                            <span>Não informado</span>
+                                                        )}
+                                                    </div>
                                                 </td>
-
                                                 <td className="p-2 break-words grid grid-cols-2 gap-3 gap-y-1 mt-1">
                                                     <button
                                                         type="button"
@@ -433,7 +573,7 @@ export default function Page() {
                                                     <button
                                                         type="button"
                                                         onClick={() => abrirConfirmacaoExclusao(especialidade)}
-                                                        className="rounded-lg border h-7 w-11 border-red-600 flex justify-center items-center text-red-600 hover:bg-red-600 hover:text-white"
+                                                        className="rounded-lg border h-7 w-full col-span-2 border-red-600 flex justify-center items-center text-red-600 hover:bg-red-600 hover:text-white"
                                                         title="Excluir"
                                                     >
                                                         <FaRegTrashAlt />
@@ -443,19 +583,22 @@ export default function Page() {
                                         ))
                                     ) : (
                                         <tr>
-                                            <td colSpan={3} className="p-4 text-center">
-                                                Nenhuma especialidade cadastrada.
+                                            <td colSpan={5} className="p-4 text-center">
+                                                {especialidades.length === 0
+                                                    ? "Nenhuma especialidade cadastrada."
+                                                    : "Nenhuma especialidade encontrada com os filtros informados."
+                                                }
                                             </td>
                                         </tr>
                                     )}
                                 </tbody>
                             </table>
                             <div className="w-full flex justify-center items-center">
-                                {especialidades.length > 0 && (
+                                {especialidadesFiltradas.length > 0 && (
                                     <Paginator
                                         first={first}
                                         rows={rows}
-                                        totalRecords={especialidades.length}
+                                        totalRecords={especialidadesFiltradas.length}
                                         rowsPerPageOptions={[5, 10, 15, 20]}
                                         onPageChange={aoMudarPagina}
                                         template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
@@ -618,6 +761,21 @@ export default function Page() {
                     }}
                 />
             </div>
+
+            <DialogPersonalizado
+                visivel={dialogExcluir}
+                titulo="Confirmar exclusão de especialidade"
+                mensagem={`Deseja realmente excluir a especialidade "${especialidadeAtual?.nome}"? Essa ação não poderá ser desfeita.`}
+                textoConfirmar="Excluir"
+                textoCancelar="Cancelar"
+                mostrarCancelar={true}
+                aoConfirmar={excluirEspecialidade}
+                aoCancelar={() => {
+                    setDialogExcluir(false)
+                    setEspecialidadeAtual(null)
+                }}
+            />
+
         </Template>
     )
 }

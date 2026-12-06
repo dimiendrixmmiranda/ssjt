@@ -6,7 +6,7 @@ import InputTexto from "@/components/inputs/InputTexto";
 import { HiOutlinePencilAlt, HiSaveAs } from "react-icons/hi";
 import { FormEvent, useState } from "react";
 import InputSelect from "@/components/inputs/InputSelect";
-import { MdLocalPhone, MdMailOutline, MdOutlineAddHomeWork, MdOutlineLocationCity } from "react-icons/md";
+import { MdLocalPhone, MdMailOutline, MdOutlineAddHomeWork, MdOutlineFilterList, MdOutlineFilterListOff, MdOutlineLocationCity } from "react-icons/md";
 import { GrMapLocation } from "react-icons/gr";
 import { PiCityLight, PiTrainRegionalFill } from "react-icons/pi";
 import { GiHorizonRoad } from "react-icons/gi";
@@ -20,6 +20,7 @@ import DialogPersonalizado from "@/components/dialog/DialogPersonalizado";
 import { opcoesDeAtendimentoDentroOuForaDoMunicipio, opcoesDeTipoDeLocal } from "@/constants/dados";
 import { Dialog } from 'primereact/dialog';
 import { Local } from "@/generated/prisma/browser";
+import { Paginator, PaginatorPageChangeEvent } from "primereact/paginator";
 
 export default function Page() {
     const { locais, buscarLocais } = useLocais();
@@ -58,9 +59,98 @@ export default function Page() {
     const [dialogAlterarStatus, setDialogAlterarStatus] = useState(false)
     const [localParaAlterarStatus, setLocalParaAlterarStatus] = useState<Local | null>(null)
 
+    const [first, setFirst] = useState(0)
+    const [rows, setRows] = useState(6)
+
     // filtros
     const [filtroPorNome, setFiltroPorNome] = useState('')
     const [filtroPorCidade, setFiltroPorCidade] = useState('')
+    const [nomeAplicado, setNomeAplicado] = useState('')
+    const [cidadeAplicada, setCidadeAplicada] = useState('')
+
+    function normalizarTexto(texto: string) {
+        return texto
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase("pt-BR")
+    }
+
+    function handleFiltrar() {
+        setNomeAplicado(filtroPorNome.trim())
+        setCidadeAplicada(filtroPorCidade.trim())
+        setFirst(0)
+    }
+
+    function handleLimparFiltros() {
+        setFiltroPorNome('')
+        setFiltroPorCidade('')
+
+        setNomeAplicado('')
+        setCidadeAplicada('')
+
+        setFirst(0)
+    }
+
+    const locaisFiltrados = locais.filter((local) => {
+        const nomeCorresponde = normalizarTexto(local.nome)
+            .includes(normalizarTexto(nomeAplicado))
+
+        const cidadeCorresponde = normalizarTexto(local.cidade)
+            .includes(normalizarTexto(cidadeAplicada))
+
+        return nomeCorresponde && cidadeCorresponde
+    })
+
+
+    const [dialogExcluirLocal, setDialogExcluirLocal] = useState(false);
+    const [localParaExcluir, setLocalParaExcluir] = useState<Local | null>(null);
+
+    function abrirConfirmacaoExclusao(local: Local) {
+        setLocalParaExcluir(local);
+        setDialogExcluirLocal(true);
+    }
+
+    async function excluirLocal() {
+        if (!localParaExcluir) return;
+
+        setDialogExcluirLocal(false);
+        setCarregando(true);
+
+        try {
+            const resposta = await fetch(
+                `/api/criar-local/${localParaExcluir.id}`,
+                {
+                    method: "DELETE",
+                }
+            );
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    resultado.erro || "Não foi possível excluir o local."
+                );
+            }
+
+            await buscarLocais();
+
+            setTituloResultado("Local excluído");
+            setMensagemResultado(
+                resultado.mensagem || "O local foi excluído com sucesso."
+            );
+        } catch (erro) {
+            setTituloResultado("Erro ao excluir local");
+            setMensagemResultado(
+                erro instanceof Error
+                    ? erro.message
+                    : "Ocorreu um erro inesperado."
+            );
+        } finally {
+            setCarregando(false);
+            setLocalParaExcluir(null);
+            setDialogResultado(true);
+        }
+    }
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -333,6 +423,11 @@ export default function Page() {
         }
     }
 
+    const locaisPaginados = locaisFiltrados.slice(
+        first,
+        first + rows
+    )
+
     return (
         <Template>
             <div className="p-4 text-verde-escuro flex flex-col gap-4">
@@ -413,14 +508,66 @@ export default function Page() {
                             <FaList />
                             <h2>Locais já cadastrados</h2>
                         </div>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="flex flex-col">
-                                <label htmlFor="filtroPorNome">Buscar por nome do local:</label>
-                                <input type="search" name="filtroPorNome" id="filtroPorNome" value={filtroPorNome} onChange={(e) => setFiltroPorNome(e.target.value)} className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]" />
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto] gap-4 items-end">
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor="filtroPorNome">
+                                    Buscar por nome:
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="filtroPorNome"
+                                    value={filtroPorNome}
+                                    onChange={(e) => setFiltroPorNome(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault()
+                                            handleFiltrar()
+                                        }
+                                    }}
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg focus:outline-verde h-[35px]"
+                                />
                             </div>
-                            <div className="flex flex-col">
-                                <label htmlFor="filtroPorCidade">Buscar por cidade:</label>
-                                <input type="search" name="filtroPorCidade" id="filtroPorCidade" value={filtroPorCidade} onChange={(e) => setFiltroPorCidade(e.target.value)} className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]" />
+
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor="filtroPorCidade">
+                                    Buscar por Cidade:
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="filtroPorCidade"
+                                    value={filtroPorCidade}
+                                    onChange={(e) => setFiltroPorCidade(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault()
+                                            handleFiltrar()
+                                        }
+                                    }}
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg focus:outline-verde h-[35px]"
+                                />
+                            </div>
+
+                            {/* Botões */}
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={handleLimparFiltros}
+                                    className="flex items-center gap-2 border border-red-600 text-red-600 p-2 rounded-lg hover:bg-red-600 hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterListOff />
+                                    <span>Limpar</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={handleFiltrar}
+                                    className="flex items-center gap-2 border border-verde p-2 rounded-lg hover:bg-verde hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterList />
+                                    <span>Filtrar</span>
+                                </button>
                             </div>
                         </div>
                         <div className="w-full min-w-0 max-w-full overflow-x-auto">
@@ -442,8 +589,8 @@ export default function Page() {
                                 </thead>
 
                                 <tbody>
-                                    {locais.length > 0 ? (
-                                        locais.map((local) => (
+                                    {locaisPaginados.length > 0 ? (
+                                        locaisPaginados.map((local) => (
                                             <tr key={local.id} className="border-b border-gray-300">
                                                 <td className="p-2 break-words">{local.nome}</td>
                                                 <td className="p-2 break-words capitalize">{local.tipoDeLocal.replaceAll('_', ' ').toLowerCase()}</td>
@@ -500,10 +647,13 @@ export default function Page() {
                                                                 }`}
                                                         />
                                                     </button>
-                                                    <button className="rounded-lg border h-6 w-11 mt-1 border-red-600 flex justify-center items-center text-red-600 cursor-pointer duration-300 transition-all hover:bg-amber-600 hover:text-white">
-                                                        <FaRegTrashAlt />
-                                                    </button>
-                                                    <button className="rounded-lg border h-6 w-11 mt-1 border-red-600 flex justify-center items-center text-red-600 cursor-pointer duration-300 transition-all hover:bg-amber-600 hover:text-white">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => abrirConfirmacaoExclusao(local)}
+                                                        disabled={carregando}
+                                                        title="Excluir local"
+                                                        className="col-span-2 rounded-lg border h-6 w-full mt-1 border-red-600 flex justify-center items-center text-red-600 cursor-pointer duration-300 transition-all hover:bg-red-600 hover:text-white disabled:opacity-50"
+                                                    >
                                                         <FaRegTrashAlt />
                                                     </button>
                                                 </td>
@@ -511,14 +661,25 @@ export default function Page() {
                                         ))
                                     ) : (
                                         <tr>
-                                            <td colSpan={8} className="p-4 text-center">
-                                                Sem locais cadastrados
+                                            <td colSpan={11} className="p-4 text-center">
+                                                {locais.length === 0
+                                                    ? "Sem locais cadastrados."
+                                                    : "Nenhum local encontrado com os filtros informados."}
                                             </td>
                                         </tr>
                                     )}
                                 </tbody>
                             </table>
                         </div>
+                        <Paginator
+                            first={first}
+                            rows={rows}
+                            totalRecords={locaisFiltrados.length}
+                            onPageChange={(e: PaginatorPageChangeEvent) => {
+                                setFirst(e.first)
+                                setRows(e.rows)
+                            }}
+                        />
                     </div>
                 </div>
             </div>
@@ -632,6 +793,20 @@ export default function Page() {
                 aoCancelar={() => {
                     setDialogAlterarStatus(false);
                     setLocalParaAlterarStatus(null);
+                }}
+            />
+
+            <DialogPersonalizado
+                visivel={dialogExcluirLocal}
+                titulo="Confirmar exclusão"
+                mensagem={`Deseja realmente excluir definitivamente o local "${localParaExcluir?.nome}"? Essa operação não poderá ser desfeita.`}
+                textoConfirmar="Excluir"
+                textoCancelar="Cancelar"
+                mostrarCancelar={true}
+                aoConfirmar={excluirLocal}
+                aoCancelar={() => {
+                    setDialogExcluirLocal(false);
+                    setLocalParaExcluir(null);
                 }}
             />
         </Template>

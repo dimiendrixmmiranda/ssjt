@@ -30,6 +30,9 @@ import SolicitacaoDeRetorno from "@/components/pdf/documentosPDF/SolicitacaoDeRe
 import { PrestadorComRelacoes, usePrestadores } from "@/hooks/usePrestadores"
 import CabecalhoDadosEncaminhamento from "@/components/pdf/documentosPDF/CabecalhoDadosEncaminhamento"
 import { useAgentesComunitarios } from "@/hooks/useAgentesComunitarios"
+import EtiquetaEdsonGineco from "@/components/pdf/documentosPDF/EtiquetaEdsonGineco"
+import { Paginator, PaginatorPageChangeEvent } from "primereact/paginator"
+import { MdOutlineFilterList, MdOutlineFilterListOff } from "react-icons/md"
 
 type TipoDocumento =
     | "SOLICITACAO_DE_RETORNO"
@@ -39,6 +42,7 @@ type TipoDocumento =
     | "ETIQUETA_DR_HECTOR_NEUROLOGIA"
     | "ETIQUETA_DR_ANTONELY_GASTRO"
     | "ETIQUETA_DR_ADRIANA_GINECO"
+    | "ETIQUETA_DR_EDSON_GINECO"
     | "ETIQUETA_DR_MARIO_VASCULAR"
     | "ETIQUETA_DR_MARIANA_DERMATO"
 
@@ -47,10 +51,13 @@ export default function Page() {
     const { prestadores } = usePrestadores()
     const { agentes } = useAgentesComunitarios()
 
-    const opcoesUnidadesDoCliente = opcoesDeLocais(locais)
+    const locaisMunicipais = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio == 'DENTRO_DO_MUNICIPIO')
+    const opcoesUnidadesDoCliente = opcoesDeLocais(locaisMunicipais)
     const medicos = prestadores.filter(prestador => prestador.tipo === 'MEDICO')
 
-    const [buscarDocumento, setBuscarDocumento] = useState("")
+    const [filtroPorNome, setFiltroPorNome] = useState("")
+    const [filtroAplicado, setFiltroAplicado] = useState("")
+
     const [dialogDocumentoSelecionado, setDialogDocumentoSelecionado] = useState(false)
     const [documentoSelecionado, setDocumentoSelecionado] = useState<TipoDocumento | "">("")
 
@@ -82,6 +89,92 @@ export default function Page() {
     const [retornarEm, setRetornarEm] = useState("")
     const [telefone, setTelefone] = useState("")
     const [agenteComunitarioSelecionado, setAgenteComunitarioSelecionado] = useState("")
+
+    const handleFiltrar = () => {
+        setFiltroAplicado(normalizarTexto(filtroPorNome.trim()))
+        setFirst(0)
+    }
+
+    const handleLimparFiltros = () => {
+        setFiltroPorNome("")
+        setFiltroAplicado("")
+        setFirst(0)
+    }
+
+    const listaDocumentos: {
+        tipo: TipoDocumento
+        titulo: string
+        descricao: string
+    }[] = [
+            {
+                tipo: "CABECALHO_DADOS_ENCAMINHAMENTO",
+                titulo: "Cabeçalho de Encaminhamento",
+                descricao: "Etiqueta para informar os dados de um paciente no encaminhamento.",
+            },
+            {
+                tipo: "SOLICITACAO_DE_RETORNO",
+                titulo: "Solicitação de Retorno",
+                descricao: "Solicitação de retorno para pacientes retornarem com o médico.",
+            },
+            {
+                tipo: "PROTOCOLO_AGENDAMENTO_HOSPITAL_DO_OLHO",
+                titulo: "Protocolo Hospital do Olho",
+                descricao: "Protocolo de agendamento do Hospital do Olho.",
+            },
+            {
+                tipo: "PREPARO_DOUTORA_JESSIKA_PSIQUIATRA",
+                titulo: "Preparo Doutora Jessika Psiquiatra",
+                descricao: "Orientações para consulta com a psiquiatra.",
+            },
+            {
+                tipo: "ETIQUETA_DR_HECTOR_NEUROLOGIA",
+                titulo: "Etiqueta DR Hector Neurologia",
+                descricao: "Orientações gerais, com data, hora e local da consulta.",
+            },
+            {
+                tipo: "ETIQUETA_DR_ANTONELY_GASTRO",
+                titulo: "Etiqueta DR Antonely Gastro",
+                descricao: "Orientações gerais, com data, hora e local da consulta.",
+            },
+            {
+                tipo: "ETIQUETA_DR_ADRIANA_GINECO",
+                titulo: "Etiqueta DR Adriana Ginecologista",
+                descricao: "Orientações gerais, com data, hora e local da consulta.",
+            },
+            {
+                tipo: "ETIQUETA_DR_EDSON_GINECO",
+                titulo: "Etiqueta DR Edson Ginecologista",
+                descricao: "Orientações gerais, com data, hora e local da consulta.",
+            },
+            {
+                tipo: "ETIQUETA_DR_MARIO_VASCULAR",
+                titulo: "Etiqueta DR Mario Vascular",
+                descricao: "Orientações gerais, com data, hora e local da consulta.",
+            },
+            {
+                tipo: "ETIQUETA_DR_MARIANA_DERMATO",
+                titulo: "Etiqueta DR Mariana Dermato",
+                descricao: "Orientações gerais, com data, hora e local da consulta.",
+            },
+        ]
+
+    const [first, setFirst] = useState(0)
+    const [rows, setRows] = useState(10)
+
+    const documentosFiltrados = useMemo(() => {
+        return listaDocumentos.filter(documento =>
+            normalizarTexto(documento.titulo).includes(filtroAplicado)
+        )
+    }, [filtroAplicado])
+
+    const documentosPaginados = useMemo(() => {
+        return documentosFiltrados.slice(
+            first,
+            first + rows
+        )
+    }, [documentosFiltrados, first, rows])
+
+    const totalDocumentos = documentosFiltrados.length
 
     const especialidadesDisponiveis = useMemo(() => {
         const especialidades = new Map<string, string>()
@@ -146,6 +239,7 @@ export default function Page() {
         "ETIQUETA_DR_HECTOR_NEUROLOGIA",
         "ETIQUETA_DR_ANTONELY_GASTRO",
         "ETIQUETA_DR_ADRIANA_GINECO",
+        "ETIQUETA_DR_EDSON_GINECO",
         "ETIQUETA_DR_MARIO_VASCULAR",
         "ETIQUETA_DR_MARIANA_DERMATO"
     ]
@@ -317,6 +411,18 @@ export default function Page() {
 
                     nomeArquivo = `etiqueta-dra-adriana-gineco-${quantidade}-etiquetas.pdf`
                     break
+                case "ETIQUETA_DR_EDSON_GINECO":
+                    documento = pdf(
+                        <EtiquetaAdrianaGineco
+                            local={nomeLocalSelecionado}
+                            quantidade={quantidade}
+                            data={dataDaConsulta}
+                            hora={horarioDaConsulta}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-dra-edson-gineco-${quantidade}-etiquetas.pdf`
+                    break
                 case "ETIQUETA_DR_MARIO_VASCULAR":
                     documento = pdf(
                         <EtiquetaMarioVascular
@@ -444,6 +550,15 @@ export default function Page() {
                         hora={horarioDaConsulta || "00:00"}
                     />
                 )
+            case "ETIQUETA_DR_EDSON_GINECO":
+                return (
+                    <EtiquetaEdsonGineco
+                        local={nomeLocalSelecionado || "SELECIONE A UNIDADE"}
+                        quantidade={quantidade}
+                        data={dataDaConsulta || "DD/MM/AAAA"}
+                        hora={horarioDaConsulta || "00:00"}
+                    />
+                )
 
             case "ETIQUETA_DR_MARIO_VASCULAR":
                 return (
@@ -521,329 +636,120 @@ export default function Page() {
                         </h4>
                     </div>
 
+                    <div className="flex items-end gap-4">
+                        {/* Filtro por nome */}
+                        <div className="flex flex-col gap-1 flex-1">
+                            <label htmlFor="filtroPorNome">
+                                Buscar por nome do documento:
+                            </label>
+
+                            <input
+                                type="search"
+                                id="filtroPorNome"
+                                value={filtroPorNome}
+                                onChange={(e) => setFiltroPorNome(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        e.preventDefault()
+                                        handleFiltrar()
+                                    }
+                                }}
+                                placeholder="Digite o nome do documento..."
+                                className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]"
+                            />
+                        </div>
+
+                        {/* Botões */}
+                        <div className="flex items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={handleLimparFiltros}
+                                className="flex items-center gap-2 border border-red-600 text-red-600 p-2 rounded-lg hover:bg-red-600 hover:text-white transition-all"
+                            >
+                                <MdOutlineFilterListOff />
+                                <span>Limpar</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={handleFiltrar}
+                                className="flex items-center gap-2 border border-verde p-2 rounded-lg hover:bg-verde hover:text-white transition-all"
+                            >
+                                <MdOutlineFilterList />
+                                <span>Filtrar</span>
+                            </button>
+                        </div>
+                    </div>
                     <div>
-                        <input
-                            className="border border-verde bg-verde/20 text-black p-2 text-lg rounded-lg w-full pl-10"
-                            placeholder="Buscar por nome do prestador ou especialidade..."
-                            type="search"
-                            name="buscarDocumento"
-                            id="buscarDocumento"
-                            value={buscarDocumento}
-                            onChange={(e) => setBuscarDocumento(e.target.value)}
+                        <ul className="flex flex-col gap-3 2xl:grid 2xl:grid-cols-2">
+                            {documentosPaginados.map((documento) => (
+                                <li
+                                    key={documento.tipo}
+                                    className="flex items-center gap-4 p-4 border border-verde rounded-lg"
+                                >
+                                    <div className="text-5xl">
+                                        <GrDocumentPdf />
+                                    </div>
+
+                                    <div className="min-w-0">
+                                        <h4 className="font-bold text-2xl">
+                                            {documento.titulo}
+                                        </h4>
+
+                                        <span>
+                                            {documento.descricao}
+                                        </span>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        className="ml-auto flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
+                                        onClick={() => {
+                                            limparFormularioDocumento()
+
+                                            setDocumentoSelecionado(documento.tipo)
+
+                                            setDialogDocumentoSelecionado(true)
+                                        }}
+                                    >
+                                        <FaRegEye />
+                                        <p>Visualizar</p>
+                                    </button>
+                                </li>
+                            ))}
+
+                            {documentosPaginados.length === 0 && (
+                                <li className="col-span-2 text-center p-6 border border-zinc-300 rounded-lg">
+                                    Nenhum documento encontrado.
+                                </li>
+                            )}
+                        </ul>
+
+                    </div>
+
+                    {/* Paginator */}
+
+                    <div className="flex flex-col lg:grid lg:grid-cols-[300px_1fr] mt-auto -mb-2 gap-2">
+                        <p className="my-auto text-sm">
+                            Mostrando{" "}
+                            {totalDocumentos > 0 ? first + 1 : 0}{" "}
+                            a{" "}
+                            {Math.min(first + rows, totalDocumentos)}{" "}
+                            de {totalDocumentos} documentos
+                        </p>
+
+                        <Paginator
+                            first={first}
+                            rows={rows}
+                            totalRecords={totalDocumentos}
+                            onPageChange={(event: PaginatorPageChangeEvent) => {
+                                setFirst(event.first)
+                                setRows(event.rows)
+                            }}
+                            className="my-auto"
                         />
                     </div>
 
-                    <div>
-                        <ul className="flex flex-col gap-3 max-h-[75vh] overflow-y-scroll">
-
-                            {/* Solicitação de Retorno */}
-                            <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
-                                <div className="text-5xl">
-                                    <GrDocumentPdf />
-                                </div>
-
-                                <div>
-                                    <h4 className="font-bold text-2xl">
-                                        Cabeçalho de Encaminhamento
-                                    </h4>
-                                    <span>
-                                        Etiqueta para informar os dados de um paciente no encaminhamento
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center gap-1 text-lg text-zinc-600 ml-auto">
-                                    <IoCalendarNumberOutline />
-                                    <span>24/11/2026</span>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    className="flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
-                                    onClick={() => {
-                                        limparFormularioDocumento()
-                                        setDocumentoSelecionado("CABECALHO_DADOS_ENCAMINHAMENTO")
-                                        setDialogDocumentoSelecionado(true)
-                                    }}
-                                >
-                                    <FaRegEye />
-                                    <p>Visualizar</p>
-                                </button>
-                            </li>
-
-                            {/* Solicitação de Retorno */}
-                            <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
-                                <div className="text-5xl">
-                                    <GrDocumentPdf />
-                                </div>
-
-                                <div>
-                                    <h4 className="font-bold text-2xl">
-                                        Solicitação de Retorno
-                                    </h4>
-                                    <span>
-                                        Solicitação de retorno para pacientes retornarem com o médico.
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center gap-1 text-lg text-zinc-600 ml-auto">
-                                    <IoCalendarNumberOutline />
-                                    <span>24/11/2026</span>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    className="flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
-                                    onClick={() => {
-                                        limparFormularioDocumento()
-                                        setDocumentoSelecionado("SOLICITACAO_DE_RETORNO")
-                                        setDialogDocumentoSelecionado(true)
-                                    }}
-                                >
-                                    <FaRegEye />
-                                    <p>Visualizar</p>
-                                </button>
-                            </li>
-
-                            {/* Hospital do Olho */}
-                            <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
-                                <div className="text-5xl">
-                                    <GrDocumentPdf />
-                                </div>
-
-                                <div>
-                                    <h4 className="font-bold text-2xl">
-                                        Protocolo Hospital do Olho
-                                    </h4>
-                                    <span>
-                                        Protocolo de agendamento do Hospital do Olho
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center gap-1 text-lg text-zinc-600 ml-auto">
-                                    <IoCalendarNumberOutline />
-                                    <span>24/11/2026</span>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    className="flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
-                                    onClick={() => {
-                                        limparFormularioDocumento()
-                                        setDocumentoSelecionado("PROTOCOLO_AGENDAMENTO_HOSPITAL_DO_OLHO")
-                                        setDialogDocumentoSelecionado(true)
-                                    }}
-                                >
-                                    <FaRegEye />
-                                    <p>Visualizar</p>
-                                </button>
-                            </li>
-
-                            {/* Jessika */}
-                            <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
-                                <div className="text-5xl">
-                                    <GrDocumentPdf />
-                                </div>
-
-                                <div>
-                                    <h4 className="font-bold text-2xl">
-                                        Preparo Doutora Jessika Psiquiatra.
-                                    </h4>
-                                    <span>
-                                        Orientações para consulta com a Psiquiatra.
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center gap-1 text-lg text-zinc-600 ml-auto">
-                                    <IoCalendarNumberOutline />
-                                    <span>24/11/2026</span>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    className="flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
-                                    onClick={() => {
-                                        limparFormularioDocumento()
-                                        setDocumentoSelecionado("PREPARO_DOUTORA_JESSIKA_PSIQUIATRA")
-                                        setDialogDocumentoSelecionado(true)
-                                    }}
-                                >
-                                    <FaRegEye />
-                                    <p>Visualizar</p>
-                                </button>
-                            </li>
-
-                            {/* Hector */}
-                            <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
-                                <div className="text-5xl">
-                                    <GrDocumentPdf />
-                                </div>
-
-                                <div>
-                                    <h4 className="font-bold text-2xl">
-                                        Etiqueta DR Hector Neurologia
-                                    </h4>
-                                    <span>
-                                        Orientações gerais, com data, hora e local da consulta.
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center gap-1 text-lg text-zinc-600 ml-auto">
-                                    <IoCalendarNumberOutline />
-                                    <span>24/11/2026</span>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    className="flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
-                                    onClick={() => {
-                                        limparFormularioDocumento()
-                                        setDocumentoSelecionado("ETIQUETA_DR_HECTOR_NEUROLOGIA")
-                                        setDialogDocumentoSelecionado(true)
-                                    }}
-                                >
-                                    <FaRegEye />
-                                    <p>Visualizar</p>
-                                </button>
-                            </li>
-
-                            {/* Antonely */}
-                            <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
-                                <div className="text-5xl">
-                                    <GrDocumentPdf />
-                                </div>
-
-                                <div>
-                                    <h4 className="font-bold text-2xl">
-                                        Etiqueta DR Antonely Gastro
-                                    </h4>
-                                    <span>
-                                        Orientações gerais, com data, hora e local da consulta.
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center gap-1 text-lg text-zinc-600 ml-auto">
-                                    <IoCalendarNumberOutline />
-                                    <span>24/11/2026</span>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    className="flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
-                                    onClick={() => {
-                                        limparFormularioDocumento()
-                                        setDocumentoSelecionado("ETIQUETA_DR_ANTONELY_GASTRO")
-                                        setDialogDocumentoSelecionado(true)
-                                    }}
-                                >
-                                    <FaRegEye />
-                                    <p>Visualizar</p>
-                                </button>
-                            </li>
-
-                            {/* Adriana */}
-                            <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
-                                <div className="text-5xl">
-                                    <GrDocumentPdf />
-                                </div>
-
-                                <div>
-                                    <h4 className="font-bold text-2xl">
-                                        Etiqueta DR Adriana Ginecologista
-                                    </h4>
-                                    <span>
-                                        Orientações gerais, com data, hora e local da consulta.
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center gap-1 text-lg text-zinc-600 ml-auto">
-                                    <IoCalendarNumberOutline />
-                                    <span>24/11/2026</span>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    className="flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
-                                    onClick={() => {
-                                        limparFormularioDocumento()
-                                        setDocumentoSelecionado("ETIQUETA_DR_ADRIANA_GINECO")
-                                        setDialogDocumentoSelecionado(true)
-                                    }}
-                                >
-                                    <FaRegEye />
-                                    <p>Visualizar</p>
-                                </button>
-                            </li>
-
-                            {/* Mario */}
-                            <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
-                                <div className="text-5xl">
-                                    <GrDocumentPdf />
-                                </div>
-
-                                <div>
-                                    <h4 className="font-bold text-2xl">
-                                        Etiqueta DR Mario Vascular
-                                    </h4>
-                                    <span>
-                                        Orientações gerais, com data, hora e local da consulta.
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center gap-1 text-lg text-zinc-600 ml-auto">
-                                    <IoCalendarNumberOutline />
-                                    <span>24/11/2026</span>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    className="flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
-                                    onClick={() => {
-                                        limparFormularioDocumento()
-                                        setDocumentoSelecionado("ETIQUETA_DR_MARIO_VASCULAR")
-                                        setDialogDocumentoSelecionado(true)
-                                    }}
-                                >
-                                    <FaRegEye />
-                                    <p>Visualizar</p>
-                                </button>
-                            </li>
-
-                            {/* Mariana */}
-                            <li className="flex items-center gap-4 p-4 border border-verde rounded-lg">
-                                <div className="text-5xl">
-                                    <GrDocumentPdf />
-                                </div>
-
-                                <div>
-                                    <h4 className="font-bold text-2xl">
-                                        Etiqueta DR Mariana Dermato
-                                    </h4>
-                                    <span>
-                                        Orientações gerais, com data, hora e local da consulta.
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center gap-1 text-lg text-zinc-600 ml-auto">
-                                    <IoCalendarNumberOutline />
-                                    <span>24/11/2026</span>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    className="flex items-center gap-2 p-2 rounded-2xl border border-verde font-semibold transition-all duration-300 hover:bg-verde/80 hover:text-white"
-                                    onClick={() => {
-                                        limparFormularioDocumento()
-                                        setDocumentoSelecionado("ETIQUETA_DR_MARIANA_DERMATO")
-                                        setDialogDocumentoSelecionado(true)
-                                    }}
-                                >
-                                    <FaRegEye />
-                                    <p>Visualizar</p>
-                                </button>
-                            </li>
-
-                        </ul>
-                    </div>
                 </div>
             </div>
 

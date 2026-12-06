@@ -4,10 +4,10 @@ import { TiUserAdd } from "react-icons/ti";
 import Template from "../Template";
 import InputTexto from "@/components/inputs/InputTexto";
 import InputSelect from "@/components/inputs/InputSelect";
-import { FormEvent, useState } from "react";
+import { FormEvent, useMemo, useState } from "react";
 import { AiOutlineClear, AiOutlineUsergroupAdd } from "react-icons/ai";
 import InputEmail from "@/components/inputs/InputEmail";
-import { MdOutlineEmail, MdOutlineLocationCity } from "react-icons/md";
+import { MdOutlineEmail, MdOutlineFilterList, MdOutlineFilterListOff, MdOutlineLocationCity } from "react-icons/md";
 import InputData from "@/components/inputs/InputData";
 import { BsCalendarDate } from "react-icons/bs";
 import InputSenha from "@/components/inputs/InputSenha";
@@ -21,6 +21,7 @@ import { FaList, FaRegTrashAlt } from "react-icons/fa";
 import { Local, Usuario } from "@/generated/prisma/browser";
 import { FiEdit } from "react-icons/fi";
 import { Dialog } from "primereact/dialog";
+import { Paginator, PaginatorPageChangeEvent } from "primereact/paginator";
 
 export default function Page() {
     const { locais } = useLocais()
@@ -53,10 +54,81 @@ export default function Page() {
 
     const [dialogAtualizarUsuario, setDialogAtualizarUsuario] = useState(false)
 
-    // filtros
-    const [filtroPorNome, setFiltroPorNome] = useState('')
-    const [filtroPorEmail, setFiltroPorEmail] = useState('')
+    // Filtros digitados
+    const [filtroPorNome, setFiltroPorNome] = useState("")
+    const [filtroPorEmail, setFiltroPorEmail] = useState("")
+    const [filtroPorUnidade, setFiltroPorUnidade] = useState("")
 
+    // Filtros aplicados
+    const [nomeAplicado, setNomeAplicado] = useState("")
+    const [emailAplicado, setEmailAplicado] = useState("")
+    const [unidadeAplicada, setUnidadeAplicada] = useState("")
+
+    const [dialogExcluirUsuario, setDialogExcluirUsuario] = useState(false)
+    const [usuarioParaExcluir, setUsuarioParaExcluir] = useState<Usuario | null>(null)
+
+
+    const [first, setFirst] = useState(0)
+    const [rows, setRows] = useState(6)
+
+
+    function handleFiltrar() {
+        setNomeAplicado(filtroPorNome.trim())
+        setEmailAplicado(filtroPorEmail.trim())
+        setUnidadeAplicada(filtroPorUnidade)
+    }
+
+    function handleLimparFiltros() {
+        setFiltroPorNome("")
+        setFiltroPorEmail("")
+        setFiltroPorUnidade("")
+
+        setNomeAplicado("")
+        setEmailAplicado("")
+        setUnidadeAplicada("")
+    }
+
+    const usuariosFiltrados = useMemo(() => {
+        function normalizarTexto(texto: string) {
+            return texto
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLocaleLowerCase("pt-BR")
+        }
+
+        const nomeBusca = normalizarTexto(nomeAplicado)
+        const emailBusca = normalizarTexto(emailAplicado)
+
+        return usuarios.filter((usuario) => {
+            const nomeCorresponde = normalizarTexto(
+                usuario.nome
+            ).includes(nomeBusca)
+
+            const emailCorresponde = normalizarTexto(
+                usuario.email
+            ).includes(emailBusca)
+
+            const unidadeCorresponde =
+                unidadeAplicada === "" ||
+                String(usuario.localId ?? "") === unidadeAplicada
+
+            return (
+                nomeCorresponde &&
+                emailCorresponde &&
+                unidadeCorresponde
+            )
+        })
+    }, [
+        usuarios,
+        nomeAplicado,
+        emailAplicado,
+        unidadeAplicada,
+    ])
+
+    function abrirConfirmacaoExclusao(usuario: Usuario) {
+        setUsuarioParaExcluir(usuario)
+        setDialogExcluirUsuario(true)
+    }
 
     function limparFormulario() {
         setNomeDoUsuario("")
@@ -144,7 +216,7 @@ export default function Page() {
                 setMensagemResultado("O usuário foi cadastrado com sucesso.")
                 setDialogResultado(true)
             }, 200)
-            
+
         } catch (erro) {
             console.error("Erro ao cadastrar usuário:", erro);
 
@@ -284,6 +356,57 @@ export default function Page() {
         }
     }
 
+    async function excluirUsuario() {
+        if (!usuarioParaExcluir) return
+
+        try {
+            setCarregando(true)
+
+            const resposta = await fetch(
+                `/api/criar-usuario/${usuarioParaExcluir.id}`,
+                {
+                    method: "DELETE",
+                }
+            )
+
+            const resultado = await resposta.json()
+
+            if (!resposta.ok) {
+                throw new Error(
+                    resultado.erro || "Não foi possível excluir o usuário."
+                )
+            }
+
+            await buscarUsuarios()
+
+            setTituloResultado("Usuário excluído!")
+            setMensagemResultado(
+                `O usuário "${usuarioParaExcluir.nome}" foi excluído com sucesso.`
+            )
+
+        } catch (erro) {
+            console.error("Erro ao excluir usuário:", erro)
+
+            setTituloResultado("Erro ao excluir usuário")
+            setMensagemResultado(
+                erro instanceof Error
+                    ? erro.message
+                    : "Ocorreu um erro inesperado."
+            )
+
+        } finally {
+            setCarregando(false)
+            setDialogExcluirUsuario(false)
+            setUsuarioParaExcluir(null)
+            setDialogResultado(true)
+        }
+    }
+
+    const usuariosPaginados = usuariosFiltrados.slice(
+        first,
+        first + rows
+    )
+
     return (
         <Template>
             <div className="text-verde-escuro flex flex-col gap-4 p-4">
@@ -352,16 +475,91 @@ export default function Page() {
                             <FaList />
                             <h2>Usuários já cadastrados</h2>
                         </div>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="flex flex-col">
-                                <label htmlFor="filtroPorNome">Buscar por nome do local:</label>
-                                <input type="search" name="filtroPorNome" id="filtroPorNome" value={filtroPorNome} onChange={(e) => setFiltroPorNome(e.target.value)} className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]" />
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto] gap-4 items-end">
+                            {/* Nome */}
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor="filtroPorNome">
+                                    Buscar por nome:
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="filtroPorNome"
+                                    value={filtroPorNome}
+                                    onChange={(e) => setFiltroPorNome(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault()
+                                            handleFiltrar()
+                                        }
+                                    }}
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg focus:outline-verde h-[35px]"
+                                />
                             </div>
-                            <div className="flex flex-col">
-                                <label htmlFor="filtroPorEmail">Buscar por Email:</label>
-                                <input type="search" name="filtroPorEmail" id="filtroPorEmail" value={filtroPorEmail} onChange={(e) => setFiltroPorEmail(e.target.value)} className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg transition-all duration-200 focus:outline-verde h-[35px]" />
+
+                            {/* Email */}
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor="filtroPorEmail">
+                                    Buscar por e-mail:
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="filtroPorEmail"
+                                    value={filtroPorEmail}
+                                    onChange={(e) => setFiltroPorEmail(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault()
+                                            handleFiltrar()
+                                        }
+                                    }}
+                                    className="shadow-[0px_0px_2px_1px_var(--verde-escuro)] p-2 rounded-lg text-lg focus:outline-verde h-[35px]"
+                                />
+                            </div>
+
+                            {/* Unidade de origem */}
+                            <div className="flex flex-col gap-1">
+                                <InputSelect
+                                    id="filtroPorUnidade"
+                                    nome="filtroPorUnidade"
+                                    label="Unidades de Origem:"
+                                    icone={<MdOutlineLocationCity />}
+                                    valor={filtroPorUnidade}
+                                    setValor={setFiltroPorUnidade}
+                                    opcoes={[
+                                        {
+                                            valor: "",
+                                            label: "Todas as unidades",
+                                        },
+                                        ...opcoesDeLocaisDeOrigem,
+                                    ]}
+                                />
+                            </div>
+
+                            {/* Botões */}
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={handleLimparFiltros}
+                                    className="flex items-center gap-2 border border-red-600 text-red-600 p-2 rounded-lg hover:bg-red-600 hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterListOff />
+                                    <span>Limpar</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={handleFiltrar}
+                                    className="flex items-center gap-2 border border-verde p-2 rounded-lg hover:bg-verde hover:text-white transition-all"
+                                >
+                                    <MdOutlineFilterList />
+                                    <span>Filtrar</span>
+                                </button>
                             </div>
                         </div>
+
                         <div className="w-full min-w-0 max-w-full overflow-x-auto">
                             <table className="w-[1500px] table-fixed border-collapse text-left">
                                 <thead>
@@ -371,39 +569,49 @@ export default function Page() {
                                         <th className="w-[100px] p-2">Data de Nascimento</th>
                                         <th className="w-[170px] p-2">Unidade de Origem</th>
                                         <th className="w-[100px] p-2">Tipo de Conta</th>
-                                        <th className="w-[70px] p-2">Ações</th>
+                                        <th className="w-[60px] p-2 text-center">Ações</th>
                                     </tr>
                                 </thead>
 
                                 <tbody>
-                                    {usuarios.length > 0 ? (
-                                        usuarios.map((usuario) => {
+                                    {usuariosPaginados.length > 0 ? (
+                                        usuariosPaginados.map((usuario) => {
                                             const localDeOrigemDoUsuario = locais.find(local => local.id === usuario.localId)
 
                                             return (
                                                 <tr key={usuario.id} className="border-b border-gray-300">
                                                     <td className="p-2 break-words">{usuario.nome}</td>
                                                     <td className="p-2 break-words">{usuario.email}</td>
-                                                    <td className="p-2 break-words">{new Date(usuario.dataDeNascimento!).toDateString()}</td>
+                                                    <td className="p-2 break-words">
+                                                        {
+                                                            new Date(
+                                                                usuario.dataDeNascimento!
+                                                            ).toLocaleDateString("pt-BR", {
+                                                                timeZone: "UTC",
+                                                            })
+                                                        }
+                                                    </td>
                                                     <td className="p-2 break-words">{localDeOrigemDoUsuario?.nome}</td>
                                                     <td className="p-2 break-words">{usuario.tipoDeConta}</td>
-                                                    <td className="p-2 break-words grid grid-cols-2 gap-3 gap-y-1 mt-1">
+                                                    <td className="p-2 break-words grid grid-cols-2 gap-2 gap-y-[2px] mt-1">
                                                         <button
                                                             className="rounded-lg border h-6 w-11 mt-1 border-amber-600 flex justify-center items-center text-amber-600 cursor-pointer duration-300 transition-all hover:bg-amber-600 hover:text-white"
                                                             onClick={() => {
                                                                 setUsuarioAtual(usuario)
-                                                                setDialogAtualizarUsuario(true)
-
                                                                 setNomeDoUsuario(usuario.nome)
                                                                 setEmailDoUsuario(usuario.email)
                                                                 setDataDeNascimento(
                                                                     usuario.dataDeNascimento
-                                                                        ? new Date(usuario.dataDeNascimento).toISOString().slice(0, 10)
+                                                                        ? new Date(usuario.dataDeNascimento)
+                                                                            .toISOString()
+                                                                            .slice(0, 10)
                                                                         : ""
                                                                 )
+                                                                setUnidadeDeOrigem(usuario.localId ?? null)
+                                                                setTipoDeConta(usuario.tipoDeConta)
                                                                 setSenha("")
                                                                 setConfirmarSenha("")
-                                                                setTipoDeConta(usuario.tipoDeConta)
+                                                                setDialogAtualizarUsuario(true)
                                                             }}
                                                         >
                                                             <FiEdit />
@@ -420,10 +628,13 @@ export default function Page() {
                                                                     }`}
                                                             />
                                                         </button>
-                                                        <button className="rounded-lg border h-6 w-11 mt-1 border-red-600 flex justify-center items-center text-red-600 cursor-pointer duration-300 transition-all hover:bg-amber-600 hover:text-white">
-                                                            <FaRegTrashAlt />
-                                                        </button>
-                                                        <button className="rounded-lg border h-6 w-11 mt-1 border-red-600 flex justify-center items-center text-red-600 cursor-pointer duration-300 transition-all hover:bg-amber-600 hover:text-white">
+                                                        <button
+                                                            type="button"
+                                                            disabled={carregando}
+                                                            onClick={() => abrirConfirmacaoExclusao(usuario)}
+                                                            className="rounded-lg border w-full h-6 mt-1 border-red-600 flex justify-center items-center text-red-600 cursor-pointer duration-300 transition-all hover:bg-red-600 hover:text-white disabled:opacity-50 col-start-1 col-end-3"
+                                                            aria-label={`Excluir usuário ${usuario.nome}`}
+                                                        >
                                                             <FaRegTrashAlt />
                                                         </button>
                                                     </td>
@@ -432,14 +643,26 @@ export default function Page() {
                                         })
                                     ) : (
                                         <tr>
-                                            <td colSpan={8} className="p-4 text-center">
-                                                Sem locais cadastrados
+                                            <td colSpan={6} className="p-4 text-center">
+                                                {usuarios.length === 0
+                                                    ? "Nenhum usuário cadastrado."
+                                                    : "Nenhum usuário encontrado com os filtros informados."}
                                             </td>
                                         </tr>
                                     )}
                                 </tbody>
                             </table>
                         </div>
+
+                        <Paginator
+                            first={first}
+                            rows={rows}
+                            totalRecords={usuariosFiltrados.length}
+                            onPageChange={(event: PaginatorPageChangeEvent) => {
+                                setFirst(event.first)
+                                setRows(event.rows)
+                            }}
+                        />
                     </div>
                 </div>
             </div>
@@ -539,6 +762,23 @@ export default function Page() {
                 }}
             />
 
+            <DialogPersonalizado
+                visivel={dialogExcluirUsuario}
+                titulo="Confirmar exclusão"
+                mensagem={
+                    usuarioParaExcluir
+                        ? `Deseja realmente excluir o usuário "${usuarioParaExcluir.nome}"? Essa ação não poderá ser desfeita.`
+                        : ""
+                }
+                textoConfirmar="Excluir"
+                textoCancelar="Cancelar"
+                mostrarCancelar={true}
+                aoConfirmar={excluirUsuario}
+                aoCancelar={() => {
+                    setDialogExcluirUsuario(false)
+                    setUsuarioParaExcluir(null)
+                }}
+            />
         </Template>
     )
 }

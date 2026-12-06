@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "TipoDeConta" ADD VALUE 'ESTAGIARIO';

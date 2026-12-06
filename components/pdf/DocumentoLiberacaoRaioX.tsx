@@ -1,6 +1,4 @@
 
-import { usePrestadores } from "@/hooks/usePrestadores";
-import { formatarDataHora } from "@/utils/formatarDataEHora";
 import {
     Document,
     Page,
@@ -10,6 +8,10 @@ import {
     StyleSheet,
 } from "@react-pdf/renderer";
 
+import { formatarDataHora } from "@/utils/formatarDataEHora";
+import { Font } from "@react-pdf/renderer";
+
+Font.registerHyphenationCallback((word) => [word]);
 interface DocumentoLiberacaoRaioXProps {
     nomePaciente: string;
     dataNascimento: Date | string;
@@ -21,79 +23,122 @@ interface DocumentoLiberacaoRaioXProps {
 
 const styles = StyleSheet.create({
     pagina: {
-        padding: 30,
-        fontSize: 11,
+        padding: 24,
+        fontSize: 10,
         fontFamily: "Helvetica",
         color: "#000",
     },
+
+    documento: {
+        width: "100%",
+        borderWidth: 1,
+        borderColor: "#000",
+        padding: 10,
+        flexDirection: "column",
+    },
+
     cabecalho: {
+        width: "100%",
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "space-between",
         borderBottomWidth: 1,
         borderBottomColor: "#000",
-        paddingBottom: 12,
-        marginBottom: 20,
+        paddingBottom: 10,
     },
+
     logo: {
-        width: 55,
-        height: 55,
+        width: 40,
+        height: 40,
         objectFit: "contain",
-        marginRight: 12,
     },
-    titulo: {
-        fontSize: 16,
+
+    cabecalhoCentral: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+
+    tituloInstituicao: {
+        fontSize: 12,
         fontWeight: "bold",
         textAlign: "center",
     },
-    subtitulo: {
-        fontSize: 10,
+
+    enderecoInstituicao: {
+        fontSize: 8,
+        fontWeight: "bold",
         textAlign: "center",
         marginTop: 4,
     },
-    tituloSecao: {
-        fontSize: 12,
+
+    cnes: {
+        fontSize: 8,
         fontWeight: "bold",
-        marginBottom: 12,
+        textAlign: "center",
+        marginTop: 2,
     },
-    secao: {
-        borderWidth: 1,
-        borderColor: "#000",
-        padding: 12,
-        marginBottom: 16,
-    },
-    linha: {
+
+    conteudo: {
+        width: "100%",
         flexDirection: "row",
-        marginBottom: 10,
+        marginTop: 16,
+        minHeight: 100,
     },
-    label: {
-        fontWeight: "bold",
-        marginRight: 4,
-    },
-    valor: {
+
+    container: {
         flex: 1,
+        paddingHorizontal: 6,
+        paddingVertical: 4,
+        flexDirection: "column",
     },
+
+    containerComBorda: {
+        borderRightWidth: 1,
+        borderRightColor: "#000",
+    },
+
+    tituloSecao: {
+        fontSize: 9,
+        fontWeight: "bold",
+        marginBottom: 8,
+    },
+
+    texto: {
+        fontSize: 8,
+        fontWeight: "bold",
+        marginBottom: 5,
+        lineHeight: 1.3,
+    },
+
     assinatura: {
-        marginTop: 'auto',
+        marginTop: 40,
         alignItems: "center",
     },
+
     linhaAssinatura: {
-        width: 250,
+        width: 200,
         borderTopWidth: 1,
         borderTopColor: "#000",
-        marginBottom: 6,
+        marginBottom: 5,
     },
+
     textoAssinatura: {
-        fontSize: 10,
+        fontSize: 9,
         textAlign: "center",
+    },
+
+    rodape: {
+        fontSize: 8,
+        fontWeight: "bold",
+        textAlign: "center",
+        marginTop: 10,
     },
 });
 
 function formatarData(data: Date | string) {
-    const valor = new Date(data);
-
-    return valor.toLocaleDateString("pt-BR", {
-        timeZone: "America/Sao_Paulo",
+    return new Date(data).toLocaleDateString("pt-BR", {
+        timeZone: "UTC",
     });
 }
 
@@ -110,63 +155,110 @@ export default function DocumentoLiberacaoRaioX({
     return (
         <Document>
             <Page size="A4" style={styles.pagina}>
-                <View style={{ width: '105mm', height: '138mm', borderWidth: 1, borderColor: "#000", borderStyle: "solid", display: 'flex', flexDirection: 'column', padding: 8, paddingTop: 15, paddingBottom: 15 }}>
-                    <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', position: 'relative' }}>
+                <View style={styles.documento}>
+                    {/* Cabeçalho */}
+                    <View style={styles.cabecalho}>
                         <Image
                             src="/logo/brasao-sistema-de-saude.png"
-                            style={{
-                                width: 40,
-                                height: 40,
-                                objectFit: "contain",
-                                marginBottom: 5,
-                                position: 'absolute',
-                                top: 0,
-                                left: 0
-                            }}
+                            style={styles.logo}
                         />
-                        <Text style={{ fontSize: 12, fontWeight: 'bold' }}>POSTO DE SAÚDE CENTRAL</Text>
-                        <Text style={{ fontSize: 9, fontWeight: 'bold', marginTop: 5 }}>Rua Doutor Munhoz da Rocha, 629 - Centro</Text>
-                        <Text style={{ fontSize: 9, fontWeight: 'bold', marginTop: 2 }}>CNES: 2779781</Text>
-                        <Image
-                            src="/logo-prefeitura.png"
-                            style={{
-                                width: 40,
-                                height: 40,
-                                objectFit: "contain",
-                                marginBottom: 5,
-                                position: 'absolute',
-                                top: 0,
-                                right: 0
-                            }}
-                        />
-                    </View>
-                    <View style={{ display: 'flex', flexDirection: 'column', gap: 14, paddingHorizontal: 20, marginTop: 30 }}>
-                        <View style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Dados do Paciente</Text>
-                            <Text style={{ fontSize: 10, fontWeight: 'bold' }}>Nome: {nomePaciente.toUpperCase()}</Text>
-                            <Text style={{ fontSize: 10, fontWeight: "bold" }}>
-                                Data de Nascimento: {new Date(dataNascimento).toLocaleDateString("pt-BR", {
-                                    timeZone: "UTC",
-                                })}
+
+                        <View style={styles.cabecalhoCentral}>
+                            <Text style={styles.tituloInstituicao}>
+                                POSTO DE SAÚDE CENTRAL
+                            </Text>
+
+                            <Text style={styles.enderecoInstituicao}>
+                                Rua Doutor Munhoz da Rocha, 629 - Centro
+                            </Text>
+
+                            <Text style={styles.cnes}>
+                                CNES: 2779781
                             </Text>
                         </View>
-                        <View style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Dados do Exame</Text>
-                            <Text style={{ fontSize: 10, fontWeight: 'bold' }}>Tipo de Raio-X: {tipoRaioX}</Text>
-                            <Text style={{ fontSize: 10, fontWeight: 'bold' }}>Médico Solicitante: {medicoSolicitante || "Não Informado"}</Text>
-                            <Text style={{ fontSize: 10, fontWeight: 'bold' }}>Data e Hora da Liberação: {formatarDataHora(dataHora)}</Text>
+
+                        <Image
+                            src="/logo-prefeitura.png"
+                            style={styles.logo}
+                        />
+                    </View>
+
+                    {/* Quatro containers ocupando toda a largura */}
+                    <View style={styles.conteudo}>
+                        <View
+                            style={[
+                                styles.container,
+                                styles.containerComBorda,
+                            ]}
+                        >
+                            <Text style={styles.tituloSecao}>
+                                Dados do Paciente
+                            </Text>
+
+                            <Text style={styles.texto}>
+                                Nome: {nomePaciente.toUpperCase()}
+                            </Text>
+
+                            <Text style={styles.texto}>
+                                Data de Nascimento: {formatarData(dataNascimento)}
+                            </Text>
                         </View>
-                        <View style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Local do Atendimento:</Text>
-                            <Text style={{ fontSize: 10, fontWeight: 'bold' }}>Hospital Comunitário Dr Lincoln Graça</Text>
-                            <Text style={{ fontSize: 10, fontWeight: 'bold' }}>Rua Tenente Ubirajara de Souza, 633 - Centro</Text>
-                            <Text style={{ fontSize: 10, fontWeight: 'bold' }}>Fone: (43) 3559-1344</Text>
+                        <View
+                            style={[
+                                styles.container,
+                                styles.containerComBorda,
+                            ]}
+                        >
+                            <Text style={styles.tituloSecao}>
+                                Dados do Exame
+                            </Text>
+
+                            <Text style={styles.texto}>
+                                Tipo de Raio-X: {tipoRaioX}
+                            </Text>
+
+                            <Text style={styles.texto}>
+                                Médico Solicitante: {medicoSolicitante || "Não Informado"}
+                            </Text>
+
+                            <Text style={styles.texto}>
+                                Liberação: {formatarDataHora(dataHora)}
+                            </Text>
                         </View>
-                        <View style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Responsável pela Liberação</Text>
-                            <Text style={{ fontSize: 10, fontWeight: 'bold' }}>Funcionário: {nomeUsuario}</Text>
+                        <View
+                            style={[
+                                styles.container,
+                                styles.containerComBorda,
+                            ]}
+                        >
+                            <Text style={styles.tituloSecao}>
+                                Local do Atendimento
+                            </Text>
+
+                            <Text style={styles.texto}>
+                                Hospital Comunitário Dr. Lincoln Graça
+                            </Text>
+
+                            <Text style={styles.texto}>
+                                Rua Tenente Ubirajara de Souza, 633 - Centro
+                            </Text>
+
+                            <Text style={styles.texto}>
+                                Fone: (43) 3559-1344
+                            </Text>
+                        </View>
+                        <View style={styles.container}>
+                            <Text style={styles.tituloSecao}>
+                                Responsável pela Liberação
+                            </Text>
+
+                            <Text style={styles.texto}>
+                                Funcionário: {nomeUsuario}
+                            </Text>
                         </View>
                     </View>
+
+                    {/* Assinatura */}
                     <View style={styles.assinatura}>
                         <View style={styles.linhaAssinatura} />
 
@@ -174,7 +266,9 @@ export default function DocumentoLiberacaoRaioX({
                             Assinatura do responsável
                         </Text>
                     </View>
-                    <Text style={{ fontSize: 8, display: 'flex', justifyContent: 'center', alignItems: 'center', fontWeight: 'bold', marginHorizontal: 'auto', marginTop: 5 }}>
+
+                    {/* Rodapé */}
+                    <Text style={styles.rodape}>
                         Documento de registro de liberação de exame de raio-X.
                     </Text>
                 </View>

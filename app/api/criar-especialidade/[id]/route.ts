@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { CategoriaEspecialidade } from "@/generated/prisma/enums"
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/auth";
 
 type Contexto = {
     params: Promise<{ id: string }>
@@ -233,5 +234,78 @@ export async function PUT(
             { erro: "Erro interno ao alterar status da especialidade." },
             { status: 500 }
         )
+    }
+}
+
+
+export async function DELETE(
+    _request: Request,
+    { params }: { params: Promise<{ id: string }> }
+) {
+    try {
+        const sessao = await auth();
+
+        if (!sessao?.user?.id) {
+            return NextResponse.json(
+                { erro: "Não autorizado." },
+                { status: 401 }
+            );
+        }
+
+        const { id } = await params;
+        const idEspecialidade = Number(id);
+
+        if (!Number.isInteger(idEspecialidade) || idEspecialidade <= 0) {
+            return NextResponse.json(
+                { erro: "ID da especialidade inválido." },
+                { status: 400 }
+            );
+        }
+
+        const especialidade = await prisma.especialidade.findUnique({
+            where: {
+                id: idEspecialidade,
+            },
+        });
+
+        if (!especialidade) {
+            return NextResponse.json(
+                { erro: "Especialidade não encontrada." },
+                { status: 404 }
+            );
+        }
+
+        await prisma.especialidade.delete({
+            where: {
+                id: idEspecialidade,
+            },
+        });
+
+        return NextResponse.json({
+            mensagem: "Especialidade excluída com sucesso.",
+        });
+
+    } catch (erro) {
+        console.error("Erro ao excluir especialidade:", erro);
+
+        // Registro relacionado impede a exclusão
+        if (
+            typeof erro === "object" &&
+            erro !== null &&
+            "code" in erro &&
+            erro.code === "P2003"
+        ) {
+            return NextResponse.json(
+                {
+                    erro: "Não é possível excluir esta especialidade, pois ela está vinculada a outros registros.",
+                },
+                { status: 409 }
+            );
+        }
+
+        return NextResponse.json(
+            { erro: "Erro interno ao excluir especialidade." },
+            { status: 500 }
+        );
     }
 }

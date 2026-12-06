@@ -161,7 +161,7 @@ function Etiqueta({
                     }}
                 />
                 <Text style={styles.titulo}>
-                    NEUROLOGIA - DR HECTOR
+                    GASTROENTEROLOGISTA - DR ANTONELY
                 </Text>
             </View>
             <Text style={styles.local}>

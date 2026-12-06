@@ -224,3 +224,58 @@ export async function PUT(
         )
     }
 }
+
+export async function DELETE(
+    request: Request,
+    { params }: { params: Promise<{ id: string }> }
+) {
+    try {
+        const sessao = await auth();
+
+        if (!sessao?.user?.id) {
+            return NextResponse.json(
+                { erro: "Não autorizado." },
+                { status: 401 }
+            );
+        }
+
+        const { id } = await params;
+
+        const usuario = await prisma.usuario.findUnique({
+            where: { id },
+        });
+
+        if (!usuario) {
+            return NextResponse.json(
+                { erro: "Usuário não encontrado." },
+                { status: 404 }
+            );
+        }
+
+        // Impede que o usuário exclua a própria conta
+        if (usuario.id === sessao.user.id) {
+            return NextResponse.json(
+                { erro: "Você não pode excluir sua própria conta." },
+                { status: 400 }
+            );
+        }
+
+        await prisma.usuario.delete({
+            where: { id },
+        });
+
+        return NextResponse.json({
+            mensagem: "Usuário excluído com sucesso.",
+        });
+
+    } catch (erro) {
+        console.error("Erro ao excluir usuário:", erro);
+
+        return NextResponse.json(
+            {
+                erro: "Não foi possível excluir o usuário. Ele pode estar vinculado a outros registros.",
+            },
+            { status: 500 }
+        );
+    }
+}

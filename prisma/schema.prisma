@@ -17,6 +17,7 @@ enum TipoDeConta {
   ADMIN
   ENFERMEIRO
   RECEPCAO
+  ESTAGIARIO
 }
 
 enum TipoDeLocal {

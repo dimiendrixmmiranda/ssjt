@@ -16,33 +16,19 @@ import { RiServiceLine } from "react-icons/ri"
 import { SiModelcontextprotocol } from "react-icons/si"
 import { TbNotebook } from "react-icons/tb"
 import { useEffect, useState } from "react";
+import { UsuarioLogado } from "@/interface/UsuarioLogado"
 
 interface TemplateProps {
     children: React.ReactNode
 }
 
-interface UsuarioLogado {
-    id: string;
-    nome: string;
-    email: string;
-    imagem: string | null;
-    ativo: boolean;
-    tipoDeConta: string;
-    dataDeNascimento: string;
-    localId: number | null;
-    createdAt: string;
-    updatedAt: string;
-    local: {
-        id: number;
-        nome: string;
-    } | null;
-}
+
 export default function Template({ children }: TemplateProps) {
     const router = useRouter()
 
     const [usuarioLogado, setUsuarioLogado] = useState<UsuarioLogado | null>(null)
     const [carregandoUsuario, setCarregandoUsuario] = useState(true)
-    console.log(usuarioLogado?.tipoDeConta)
+
     useEffect(() => {
         let ativo = true
 
@@ -120,13 +106,13 @@ export default function Template({ children }: TemplateProps) {
                                 <p>Início</p>
                             </Link>
                         </li>
-                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' ? 'hidden' : 'block'}`}>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' || usuarioLogado?.tipoDeConta === 'ESTAGIARIO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/criar-usuario'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/criar-usuario' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <FaUserPlus />
                                 <p>Criar Usuário</p>
                             </Link>
                         </li>
-                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' ? 'hidden' : 'block'}`}>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ESTAGIARIO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/criar-local'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/criar-local' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <BiSolidLocationPlus />
                                 <p>Criar Local</p>
@@ -138,19 +124,19 @@ export default function Template({ children }: TemplateProps) {
                                 <p>Agenda</p>
                             </Link>
                         </li>
-                        <li>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ESTAGIARIO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/criar-especialidade'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/criar-especialidade' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <FaUserDoctor />
                                 <p>Criar Especialidade</p>
                             </Link>
                         </li>
-                        <li>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ESTAGIARIO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/criar-procedimento'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/criar-procedimento' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <FaProcedures />
                                 <p>Criar Procedimento</p>
                             </Link>
                         </li>
-                        <li>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ESTAGIARIO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/criar-prestador'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/criar-prestador' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <RiServiceLine />
                                 <p>Criar Prestador</p>
@@ -180,7 +166,7 @@ export default function Template({ children }: TemplateProps) {
                                 <p>Protocolo de Exames</p>
                             </Link>
                         </li>
-                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' ? 'hidden' : 'block'}`}>
+                        <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' || usuarioLogado?.tipoDeConta === 'ESTAGIARIO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/agentes-comunitarios'} className={`flex items-center gap-2 font-bold text-xl p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/agentes-comunitarios' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <SiModelcontextprotocol />
                                 <p>Agentes Comunitários</p>
@@ -200,15 +186,6 @@ export default function Template({ children }: TemplateProps) {
                         <BotaoDeAcao classe="bg-green-600 hover:text-green-600 hover:bg-white" icone={<LuUserCog />} />
                         <BotaoDeAcao classe="bg-red-600 hover:text-red-600 hover:bg-white" icone={<IoLogOutOutline />} onClick={() => handleSair()} />
                     </div>
-                    {/* <div className="flex items-center gap-2 bg-verde rounded-lg p-2">
-                            <div className="relative rounded-full w-10 h-10 bg-zinc-800">
-                                <Image alt="Imagem do Usuário" src={usuario?.imagem ? usuario.imagem : '/assets/avatar-default.png'} fill className="object-cover" />
-                            </div>
-                            <div className="flex flex-col text-shadow-[1px_1px_2px_black]">
-                                <h3 className="font-bold text-lg line-clamp-1">{usuario?.nome}</h3>
-                                <span className="text-sm -mt-1">{usuario?.email}</span>
-                            </div>
-                        </div> */}
                 </div>
             </div>
             <div className="min-w-0 min-h-0 w-full max-w-full overflow-y-auto col-start-2 col-end-3 row-start-1 row-end-2 h-full">
@@ -225,10 +202,7 @@ export default function Template({ children }: TemplateProps) {
                     <p>Tipo de conta: <b>{usuarioLogado?.tipoDeConta.replaceAll('_', ' ')}</b></p>
                 </div>
                 <div className="text-white">
-                    <p>Produzido por <b>Dimi Endrix Martins Miranda</b></p>
-                </div>
-                <div className="text-white">
-                    <p>Versão <b>1.5.2</b></p>
+                    <p>Produzido por <b>Dimi Endrix Martins Miranda</b> - Versão <b>1.5.2</b></p>
                 </div>
             </div>
         </section>
