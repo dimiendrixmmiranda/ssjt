@@ -485,6 +485,12 @@ export default function Page() {
         }
     }
 
+    const removerExameSelecionado = (id: string) => {
+        setListaDeTiposDoExameRealizado((examesAtuais) =>
+            examesAtuais.filter((exame) => exame !== id)
+        )
+    }
+
     if (carregandoPrestadores) {
         return (
             <Template>
@@ -750,16 +756,6 @@ export default function Page() {
                             </div>
                         </div>
                         <div>
-                            <InputTexto
-                                icone={<MdDriveFileRenameOutline />}
-                                id="endereco"
-                                label="Endereço"
-                                nome="endereco"
-                                placeholder="Endereço do paciente:"
-                                setValor={setEndereco}
-                                valor={endereco} />
-                        </div>
-                        <div>
                             <ul className="grid grid-cols-2 gap-2">
                                 {
                                     listaDeTiposDoExameRealizado.map((exame, i) => {
@@ -773,10 +769,11 @@ export default function Page() {
 
                                                     <button
                                                         type="button"
+                                                        onClick={() => removerExameSelecionado(exame)}
                                                         className="text-red-500 hover:text-red-700 transition ml-auto"
-                                                        title="Remover prestador"
+                                                        title="Remover exame"
                                                     >
-                                                        <button>X</button>
+                                                        <HiMiniTrash />
                                                     </button>
                                                 </div>
                                             </li>
@@ -784,6 +781,16 @@ export default function Page() {
                                     })
                                 }
                             </ul>
+                        </div>
+                        <div>
+                            <InputTexto
+                                icone={<MdDriveFileRenameOutline />}
+                                id="endereco"
+                                label="Endereço"
+                                nome="endereco"
+                                placeholder="Endereço do paciente:"
+                                setValor={setEndereco}
+                                valor={endereco} />
                         </div>
                         <div>
                             <InputSelect

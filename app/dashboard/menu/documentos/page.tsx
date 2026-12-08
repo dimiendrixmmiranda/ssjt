@@ -33,6 +33,7 @@ import { useAgentesComunitarios } from "@/hooks/useAgentesComunitarios"
 import EtiquetaEdsonGineco from "@/components/pdf/documentosPDF/EtiquetaEdsonGineco"
 import { Paginator, PaginatorPageChangeEvent } from "primereact/paginator"
 import { MdOutlineFilterList, MdOutlineFilterListOff } from "react-icons/md"
+import EtiquetaEdaRLXAndira from "@/components/pdf/documentosPDF/PreparoEndoscopiaRLXAndira"
 
 type TipoDocumento =
     | "SOLICITACAO_DE_RETORNO"
@@ -45,6 +46,7 @@ type TipoDocumento =
     | "ETIQUETA_DR_EDSON_GINECO"
     | "ETIQUETA_DR_MARIO_VASCULAR"
     | "ETIQUETA_DR_MARIANA_DERMATO"
+    | "PREPARO_ENDOSCOPIA_RLX_ANDIRA"
 
 export default function Page() {
     const { locais } = useLocais()
@@ -154,6 +156,11 @@ export default function Page() {
             {
                 tipo: "ETIQUETA_DR_MARIANA_DERMATO",
                 titulo: "Etiqueta DR Mariana Dermato",
+                descricao: "Orientações gerais, com data, hora e local da consulta.",
+            },
+            {
+                tipo: "PREPARO_ENDOSCOPIA_RLX_ANDIRA",
+                titulo: "Etiqueta Endoscopia RLX",
                 descricao: "Orientações gerais, com data, hora e local da consulta.",
             },
         ]
@@ -447,6 +454,16 @@ export default function Page() {
 
                     nomeArquivo = `etiqueta-dra-adriana-gineco-${quantidade}-etiquetas.pdf`
                     break
+                case "PREPARO_ENDOSCOPIA_RLX_ANDIRA":
+                    documento = pdf(
+                        <EtiquetaEdaRLXAndira
+                            imagem="/preparo-eda.png"
+                            quantidade={quantidade}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-dra-adriana-gineco-${quantidade}-etiquetas.pdf`
+                    break
 
                 default:
                     alert("Selecione um documento válido.")
@@ -577,6 +594,13 @@ export default function Page() {
                         quantidade={quantidade}
                         data={dataDaConsulta || "DD/MM/AAAA"}
                         hora={horarioDaConsulta || "00:00"}
+                    />
+                )
+            case "PREPARO_ENDOSCOPIA_RLX_ANDIRA":
+                return (
+                    <EtiquetaEdaRLXAndira
+                        imagem="/preparo-eda.png"
+                        quantidade={quantidade}
                     />
                 )
 
