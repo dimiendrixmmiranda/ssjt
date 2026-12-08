@@ -344,7 +344,7 @@ Durante o desenvolvimento, o projeto envolveu:
 
 ## Autor
 
-**Desenvolvido por:** [Seu nome]
+**Desenvolvido por:** Dimi Endrix Martins Miranda
 
 Projeto desenvolvido como experiência prática em desenvolvimento de software, aplicando tecnologias modernas de desenvolvimento web a um cenário de gestão de saúde municipal.
 
