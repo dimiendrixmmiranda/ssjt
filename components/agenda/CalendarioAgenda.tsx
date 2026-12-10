@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa"
 
 interface CalendarioAgendaProps {
@@ -62,8 +62,14 @@ export default function CalendarioAgenda({
             : hoje
     )
 
-    const diasDoMes = useMemo(() => {
+    // Sincroniza o calendário sempre que a data selecionada mudar
+    useEffect(() => {
+        if (!dataSelecionada) return
 
+        setMesAtual(criarDataSegura(dataSelecionada))
+    }, [dataSelecionada])
+    
+    const diasDoMes = useMemo(() => {
         const ano = mesAtual.getFullYear()
         const mes = mesAtual.getMonth()
 

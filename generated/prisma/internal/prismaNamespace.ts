@@ -1982,6 +1982,7 @@ export const EncaminhamentoScalarFieldEnum = {
   localDeAtendimentoId: 'localDeAtendimentoId',
   cid: 'cid',
   dadosClinicos: 'dadosClinicos',
+  editadoUmaVez: 'editadoUmaVez',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

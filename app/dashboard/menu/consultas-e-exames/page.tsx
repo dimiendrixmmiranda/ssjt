@@ -20,7 +20,7 @@ import { HiOutlineCalendarDateRange } from "react-icons/hi2";
 import { usePrestadores } from "@/hooks/usePrestadores";
 import { useEspecialidades } from "@/hooks/useEspecialidades";
 
-import type { CategoriaEspecialidade, Especialidade, Prisma } from "@/generated/prisma/client"
+import type { CategoriaEspecialidade, Encaminhamento, Especialidade, Prisma } from "@/generated/prisma/client"
 import { IoMapSharp } from "react-icons/io5";
 import InputCheckbox from "@/components/inputs/InputCheckbox";
 import { useProcedimentos } from "@/hooks/useProcedimentos";
@@ -114,7 +114,6 @@ export default function Page() {
     const medicos = prestadores.filter(prestador => prestador.tipo === 'MEDICO')
 
     const [botaoAdicionarConsultaProcedimento, setBotaoAdicionarConsultaProcedimento] = useState<"CONSULTA" | "PROCEDIMENTO">("CONSULTA")
-
 
     const [pesquisarPaciente, setPesquisarPaciente] = useState('')
     const [tipoDeAtendimento, setTipoDeAtendimento] = useState<"TODOS" | 'CONSULTA' | 'PROCEDIMENTO' | 'CIRURGIA-TFD'>('TODOS')
@@ -478,7 +477,7 @@ export default function Page() {
             valorDaBusca: valor
         })
     }
-    
+
     const handleAlterarTipoDeAtendimento = (tipo: "TODOS" | "CONSULTA" | "PROCEDIMENTO" | "CIRURGIA-TFD") => {
         setTipoDeAtendimento(tipo)
     }
@@ -583,41 +582,44 @@ export default function Page() {
 
     const handleAction = (
         acao: AcaoPaciente,
-        agendamento: any
+        agendamento: typeof encaminhamentos[number]
     ) => {
         setMenuContexto(null)
 
-        if (acao === "requisicaoExames") {
-            if (urlRequisicao) {
-                URL.revokeObjectURL(urlRequisicao)
+        if (acao === "agendamento") {
+            if (agendamento.statusDeAgendamento === StatusDeAgendamento.AGENDADO) {
+                setTituloResultado("Encaminhamento já agendado")
+                setMensagemResultado(
+                    "Este encaminhamento já possui um agendamento."
+                )
+                setDialogResultado(true)
+                return
             }
 
+            setDialog({ tipo: "agendamento", agendamento })
+            return
+        }
+
+        if (acao === "alterar") {
+            if (agendamento.editadoUmaVez) {
+                setTituloResultado("Edição não permitida")
+                setMensagemResultado(
+                    "Este agendamento já teve sua única correção realizada."
+                )
+                setDialogResultado(true)
+                return
+            }
+
+            setDialog({ tipo: "alterar", agendamento })
+            return
+        }
+
+        if (acao === "requisicaoExames") {
+            if (urlRequisicao) URL.revokeObjectURL(urlRequisicao)
             setUrlRequisicao(null)
-
-            setDialog({
-                tipo: acao,
-                agendamento
-            })
-
-            return
         }
 
-        if (
-            acao === "agendamento" &&
-            agendamento.statusDeAgendamento === StatusDeAgendamento.AGENDADO
-        ) {
-            setTituloResultado("Encaminhamento já agendado")
-            setMensagemResultado(
-                "Este encaminhamento já possui um agendamento. Não é possível realizar um novo agendamento."
-            )
-            setDialogResultado(true)
-            return
-        }
-
-        setDialog({
-            tipo: acao,
-            agendamento
-        })
+        setDialog({ tipo: acao, agendamento })
     }
 
     const [urlRequisicao, setUrlRequisicao] = useState<string | null>(null)
@@ -661,7 +663,6 @@ export default function Page() {
             setGerandoRequisicao(false)
         }
     }
-
 
 
     return (
@@ -878,7 +879,7 @@ export default function Page() {
                                                                 buscaAgendamentosPaginados.map((encaminhamento, i) => {
                                                                     const prestadorExecutante = prestadores.find(prestador => prestador.id == encaminhamento.prestadorExecutanteId)
                                                                     const localDeAtendimento = locais.find(local => local.id === encaminhamento.localDeAtendimentoId)
-
+                                                                    console.log(encaminhamento)
                                                                     return (
                                                                         <li key={i}
                                                                             onContextMenu={(e) => {
@@ -1014,11 +1015,25 @@ export default function Page() {
                                                                                 </a>
                                                                             </div>
                                                                             <div className="flex justify-center items-center">
-                                                                                <p className="capitalize">{encaminhamento.dataDeSaida ? new Date(encaminhamento.dataDeSaida).toISOString().split("T")[0].split("-").reverse().join("/") : '—'}</p>
+                                                                                <p className="capitalize">
+                                                                                    {encaminhamento.dataDeSaida
+                                                                                        ? new Date(encaminhamento.dataDeSaida).toLocaleString("pt-BR", {
+                                                                                            timeZone: "America/Sao_Paulo",
+                                                                                            day: "2-digit",
+                                                                                            month: "2-digit",
+                                                                                            year: "numeric",
+                                                                                            hour: "2-digit",
+                                                                                            minute: "2-digit",
+                                                                                            hour12: false
+                                                                                        }).replace(",", " às")
+                                                                                        : "—"}
+                                                                                </p>
                                                                             </div>
-
                                                                             <div className="flex justify-center items-center">
-                                                                                <p className="capitalize">{encaminhamento.dataDeAgendamentoLocal ? new Date(encaminhamento.dataDeAgendamentoLocal).toISOString().split("T")[0].split("-").reverse().join("/") : '—'}</p>
+                                                                                <p className="capitalize">
+                                                                                    {encaminhamento.dataDeAgendamentoLocal ? `${new Date(encaminhamento.dataDeAgendamentoLocal).toISOString().split("T")[0].split("-").reverse().join("/")} - ${encaminhamento.horarioDeAgendamento}` : '—'}
+
+                                                                                </p>
                                                                             </div>
                                                                             <div className="flex justify-center items-center">
                                                                                 <p className="capitalize">{localDeAtendimento?.nome || '—'}</p>
@@ -1746,25 +1761,18 @@ export default function Page() {
                                     : "Ação"
                 }
                 visible={dialog !== null}
-                onHide={() => {
-                    if (urlRequisicao) {
-                        URL.revokeObjectURL(urlRequisicao)
-                    }
-
-                    setUrlRequisicao(null)
-                    setDialog(null)
-                }}
+                onHide={() => setDialog(null)}
                 className="w-full max-w-[1000px]"
             >
-                {dialog?.tipo === "agendamento" && (
-                    <FormIncluirAgendamento
-                        encaminhamento={dialog.agendamento}
-                        onClose={() => setDialog(null)}
-                        onAgendamentoSalvo={() => {
-                            buscarEncaminhamentos()
-                        }}
-                    />
-                )}
+                {(dialog?.tipo === "agendamento" ||
+                    dialog?.tipo === "alterar") && (
+                        <FormIncluirAgendamento
+                            encaminhamento={dialog.agendamento}
+                            modo={dialog.tipo === "alterar" ? "EDITAR" : "CRIAR"}
+                            onClose={() => setDialog(null)}
+                            onAgendamentoSalvo={buscarEncaminhamentos}
+                        />
+                    )}
 
                 {dialog?.tipo === "requisicaoExames" && (
                     <div className="flex flex-col gap-4">

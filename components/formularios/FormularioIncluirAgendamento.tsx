@@ -22,18 +22,25 @@ import DialogPersonalizado from "../dialog/DialogPersonalizado"
 
 interface FormIncluirAgendamentoProps {
     encaminhamento: EncaminhamentoComRelacoes
+    modo: "CRIAR" | "EDITAR"
     onClose: () => void
     onAgendamentoSalvo?: () => void
 }
 
-
 export default function FormIncluirAgendamento({
     encaminhamento,
+    modo,
     onClose,
     onAgendamentoSalvo
 }: FormIncluirAgendamentoProps) {
 
-    console.log(encaminhamento)
+    console.log("DADOS DO ENCAMINHAMENTO:", {
+        id: encaminhamento.id,
+        modo,
+        dataDeAgendamentoLocal: encaminhamento.dataDeAgendamentoLocal,
+        horarioDeAgendamento: encaminhamento.horarioDeAgendamento,
+        objetoCompleto: encaminhamento
+    })
 
     const { locais } = useLocais()
     const { prestadores } = usePrestadores()
@@ -46,15 +53,15 @@ export default function FormIncluirAgendamento({
     const [prestador, setPrestador] = useState<Prestador | null>(null)
     const [buscaPrestador, setBuscaPrestador] = useState('')
 
-    useEffect(() => {
-        if (encaminhamento?.prestadorExecutanteId && prestadores.length > 0) {
-            const prestadorEncontrado = prestadores.find(
-                (p) => p.id === encaminhamento.prestadorExecutanteId
-            )
+    // useEffect(() => {
+    //     if (encaminhamento?.prestadorExecutanteId && prestadores.length > 0) {
+    //         const prestadorEncontrado = prestadores.find(
+    //             (p) => p.id === encaminhamento.prestadorExecutanteId
+    //         )
 
-            setPrestador(prestadorEncontrado ?? null)
-        }
-    }, [encaminhamento, prestadores])
+    //         setPrestador(prestadorEncontrado ?? null)
+    //     }
+    // }, [encaminhamento, prestadores])
 
     const prestadoresFiltrados = prestadores.filter((p) =>
         p.nome.toLowerCase().includes(buscaPrestador.toLowerCase())
@@ -69,10 +76,14 @@ export default function FormIncluirAgendamento({
     }
 
     const formatarData = (valor: string | Date) => {
-        const data = new Date(valor)
-        const ano = data.getFullYear()
-        const mes = String(data.getMonth() + 1).padStart(2, "0")
-        const dia = String(data.getDate()).padStart(2, "0")
+        if (typeof valor === "string") {
+            return valor.slice(0, 10)
+        }
+
+        const ano = valor.getUTCFullYear()
+        const mes = String(valor.getUTCMonth() + 1).padStart(2, "0")
+        const dia = String(valor.getUTCDate()).padStart(2, "0")
+
         return `${ano}-${mes}-${dia}`
     }
 
@@ -104,31 +115,31 @@ export default function FormIncluirAgendamento({
     }
 
 
-    useEffect(() => {
-        if (!encaminhamento) {
-            return
-        }
-        setUnidadeDeOrigem(encaminhamento.unidadeDeOrigem ?? null)
-        const localEncontrado = locais.find(
-            (local) => local.id === encaminhamento.localDeAtendimentoId
-        )
-        setLocalDeAtendimento(localEncontrado ?? null)
-        if (encaminhamento.dataDeAgendamentoLocal) {
-            const data = formatarData(
-                encaminhamento.dataDeAgendamentoLocal
-            )
-            setDataSelecionada(data)
-        }
-        if (encaminhamento.horarioDeAgendamento) {
-            const horario = encaminhamento.horarioDeAgendamento
-            setHorarioSelecionado(horario)
-            const hora = Number(horario.split(":")[0])
-            setPeriodo(
-                hora >= 12 ? "TARDE" : "MANHA"
-            )
-        }
+    // useEffect(() => {
+    //     if (!encaminhamento) {
+    //         return
+    //     }
+    //     setUnidadeDeOrigem(encaminhamento.unidadeDeOrigem ?? null)
+    //     const localEncontrado = locais.find(
+    //         (local) => local.id === encaminhamento.localDeAtendimentoId
+    //     )
+    //     setLocalDeAtendimento(localEncontrado ?? null)
+    //     if (encaminhamento.dataDeAgendamentoLocal) {
+    //         const data = formatarData(
+    //             encaminhamento.dataDeAgendamentoLocal
+    //         )
+    //         setDataSelecionada(data)
+    //     }
+    //     if (encaminhamento.horarioDeAgendamento) {
+    //         const horario = encaminhamento.horarioDeAgendamento
+    //         setHorarioSelecionado(horario)
+    //         const hora = Number(horario.split(":")[0])
+    //         setPeriodo(
+    //             hora >= 12 ? "TARDE" : "MANHA"
+    //         )
+    //     }
 
-    }, [encaminhamento, locais])
+    // }, [encaminhamento, locais])
 
     const buscarAgendamentosDoDia = async () => {
         if (!dataSelecionada || !prestador) {
@@ -213,6 +224,7 @@ export default function FormIncluirAgendamento({
                         dataDeAgendamentoLocal: new Date(
                             `${dataSelecionada}T00:00:00`
                         ),
+                        dataDeSaida: new Date(),
                         horarioDeAgendamento: horarioSelecionado,
                         prestadorExecutanteId: prestador.id,
                         localDeAtendimentoId: localDeAtendimento.id
@@ -249,6 +261,70 @@ export default function FormIncluirAgendamento({
             )
         }
     }
+
+    // Preenchimento inicial quando o formulário é aberto para edição
+    useEffect(() => {
+        if (modo !== "EDITAR" || !encaminhamento) return
+
+        setUnidadeDeOrigem(encaminhamento.unidadeDeOrigem ?? null)
+
+        // Data
+        setDataSelecionada(
+            encaminhamento.dataDeAgendamentoLocal
+                ? formatarData(encaminhamento.dataDeAgendamentoLocal)
+                : getDataAtual()
+        )
+
+        // Horário e período
+        const horario = encaminhamento.horarioDeAgendamento ?? ""
+
+        setHorarioSelecionado(horario)
+
+        const hora = Number(horario.split(":")[0])
+
+        setPeriodo(
+            horario
+                ? hora >= 12 ? "TARDE" : "MANHA"
+                : "MANHA"
+        )
+
+        setBuscaPrestador("")
+    }, [encaminhamento, modo])
+
+    // Preenchimento dos selects que dependem das listas carregadas
+    useEffect(() => {
+        if (modo !== "EDITAR" || !encaminhamento) return
+
+        // Prestador
+        const prestadorEncontrado = prestadores.find(
+            (item) => item.id === encaminhamento.prestadorExecutanteId
+        )
+
+        setPrestador(prestadorEncontrado ?? null)
+
+        // Local de atendimento
+        const localEncontrado = locais.find(
+            (item) => item.id === encaminhamento.localDeAtendimentoId
+        )
+
+        setLocalDeAtendimento(localEncontrado ?? null)
+
+        // Convênio: identificado pelo tipo de atendimento do local
+        if (localEncontrado) {
+            setConvenio(
+                localEncontrado.atendimentoDentroOuForaDoMunicipio ===
+                    AtendimentoDentroOuForaDoMunicipio.DENTRO_DO_MUNICIPIO
+                    ? "REDE_MUNICIPAL"
+                    : "REDE_REFERENCIADA"
+            )
+        } else {
+            setConvenio("")
+        }
+
+    }, [encaminhamento, prestadores, locais, modo])
+
+
+
     return (
         <div>
             <div className="grid grid-cols-2 gap-4">

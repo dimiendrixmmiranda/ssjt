@@ -27,7 +27,7 @@ import { useProcedimentos } from "@/hooks/useProcedimentos";
 
 export default function Page() {
     type AgendamentoDaAgenda = (typeof agendamentoDePrestadores)[number]
-    
+
     const { usuarios } = useUsuarios()
     const { locais, carregandoLocais } = useLocais()
     const { prestadores, carregandoPrestadores } = usePrestadores()
@@ -77,6 +77,8 @@ export default function Page() {
     const [editarSala, setEditarSala] = useState<number | null>(null)
     const [carregandoEdicao, setCarregandoEdicao] = useState(false)
     const [editarProcedimentosSelecionadosIds, setEditarProcedimentosSelecionadosIds] = useState<number[]>([])
+    const [editarEspecialidadeSelecionadaId, setEditarEspecialidadeSelecionadaId] =
+        useState<number | null>(null)
 
     const [dialogGerarPdfAgendaDePrestadores, setDialogGerarPdfAgendaDePrestadores] = useState(false)
 
@@ -847,6 +849,7 @@ export default function Page() {
                                     <ul className="flex flex-col gap-2 p-4">
                                         {
                                             filtroPorDiaAgendaGeralDePrestadores.map((agendamentoPrestador, i) => {
+                                                console.log(agendamentoPrestador)
                                                 return (
                                                     <li key={i} className="shadow-sm rounded-lg p-2 overflow-hidden relative border text-black" style={{ borderColor: agendamentoPrestador.prestador.cor }}>
                                                         <div className={`w-1 h-full absolute top-0 left-0`} style={{ backgroundColor: agendamentoPrestador.prestador.cor }} />
@@ -856,8 +859,16 @@ export default function Page() {
                                                             </div>
                                                             <div className="flex flex-col">
                                                                 <h3 className="font-bold text-xl">{agendamentoPrestador.prestador.nome}</h3>
-                                                                <p className="-mt-1.5">{agendamentoPrestador.prestador.especialidades.map(esp => esp.especialidade.nome)}</p>
-                                                                <p className="mt-1 line-clamp-1">{agendamentoPrestador.prestador.procedimentos.map(pro => pro.procedimento.nome)}</p>
+                                                                <p className="-mt-[2px]">
+                                                                    {agendamentoPrestador.procedimentosSelecionados
+                                                                        .map(prod =>
+                                                                            procedimentos.find(p => p.id === prod.procedimentoId)?.nome
+                                                                        )
+                                                                        .filter(Boolean)
+                                                                        .join(", ")
+                                                                    }
+                                                                </p>
+                                                                <p className="-mt-[2px]">{agendamentoPrestador.prestador.especialidades.map(esp => esp.especialidade.nome)}</p>
                                                             </div>
                                                         </div>
                                                         <div className="flex flex-col gap-2 mt-2">
@@ -921,7 +932,7 @@ export default function Page() {
                                                 </div>
                                                 <div className="flex flex-col">
                                                     <h3 className="font-bold text-xl">{agendamentoPrestador.prestador.nome}</h3>
-                                                    <p className="-mt-1.5">{agendamentoPrestador.prestador.especialidades.map(esp => esp.especialidade.nome)}</p>
+                                                    <p className="">{agendamentoPrestador.prestador.especialidades.map(esp => esp.especialidade.nome)}</p>
                                                     <p className="mt-1 line-clamp-1">{agendamentoPrestador.prestador.procedimentos.map(pro => `${pro.procedimento.nome}, `)}</p>
                                                 </div>
                                                 <div className="ml-auto">
@@ -1514,6 +1525,47 @@ export default function Page() {
                             </span>
                         </div>
 
+                        {/* Médico: selecionar especialidade */}
+                        {agendamentoAtual.prestador.tipo === TipoDoPrestador.MEDICO && (
+                            <div className="flex flex-col gap-2">
+
+                                <label className="font-bold text-lg">
+                                    Especialidade do atendimento:
+                                </label>
+
+                                <select
+                                    value={editarEspecialidadeSelecionadaId ?? ""}
+                                    onChange={(e) =>
+                                        setEditarEspecialidadeSelecionadaId(
+                                            e.target.value
+                                                ? Number(e.target.value)
+                                                : null
+                                        )
+                                    }
+                                    className="w-full border border-zinc-300 rounded-lg px-3 py-2 outline-none focus:border-verde focus:ring-1 focus:ring-verde"
+                                >
+                                    <option value="">
+                                        Selecione uma especialidade
+                                    </option>
+
+                                    {agendamentoAtual.prestador.especialidades.map((item) => (
+                                        <option
+                                            key={item.especialidade.id}
+                                            value={item.especialidade.id}
+                                        >
+                                            {item.especialidade.nome}
+                                        </option>
+                                    ))}
+                                </select>
+
+                                {agendamentoAtual.prestador.especialidades.length === 0 && (
+                                    <p className="text-sm text-red-600">
+                                        Este médico não possui especialidades cadastradas.
+                                    </p>
+                                )}
+                            </div>
+                        )}
+
                         {/* Prestador de serviços médicos: selecionar exames */}
                         {agendamentoAtual.prestador.tipo ===
                             TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS && (
@@ -1527,6 +1579,7 @@ export default function Page() {
                                     </p>
 
                                     <div className="border border-zinc-300 rounded-lg grid grid-cols-2 gap-4">
+
                                         {/* Selecionar todos */}
                                         <label className="flex items-center gap-3 p-3 cursor-pointer hover:bg-verde/10">
                                             <input
@@ -1608,8 +1661,8 @@ export default function Page() {
                                         type="button"
                                         onClick={() => setEditarPeriodo(periodo.valor)}
                                         className={`border border-verde-escuro rounded-lg py-2 ${editarPeriodo === periodo.valor
-                                            ? "bg-verde-escuro text-white"
-                                            : ""
+                                                ? "bg-verde-escuro text-white"
+                                                : ""
                                             }`}
                                     >
                                         {periodo.nome}
@@ -1638,8 +1691,8 @@ export default function Page() {
                                                 type="button"
                                                 onClick={() => setEditarSala(numeroSala)}
                                                 className={`border border-verde-escuro rounded-lg py-2 ${editarSala === numeroSala
-                                                    ? "bg-verde-escuro text-white"
-                                                    : ""
+                                                        ? "bg-verde-escuro text-white"
+                                                        : ""
                                                     }`}
                                             >
                                                 Sala {numeroSala}
@@ -1681,7 +1734,6 @@ export default function Page() {
                     </div>
                 )}
             </Dialog>
-
 
             {/* Diálogo de confirmação */}
             <DialogPersonalizado

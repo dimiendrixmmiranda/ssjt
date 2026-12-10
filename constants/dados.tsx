@@ -394,12 +394,57 @@ export const bloqueiosAgenda: BloqueioAgenda[] = [
         tipo: "EVENTO",
     },
     {
+        data: "2026-12-23",
+        titulo: "Ponto facultativo",
+        tipo: "PONTO_FACULTATIVO",
+    },
+    {
         data: "2026-12-24",
         titulo: "Ponto facultativo",
         tipo: "PONTO_FACULTATIVO",
     },
     {
         data: "2026-12-26",
+        titulo: "Ponto facultativo",
+        tipo: "PONTO_FACULTATIVO",
+    },
+    {
+        data: "2026-12-27",
+        titulo: "Ponto facultativo",
+        tipo: "PONTO_FACULTATIVO",
+    },
+    {
+        data: "2026-12-28",
+        titulo: "Ponto facultativo",
+        tipo: "PONTO_FACULTATIVO",
+    },
+    {
+        data: "2026-12-29",
+        titulo: "Ponto facultativo",
+        tipo: "PONTO_FACULTATIVO",
+    },
+    {
+        data: "2026-12-30",
+        titulo: "Ponto facultativo",
+        tipo: "PONTO_FACULTATIVO",
+    },
+    {
+        data: "2026-12-31",
+        titulo: "Ponto facultativo",
+        tipo: "PONTO_FACULTATIVO",
+    },
+    {
+        data: "2027-01-01",
+        titulo: "Ano Novo",
+        tipo: "FERIADO",
+    },
+    {
+        data: "2027-01-02",
+        titulo: "Ponto facultativo",
+        tipo: "PONTO_FACULTATIVO",
+    },
+    {
+        data: "2027-01-03",
         titulo: "Ponto facultativo",
         tipo: "PONTO_FACULTATIVO",
     },

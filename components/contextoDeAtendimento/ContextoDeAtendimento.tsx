@@ -90,8 +90,6 @@ export default function MenuContextoPaciente({
 
     }, [x, y])
 
-    console.log(agendamento.statusDeAgendamento)
-
     return (
         <>
             {/* Área invisível para fechar ao clicar fora */}
@@ -136,13 +134,10 @@ export default function MenuContextoPaciente({
 
                 <button
                     className="w-full flex items-center gap-3 px-4 py-3 text-sm text-white whitespace-nowrap hover:bg-zinc-700"
-                    onClick={() => {
-                        console.log("Alterar agendamento", agendamento)
-                        onClose()
-                    }}
+                    onClick={() => onAction("alterar", agendamento)}
                 >
                     <FaEdit size={20} />
-                    Alterar
+                    Alterar Agendamento
                 </button>
 
                 <button

@@ -21,7 +21,8 @@ type AgendamentoComRelacoes = Prisma.AgendamentoDePrestadorGetPayload<{
             };
         };
         unidadeDeAtendimento: true;
-        procedimentosSelecionados: true
+        procedimentosSelecionados: true,
+        consultasSelecionadas: true,
     };
 }>;
 

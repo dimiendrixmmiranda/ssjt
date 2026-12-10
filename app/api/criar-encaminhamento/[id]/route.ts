@@ -51,9 +51,10 @@ export async function PATCH(
         }
 
         // Verifica se o encaminhamento existe
-        const encaminhamentoExistente = await prisma.encaminhamento.findUnique({
-            where: { id: encaminhamentoId }
-        });
+        const encaminhamentoExistente =
+            await prisma.encaminhamento.findUnique({
+                where: { id: encaminhamentoId }
+            });
 
         if (!encaminhamentoExistente) {
             return NextResponse.json(
@@ -62,7 +63,7 @@ export async function PATCH(
             );
         }
 
-        // Verifica o prestador executante
+        // Verifica se o prestador existe e está ativo
         const prestador = await prisma.prestador.findUnique({
             where: {
                 id: Number(prestadorExecutanteId)
@@ -76,7 +77,7 @@ export async function PATCH(
             );
         }
 
-        // Verifica o local de atendimento
+        // Verifica se o local existe e está ativo
         const local = await prisma.local.findUnique({
             where: {
                 id: Number(localDeAtendimentoId)
@@ -90,7 +91,7 @@ export async function PATCH(
             );
         }
 
-        // Validação das datas
+        // Validação da data de agendamento
         const dataAgendamento = new Date(dataDeAgendamentoLocal);
 
         if (isNaN(dataAgendamento.getTime())) {
@@ -100,6 +101,7 @@ export async function PATCH(
             );
         }
 
+        // Validação da data de saída
         let dataSaida: Date | null = null;
 
         if (dataDeSaida) {
@@ -113,35 +115,82 @@ export async function PATCH(
             }
         }
 
-        // Atualiza o encaminhamento
-        const encaminhamentoAtualizado = await prisma.encaminhamento.update({
+        // Identifica se é o primeiro agendamento ou uma correção
+        const estaEditando =
+            encaminhamentoExistente.statusDeAgendamento === "AGENDADO";
+
+        // Se já foi corrigido, não permite outra edição
+        if (
+            estaEditando &&
+            encaminhamentoExistente.editadoUmaVez
+        ) {
+            return NextResponse.json(
+                {
+                    erro: "Este agendamento já teve sua única correção realizada."
+                },
+                { status: 409 }
+            );
+        }
+
+        // Condição atômica: impede que duas requisições
+        // consumam a mesma permissão de edição.
+        const resultado = await prisma.encaminhamento.updateMany({
             where: {
-                id: encaminhamentoId
+                id: encaminhamentoId,
+                statusDeAgendamento:
+                    encaminhamentoExistente.statusDeAgendamento,
+                editadoUmaVez: false
             },
             data: {
                 statusDeAgendamento: "AGENDADO",
-                dataDeSaida: dataSaida,
+                dataDeSaida: estaEditando
+                    ? encaminhamentoExistente.dataDeSaida
+                    : dataSaida,
                 dataDeAgendamentoLocal: dataAgendamento,
                 prestadorExecutanteId: prestador.id,
                 localDeAtendimentoId: local.id,
                 horarioDeAgendamento,
-            },
-            include: {
-                paciente: true,
-                unidadeDeOrigem: true,
-                medicoSolicitante: true,
-                especialidadeDoPrestador: true,
-                especialidadeEncaminhada: true,
-                procedimento: {
-                    include: {
-                        membros: true
-                    }
-                },
-                membroProcedimento: true,
-                prestadorExecutante: true,
-                localDeAtendimento: true
+
+                // Só marca como editado quando já estava agendado.
+                ...(estaEditando && {
+                    editadoUmaVez: true
+                })
             }
-        });
+        })
+
+        // Nenhum registro atualizado significa que o estado
+        // mudou ou que a permissão de edição já foi consumida.
+        if (resultado.count === 0) {
+            return NextResponse.json(
+                {
+                    erro: "Não foi possível atualizar. Este agendamento já foi corrigido ou sofreu uma alteração simultânea."
+                },
+                { status: 409 }
+            );
+        }
+
+        // Busca o encaminhamento atualizado
+        const encaminhamentoAtualizado =
+            await prisma.encaminhamento.findUnique({
+                where: {
+                    id: encaminhamentoId
+                },
+                include: {
+                    paciente: true,
+                    unidadeDeOrigem: true,
+                    medicoSolicitante: true,
+                    especialidadeDoPrestador: true,
+                    especialidadeEncaminhada: true,
+                    procedimento: {
+                        include: {
+                            membros: true
+                        }
+                    },
+                    membroProcedimento: true,
+                    prestadorExecutante: true,
+                    localDeAtendimento: true
+                }
+            });
 
         return NextResponse.json(encaminhamentoAtualizado, {
             status: 200
