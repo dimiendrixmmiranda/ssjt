@@ -208,7 +208,7 @@ export default function Template({ children }: TemplateProps) {
                     <p>Tipo de conta: <b>{usuarioLogado?.tipoDeConta.replaceAll('_', ' ')}</b></p>
                 </div>
                 <div className="text-white">
-                    <p>Produzido por <b>Dimi Endrix Martins Miranda</b> - Versão <b>1.5.2</b></p>
+                    <p>Produzido por <b>Dimi Endrix Martins Miranda</b> - Versão <b>1.5.4</b></p>
                 </div>
             </div>
         </section>

@@ -196,10 +196,23 @@ export async function POST(request: NextRequest) {
             periodo,
             salaNumero,
             observacoes,
+            quantidadeDePacientes,
 
             especialidadeId,
             procedimentosSelecionadosIds,
         } = corpo;
+
+        const quantidade =
+            quantidadeDePacientes === undefined || quantidadeDePacientes === null
+                ? 0
+                : Number(quantidadeDePacientes);
+
+        if (!Number.isInteger(quantidade) || quantidade < 0) {
+            return NextResponse.json(
+                { mensagem: "Quantidade de pacientes inválida." },
+                { status: 400 }
+            );
+        }
 
         // 1. Validar campos obrigatórios
         if (
@@ -442,6 +455,8 @@ export async function POST(request: NextRequest) {
                             observacoes.trim() !== ""
                             ? observacoes.trim()
                             : null,
+
+                    quantidadeDePacientes: quantidade,
 
                     // Especialidade escolhida para o agendamento
                     ...(especialidadeId != null && {

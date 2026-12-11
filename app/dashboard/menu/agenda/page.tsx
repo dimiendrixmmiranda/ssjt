@@ -1,12 +1,12 @@
 'use client'
 import { BsBuilding, BsCalendar2Date, BsCalendar2Week } from "react-icons/bs";
 import Template from "../Template";
-import { FaHandHoldingMedical, FaRegCalendarAlt, FaRegClock, FaRegTrashAlt } from "react-icons/fa";
+import { FaHandHoldingMedical, FaRegCalendarAlt, FaRegClock, FaRegTrashAlt, FaUser } from "react-icons/fa";
 import { useState } from "react";
 import { Dialog } from "primereact/dialog";
 import { useLocais } from "@/hooks/useListaDeLocais";
 import InputSelect from "@/components/inputs/InputSelect";
-import { MdLocationOn, MdMedicalInformation, MdOutlineDoorFront, MdOutlineLocationCity } from "react-icons/md";
+import { MdDriveFileRenameOutline, MdLocationOn, MdMedicalInformation, MdOutlineDoorFront, MdOutlineLocationCity } from "react-icons/md";
 import { AgendamentoDePrestador, Local, PeriodoDeAtendimento, TipoDoPrestador } from "@/generated/prisma/browser";
 import { AiOutlineClear } from "react-icons/ai";
 import { HiSaveAs } from "react-icons/hi";
@@ -24,6 +24,8 @@ import { CalendarioPeriodo } from "@/components/agenda/CalendarioPeriodo";
 import { GiMagnifyingGlass } from "react-icons/gi";
 import { Especialidade } from "@/generated/prisma/client";
 import { useProcedimentos } from "@/hooks/useProcedimentos";
+import { InputText } from "primereact/inputtext";
+import InputTexto from "@/components/inputs/InputTexto";
 
 export default function Page() {
     type AgendamentoDaAgenda = (typeof agendamentoDePrestadores)[number]
@@ -58,6 +60,7 @@ export default function Page() {
 
     const [periodoDeAtendimento, setPeriodoDeAtendimento] = useState<PeriodoDeAtendimento>(PeriodoDeAtendimento.MANHA)
     const [salaDeAtendimento, setSalaDeAtendimento] = useState<number | null>(null)
+    const [quantidadeDePacientes, setQuantidadeDePacientes] = useState('')
 
     const [dialogConfirmacao, setDialogConfirmacao] = useState(false)
     const [dialogResultado, setDialogResultado] = useState(false)
@@ -79,6 +82,8 @@ export default function Page() {
     const [editarProcedimentosSelecionadosIds, setEditarProcedimentosSelecionadosIds] = useState<number[]>([])
     const [editarEspecialidadeSelecionadaId, setEditarEspecialidadeSelecionadaId] =
         useState<number | null>(null)
+    const [novaQuantidadeDePacientes, setNovaQuantidadeDePacientes] = useState('')
+
 
     const [dialogGerarPdfAgendaDePrestadores, setDialogGerarPdfAgendaDePrestadores] = useState(false)
 
@@ -111,6 +116,7 @@ export default function Page() {
 
                     prestadorId: prestadorAtual!.id,
                     unidadeDeAtendimentoId: unidadeDeAtendimento!.id,
+                    quantidadeDePacientes: quantidadeDePacientes,
 
                     periodo: periodoDeAtendimento,
                     salaNumero: salaDeAtendimento,
@@ -207,6 +213,7 @@ export default function Page() {
                         data: editarData,
                         periodo: editarPeriodo,
                         salaNumero: editarSala,
+                        quantidadeDePacientes: novaQuantidadeDePacientes,
                         procedimentosSelecionadosIds:
                             agendamentoAtual.prestador.tipo ===
                                 TipoDoPrestador.PRESTADOR_DE_SERVICOS_MEDICOS
@@ -424,6 +431,7 @@ export default function Page() {
         setEditarData(String(agendamento.data).slice(0, 10))
         setEditarPeriodo(agendamento.periodo)
         setEditarSala(agendamento.salaNumero)
+        setQuantidadeDePacientes(String(agendamento.quantidadeDePacientes))
 
         // Carrega os procedimentos que já estão selecionados
         setEditarProcedimentosSelecionadosIds(
@@ -557,6 +565,8 @@ export default function Page() {
                     periodo: periodo ?? String(agendamento.periodo),
                     sala: `Sala ${agendamento.salaNumero}`,
                     observacoes: agendamento.observacoes ?? "-",
+                    localDeAtendimento: agendamento.unidadeDeAtendimento.nome,
+                    quantidadeDePacientes: String(agendamento.quantidadeDePacientes ?? 0),
                 }
             }
         )
@@ -850,6 +860,8 @@ export default function Page() {
                                         {
                                             filtroPorDiaAgendaGeralDePrestadores.map((agendamentoPrestador, i) => {
                                                 console.log(agendamentoPrestador)
+                                                const usuarioQueCriou = usuarios.find(usuario => usuario.id === agendamentoPrestador.criadoPorId)
+
                                                 return (
                                                     <li key={i} className="shadow-sm rounded-lg p-2 overflow-hidden relative border text-black" style={{ borderColor: agendamentoPrestador.prestador.cor }}>
                                                         <div className={`w-1 h-full absolute top-0 left-0`} style={{ backgroundColor: agendamentoPrestador.prestador.cor }} />
@@ -857,9 +869,9 @@ export default function Page() {
                                                             <div className="rounded-lg p-2 text-2xl w-fit text-white" style={{ backgroundColor: `${agendamentoPrestador.prestador.cor}` }}>
                                                                 <MdMedicalInformation />
                                                             </div>
-                                                            <div className="flex flex-col">
+                                                            <div className="flex flex-col w-full">
                                                                 <h3 className="font-bold text-xl">{agendamentoPrestador.prestador.nome}</h3>
-                                                                <p className="-mt-[2px]">
+                                                                <p className="-mt-[2px] max-h-[20px] overflow-y-scroll">
                                                                     {agendamentoPrestador.procedimentosSelecionados
                                                                         .map(prod =>
                                                                             procedimentos.find(p => p.id === prod.procedimentoId)?.nome
@@ -872,9 +884,15 @@ export default function Page() {
                                                             </div>
                                                         </div>
                                                         <div className="flex flex-col gap-2 mt-2">
-                                                            <div className="flex items-center">
-                                                                <MdLocationOn className="text-2xl" />
-                                                                <p className="font-semibold">{agendamentoPrestador.unidadeDeAtendimento.nome}</p>
+                                                            <div className="flex items-center justify-between">
+                                                                <div className="flex items-center">
+                                                                    <MdLocationOn className="text-2xl" />
+                                                                    <p className="font-semibold">{agendamentoPrestador.unidadeDeAtendimento.nome}</p>
+                                                                </div>
+                                                                <div className="flex items-center">
+                                                                    <MdLocationOn className="text-2xl" />
+                                                                    <p className="font-semibold">Pacientes: {agendamentoPrestador.quantidadeDePacientes}</p>
+                                                                </div>
                                                             </div>
                                                             <div className="flex items-center gap-4">
                                                                 <div className="flex items-center gap-1">
@@ -904,6 +922,12 @@ export default function Page() {
                                                                     <p>{agendamentoPrestador.salaNumero}</p>
                                                                 </div>
                                                             </div>
+                                                            <div className="flex items-center justify-center">
+                                                                <div className="flex items-center gap-2 text-sm line-clamp-1">
+                                                                    <FaUser />
+                                                                    <p className="font-semibold">Criado/Alterado por: {usuarioQueCriou?.nome}</p>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </li>
                                                 )
@@ -923,6 +947,7 @@ export default function Page() {
                         <ul className="flex flex-col gap-2">
                             {
                                 agendamentosFiltradosGeral.map((agendamentoPrestador, i) => {
+                                    const usuarioQueCriou = usuarios.find(usuario => usuario.id === agendamentoPrestador.criadoPorId)
                                     return (
                                         <li key={i} className="shadow-sm rounded-lg p-2 px-4 overflow-hidden relative border text-black" style={{ borderColor: agendamentoPrestador.prestador.cor }}>
                                             <div className={`w-1 h-full absolute top-0 left-0`} style={{ backgroundColor: agendamentoPrestador.prestador.cor }} />
@@ -932,8 +957,19 @@ export default function Page() {
                                                 </div>
                                                 <div className="flex flex-col">
                                                     <h3 className="font-bold text-xl">{agendamentoPrestador.prestador.nome}</h3>
-                                                    <p className="">{agendamentoPrestador.prestador.especialidades.map(esp => esp.especialidade.nome)}</p>
-                                                    <p className="mt-1 line-clamp-1">{agendamentoPrestador.prestador.procedimentos.map(pro => `${pro.procedimento.nome}, `)}</p>
+                                                    <div className="flex items-center gap-2">
+                                                        {
+                                                            agendamentoPrestador.procedimentosSelecionados.length > 0 ? (
+                                                                <p className="mt-1 line-clamp-1">{agendamentoPrestador.prestador.procedimentos.map(pro => `${pro.procedimento.nome}, `)}</p>
+                                                            ) : (
+                                                                <p className="">{agendamentoPrestador.prestador.especialidades.map(esp => esp.especialidade.nome)}</p>
+                                                            )
+                                                        }
+                                                        <div className="flex items-center whitespace-nowrap mr-4">
+                                                            <MdLocationOn className="text-2xl" />
+                                                            <p className="font-semibold">Pacientes: {agendamentoPrestador.quantidadeDePacientes}</p>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                                 <div className="ml-auto">
                                                     <button
@@ -969,6 +1005,10 @@ export default function Page() {
                                                                 }).replace(/^./, letra => letra.toUpperCase())
                                                             })()}
                                                         </p>
+                                                    </div>
+                                                    <div className="flex items-center justify-center gap-2 text-sm line-clamp-1 flex-1">
+                                                        <FaUser />
+                                                        <p className="font-semibold">Criado/Alterado por: {usuarioQueCriou?.nome}</p>
                                                     </div>
                                                     <div className="flex items-center gap-1 ml-auto">
                                                         <FaRegClock className="text-2xl" />
@@ -1087,6 +1127,9 @@ export default function Page() {
                                                                     })
                                                                 }
                                                             </ul>
+                                                        </div>
+                                                        <div className="-my-1 -mt-3 text-sm">
+                                                            <p>Pacientes: {agendamento.quantidadeDePacientes}</p>
                                                         </div>
                                                         <div>
                                                             <p className="line-clamp-1 text-xs">Criado por {usuario?.nome}</p>
@@ -1359,6 +1402,16 @@ export default function Page() {
                             </div>
                         )}
 
+                        {/* quantidade de pacientes */}
+                        <InputTexto
+                            icone={<MdDriveFileRenameOutline />}
+                            id="quantidadeDePacientes"
+                            label="Quantidade de Pacientes"
+                            nome="quantidadeDePacientes"
+                            placeholder="Informe a quantidade de pacientes que o prestador vai atender"
+                            setValor={setQuantidadeDePacientes}
+                            valor={quantidadeDePacientes} />
+
                         <InputSelect icone={<MdOutlineLocationCity />} id="unidadeDeAtendimento" label="Selecione a unidade de atendimento" nome="unidadeDeAtendimento" setValor={setUnidadeDeAtendimento} valor={unidadeDeAtendimento} opcoes={[{ valor: localSelecionado ?? null, label: localSelecionado?.nome ?? "" }]} />
 
                         <div className="flex flex-col gap-2">
@@ -1433,6 +1486,7 @@ export default function Page() {
                                         <th className="text-left p-3">Cor</th>
                                         <th className="text-left p-3">Prestador</th>
                                         <th className="text-left p-3">Especialidade</th>
+                                        <th className="text-center p-3">Pacientes</th>
                                         <th className="text-left p-3">Período</th>
                                         <th className="text-left p-3">Sala</th>
                                         <th className="text-left p-3">Criado Por</th>
@@ -1472,6 +1526,9 @@ export default function Page() {
 
                                                     <td className="p-3">
                                                         {agendamento?.prestador.especialidades?.[0]?.especialidade?.nome ?? "Vazio"}
+                                                    </td>
+                                                    <td className="p-3 text-center">
+                                                        {agendamento?.quantidadeDePacientes ?? '0'}
                                                     </td>
 
                                                     <td className="p-3">
@@ -1644,6 +1701,17 @@ export default function Page() {
                             />
                         </div>
 
+                        {/* Nova quantidade de pacientes */}
+                        {/* quantidade de pacientes */}
+                        <InputTexto
+                            icone={<MdDriveFileRenameOutline />}
+                            id="novaQuantidadeDePacientes"
+                            label="Nova Quantidade de Pacientes:"
+                            nome="novaQuantidadeDePacientes"
+                            placeholder="Informe a nova quantidade de pacientes que o prestador vai atender..."
+                            setValor={setNovaQuantidadeDePacientes}
+                            valor={novaQuantidadeDePacientes} />
+
                         {/* Novo período */}
                         <div className="flex flex-col gap-2">
                             <label className="font-medium">
@@ -1661,8 +1729,8 @@ export default function Page() {
                                         type="button"
                                         onClick={() => setEditarPeriodo(periodo.valor)}
                                         className={`border border-verde-escuro rounded-lg py-2 ${editarPeriodo === periodo.valor
-                                                ? "bg-verde-escuro text-white"
-                                                : ""
+                                            ? "bg-verde-escuro text-white"
+                                            : ""
                                             }`}
                                     >
                                         {periodo.nome}
@@ -1691,8 +1759,8 @@ export default function Page() {
                                                 type="button"
                                                 onClick={() => setEditarSala(numeroSala)}
                                                 className={`border border-verde-escuro rounded-lg py-2 ${editarSala === numeroSala
-                                                        ? "bg-verde-escuro text-white"
-                                                        : ""
+                                                    ? "bg-verde-escuro text-white"
+                                                    : ""
                                                     }`}
                                             >
                                                 Sala {numeroSala}

@@ -31,6 +31,7 @@ export type AgendamentoDePrestadorAvgAggregateOutputType = {
   prestadorId: number | null
   unidadeDeAtendimentoId: number | null
   salaNumero: number | null
+  quantidadeDePacientes: number | null
   especialidadeId: number | null
 }
 
@@ -39,6 +40,7 @@ export type AgendamentoDePrestadorSumAggregateOutputType = {
   prestadorId: number | null
   unidadeDeAtendimentoId: number | null
   salaNumero: number | null
+  quantidadeDePacientes: number | null
   especialidadeId: number | null
 }
 
@@ -50,6 +52,7 @@ export type AgendamentoDePrestadorMinAggregateOutputType = {
   periodo: $Enums.PeriodoDeAtendimento | null
   salaNumero: number | null
   observacoes: string | null
+  quantidadeDePacientes: number | null
   especialidadeId: number | null
   criadoPorId: string | null
   createdAt: Date | null
@@ -64,6 +67,7 @@ export type AgendamentoDePrestadorMaxAggregateOutputType = {
   periodo: $Enums.PeriodoDeAtendimento | null
   salaNumero: number | null
   observacoes: string | null
+  quantidadeDePacientes: number | null
   especialidadeId: number | null
   criadoPorId: string | null
   createdAt: Date | null
@@ -78,6 +82,7 @@ export type AgendamentoDePrestadorCountAggregateOutputType = {
   periodo: number
   salaNumero: number
   observacoes: number
+  quantidadeDePacientes: number
   especialidadeId: number
   criadoPorId: number
   createdAt: number
@@ -91,6 +96,7 @@ export type AgendamentoDePrestadorAvgAggregateInputType = {
   prestadorId?: true
   unidadeDeAtendimentoId?: true
   salaNumero?: true
+  quantidadeDePacientes?: true
   especialidadeId?: true
 }
 
@@ -99,6 +105,7 @@ export type AgendamentoDePrestadorSumAggregateInputType = {
   prestadorId?: true
   unidadeDeAtendimentoId?: true
   salaNumero?: true
+  quantidadeDePacientes?: true
   especialidadeId?: true
 }
 
@@ -110,6 +117,7 @@ export type AgendamentoDePrestadorMinAggregateInputType = {
   periodo?: true
   salaNumero?: true
   observacoes?: true
+  quantidadeDePacientes?: true
   especialidadeId?: true
   criadoPorId?: true
   createdAt?: true
@@ -124,6 +132,7 @@ export type AgendamentoDePrestadorMaxAggregateInputType = {
   periodo?: true
   salaNumero?: true
   observacoes?: true
+  quantidadeDePacientes?: true
   especialidadeId?: true
   criadoPorId?: true
   createdAt?: true
@@ -138,6 +147,7 @@ export type AgendamentoDePrestadorCountAggregateInputType = {
   periodo?: true
   salaNumero?: true
   observacoes?: true
+  quantidadeDePacientes?: true
   especialidadeId?: true
   criadoPorId?: true
   createdAt?: true
@@ -239,6 +249,7 @@ export type AgendamentoDePrestadorGroupByOutputType = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes: string | null
+  quantidadeDePacientes: number
   especialidadeId: number | null
   criadoPorId: string | null
   createdAt: Date
@@ -276,6 +287,7 @@ export type AgendamentoDePrestadorWhereInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFilter<"AgendamentoDePrestador"> | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFilter<"AgendamentoDePrestador"> | number
   observacoes?: Prisma.StringNullableFilter<"AgendamentoDePrestador"> | string | null
+  quantidadeDePacientes?: Prisma.IntFilter<"AgendamentoDePrestador"> | number
   especialidadeId?: Prisma.IntNullableFilter<"AgendamentoDePrestador"> | number | null
   criadoPorId?: Prisma.StringNullableFilter<"AgendamentoDePrestador"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AgendamentoDePrestador"> | Date | string
@@ -295,6 +307,7 @@ export type AgendamentoDePrestadorOrderByWithRelationInput = {
   periodo?: Prisma.SortOrder
   salaNumero?: Prisma.SortOrder
   observacoes?: Prisma.SortOrderInput | Prisma.SortOrder
+  quantidadeDePacientes?: Prisma.SortOrder
   especialidadeId?: Prisma.SortOrderInput | Prisma.SortOrder
   criadoPorId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -318,6 +331,7 @@ export type AgendamentoDePrestadorWhereUniqueInput = Prisma.AtLeast<{
   periodo?: Prisma.EnumPeriodoDeAtendimentoFilter<"AgendamentoDePrestador"> | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFilter<"AgendamentoDePrestador"> | number
   observacoes?: Prisma.StringNullableFilter<"AgendamentoDePrestador"> | string | null
+  quantidadeDePacientes?: Prisma.IntFilter<"AgendamentoDePrestador"> | number
   especialidadeId?: Prisma.IntNullableFilter<"AgendamentoDePrestador"> | number | null
   criadoPorId?: Prisma.StringNullableFilter<"AgendamentoDePrestador"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AgendamentoDePrestador"> | Date | string
@@ -337,6 +351,7 @@ export type AgendamentoDePrestadorOrderByWithAggregationInput = {
   periodo?: Prisma.SortOrder
   salaNumero?: Prisma.SortOrder
   observacoes?: Prisma.SortOrderInput | Prisma.SortOrder
+  quantidadeDePacientes?: Prisma.SortOrder
   especialidadeId?: Prisma.SortOrderInput | Prisma.SortOrder
   criadoPorId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -359,6 +374,7 @@ export type AgendamentoDePrestadorScalarWhereWithAggregatesInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoWithAggregatesFilter<"AgendamentoDePrestador"> | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntWithAggregatesFilter<"AgendamentoDePrestador"> | number
   observacoes?: Prisma.StringNullableWithAggregatesFilter<"AgendamentoDePrestador"> | string | null
+  quantidadeDePacientes?: Prisma.IntWithAggregatesFilter<"AgendamentoDePrestador"> | number
   especialidadeId?: Prisma.IntNullableWithAggregatesFilter<"AgendamentoDePrestador"> | number | null
   criadoPorId?: Prisma.StringNullableWithAggregatesFilter<"AgendamentoDePrestador"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AgendamentoDePrestador"> | Date | string
@@ -370,6 +386,7 @@ export type AgendamentoDePrestadorCreateInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   prestador: Prisma.PrestadorCreateNestedOneWithoutAgendamentosDePrestadoresInput
@@ -387,6 +404,7 @@ export type AgendamentoDePrestadorUncheckedCreateInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   especialidadeId?: number | null
   criadoPorId?: string | null
   createdAt?: Date | string
@@ -399,6 +417,7 @@ export type AgendamentoDePrestadorUpdateInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   prestador?: Prisma.PrestadorUpdateOneRequiredWithoutAgendamentosDePrestadoresNestedInput
@@ -416,6 +435,7 @@ export type AgendamentoDePrestadorUncheckedUpdateInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   especialidadeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -431,6 +451,7 @@ export type AgendamentoDePrestadorCreateManyInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   especialidadeId?: number | null
   criadoPorId?: string | null
   createdAt?: Date | string
@@ -442,6 +463,7 @@ export type AgendamentoDePrestadorUpdateManyMutationInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -454,6 +476,7 @@ export type AgendamentoDePrestadorUncheckedUpdateManyInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   especialidadeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -490,6 +513,7 @@ export type AgendamentoDePrestadorCountOrderByAggregateInput = {
   periodo?: Prisma.SortOrder
   salaNumero?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
+  quantidadeDePacientes?: Prisma.SortOrder
   especialidadeId?: Prisma.SortOrder
   criadoPorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -501,6 +525,7 @@ export type AgendamentoDePrestadorAvgOrderByAggregateInput = {
   prestadorId?: Prisma.SortOrder
   unidadeDeAtendimentoId?: Prisma.SortOrder
   salaNumero?: Prisma.SortOrder
+  quantidadeDePacientes?: Prisma.SortOrder
   especialidadeId?: Prisma.SortOrder
 }
 
@@ -512,6 +537,7 @@ export type AgendamentoDePrestadorMaxOrderByAggregateInput = {
   periodo?: Prisma.SortOrder
   salaNumero?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
+  quantidadeDePacientes?: Prisma.SortOrder
   especialidadeId?: Prisma.SortOrder
   criadoPorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -526,6 +552,7 @@ export type AgendamentoDePrestadorMinOrderByAggregateInput = {
   periodo?: Prisma.SortOrder
   salaNumero?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
+  quantidadeDePacientes?: Prisma.SortOrder
   especialidadeId?: Prisma.SortOrder
   criadoPorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -537,6 +564,7 @@ export type AgendamentoDePrestadorSumOrderByAggregateInput = {
   prestadorId?: Prisma.SortOrder
   unidadeDeAtendimentoId?: Prisma.SortOrder
   salaNumero?: Prisma.SortOrder
+  quantidadeDePacientes?: Prisma.SortOrder
   especialidadeId?: Prisma.SortOrder
 }
 
@@ -731,6 +759,7 @@ export type AgendamentoDePrestadorCreateWithoutCriadoPorInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   prestador: Prisma.PrestadorCreateNestedOneWithoutAgendamentosDePrestadoresInput
@@ -747,6 +776,7 @@ export type AgendamentoDePrestadorUncheckedCreateWithoutCriadoPorInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   especialidadeId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -790,6 +820,7 @@ export type AgendamentoDePrestadorScalarWhereInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFilter<"AgendamentoDePrestador"> | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFilter<"AgendamentoDePrestador"> | number
   observacoes?: Prisma.StringNullableFilter<"AgendamentoDePrestador"> | string | null
+  quantidadeDePacientes?: Prisma.IntFilter<"AgendamentoDePrestador"> | number
   especialidadeId?: Prisma.IntNullableFilter<"AgendamentoDePrestador"> | number | null
   criadoPorId?: Prisma.StringNullableFilter<"AgendamentoDePrestador"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AgendamentoDePrestador"> | Date | string
@@ -801,6 +832,7 @@ export type AgendamentoDePrestadorCreateWithoutUnidadeDeAtendimentoInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   prestador: Prisma.PrestadorCreateNestedOneWithoutAgendamentosDePrestadoresInput
@@ -816,6 +848,7 @@ export type AgendamentoDePrestadorUncheckedCreateWithoutUnidadeDeAtendimentoInpu
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   especialidadeId?: number | null
   criadoPorId?: string | null
   createdAt?: Date | string
@@ -854,6 +887,7 @@ export type AgendamentoDePrestadorCreateWithoutEspecialidadeInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   prestador: Prisma.PrestadorCreateNestedOneWithoutAgendamentosDePrestadoresInput
@@ -870,6 +904,7 @@ export type AgendamentoDePrestadorUncheckedCreateWithoutEspecialidadeInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   criadoPorId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -907,6 +942,7 @@ export type AgendamentoDePrestadorCreateWithoutProcedimentosSelecionadosInput = 
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   prestador: Prisma.PrestadorCreateNestedOneWithoutAgendamentosDePrestadoresInput
@@ -923,6 +959,7 @@ export type AgendamentoDePrestadorUncheckedCreateWithoutProcedimentosSelecionado
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   especialidadeId?: number | null
   criadoPorId?: string | null
   createdAt?: Date | string
@@ -950,6 +987,7 @@ export type AgendamentoDePrestadorUpdateWithoutProcedimentosSelecionadosInput = 
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   prestador?: Prisma.PrestadorUpdateOneRequiredWithoutAgendamentosDePrestadoresNestedInput
@@ -966,6 +1004,7 @@ export type AgendamentoDePrestadorUncheckedUpdateWithoutProcedimentosSelecionado
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   especialidadeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -977,6 +1016,7 @@ export type AgendamentoDePrestadorCreateWithoutPrestadorInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   unidadeDeAtendimento: Prisma.LocalCreateNestedOneWithoutAgendamentosInput
@@ -992,6 +1032,7 @@ export type AgendamentoDePrestadorUncheckedCreateWithoutPrestadorInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   especialidadeId?: number | null
   criadoPorId?: string | null
   createdAt?: Date | string
@@ -1033,6 +1074,7 @@ export type AgendamentoDePrestadorCreateManyCriadoPorInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   especialidadeId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1043,6 +1085,7 @@ export type AgendamentoDePrestadorUpdateWithoutCriadoPorInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   prestador?: Prisma.PrestadorUpdateOneRequiredWithoutAgendamentosDePrestadoresNestedInput
@@ -1059,6 +1102,7 @@ export type AgendamentoDePrestadorUncheckedUpdateWithoutCriadoPorInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   especialidadeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1073,6 +1117,7 @@ export type AgendamentoDePrestadorUncheckedUpdateManyWithoutCriadoPorInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   especialidadeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1085,6 +1130,7 @@ export type AgendamentoDePrestadorCreateManyUnidadeDeAtendimentoInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   especialidadeId?: number | null
   criadoPorId?: string | null
   createdAt?: Date | string
@@ -1096,6 +1142,7 @@ export type AgendamentoDePrestadorUpdateWithoutUnidadeDeAtendimentoInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   prestador?: Prisma.PrestadorUpdateOneRequiredWithoutAgendamentosDePrestadoresNestedInput
@@ -1111,6 +1158,7 @@ export type AgendamentoDePrestadorUncheckedUpdateWithoutUnidadeDeAtendimentoInpu
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   especialidadeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1125,6 +1173,7 @@ export type AgendamentoDePrestadorUncheckedUpdateManyWithoutUnidadeDeAtendimento
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   especialidadeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1139,6 +1188,7 @@ export type AgendamentoDePrestadorCreateManyEspecialidadeInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   criadoPorId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1149,6 +1199,7 @@ export type AgendamentoDePrestadorUpdateWithoutEspecialidadeInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   prestador?: Prisma.PrestadorUpdateOneRequiredWithoutAgendamentosDePrestadoresNestedInput
@@ -1165,6 +1216,7 @@ export type AgendamentoDePrestadorUncheckedUpdateWithoutEspecialidadeInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1179,6 +1231,7 @@ export type AgendamentoDePrestadorUncheckedUpdateManyWithoutEspecialidadeInput =
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1191,6 +1244,7 @@ export type AgendamentoDePrestadorCreateManyPrestadorInput = {
   periodo: $Enums.PeriodoDeAtendimento
   salaNumero: number
   observacoes?: string | null
+  quantidadeDePacientes?: number
   especialidadeId?: number | null
   criadoPorId?: string | null
   createdAt?: Date | string
@@ -1202,6 +1256,7 @@ export type AgendamentoDePrestadorUpdateWithoutPrestadorInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unidadeDeAtendimento?: Prisma.LocalUpdateOneRequiredWithoutAgendamentosNestedInput
@@ -1217,6 +1272,7 @@ export type AgendamentoDePrestadorUncheckedUpdateWithoutPrestadorInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   especialidadeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1231,6 +1287,7 @@ export type AgendamentoDePrestadorUncheckedUpdateManyWithoutPrestadorInput = {
   periodo?: Prisma.EnumPeriodoDeAtendimentoFieldUpdateOperationsInput | $Enums.PeriodoDeAtendimento
   salaNumero?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidadeDePacientes?: Prisma.IntFieldUpdateOperationsInput | number
   especialidadeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1276,6 +1333,7 @@ export type AgendamentoDePrestadorSelect<ExtArgs extends runtime.Types.Extension
   periodo?: boolean
   salaNumero?: boolean
   observacoes?: boolean
+  quantidadeDePacientes?: boolean
   especialidadeId?: boolean
   criadoPorId?: boolean
   createdAt?: boolean
@@ -1296,6 +1354,7 @@ export type AgendamentoDePrestadorSelectCreateManyAndReturn<ExtArgs extends runt
   periodo?: boolean
   salaNumero?: boolean
   observacoes?: boolean
+  quantidadeDePacientes?: boolean
   especialidadeId?: boolean
   criadoPorId?: boolean
   createdAt?: boolean
@@ -1314,6 +1373,7 @@ export type AgendamentoDePrestadorSelectUpdateManyAndReturn<ExtArgs extends runt
   periodo?: boolean
   salaNumero?: boolean
   observacoes?: boolean
+  quantidadeDePacientes?: boolean
   especialidadeId?: boolean
   criadoPorId?: boolean
   createdAt?: boolean
@@ -1332,13 +1392,14 @@ export type AgendamentoDePrestadorSelectScalar = {
   periodo?: boolean
   salaNumero?: boolean
   observacoes?: boolean
+  quantidadeDePacientes?: boolean
   especialidadeId?: boolean
   criadoPorId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AgendamentoDePrestadorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "data" | "prestadorId" | "unidadeDeAtendimentoId" | "periodo" | "salaNumero" | "observacoes" | "especialidadeId" | "criadoPorId" | "createdAt" | "updatedAt", ExtArgs["result"]["agendamentoDePrestador"]>
+export type AgendamentoDePrestadorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "data" | "prestadorId" | "unidadeDeAtendimentoId" | "periodo" | "salaNumero" | "observacoes" | "quantidadeDePacientes" | "especialidadeId" | "criadoPorId" | "createdAt" | "updatedAt", ExtArgs["result"]["agendamentoDePrestador"]>
 export type AgendamentoDePrestadorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   prestador?: boolean | Prisma.PrestadorDefaultArgs<ExtArgs>
   unidadeDeAtendimento?: boolean | Prisma.LocalDefaultArgs<ExtArgs>
@@ -1377,6 +1438,7 @@ export type $AgendamentoDePrestadorPayload<ExtArgs extends runtime.Types.Extensi
     periodo: $Enums.PeriodoDeAtendimento
     salaNumero: number
     observacoes: string | null
+    quantidadeDePacientes: number
     especialidadeId: number | null
     criadoPorId: string | null
     createdAt: Date
@@ -1816,6 +1878,7 @@ export interface AgendamentoDePrestadorFieldRefs {
   readonly periodo: Prisma.FieldRef<"AgendamentoDePrestador", 'PeriodoDeAtendimento'>
   readonly salaNumero: Prisma.FieldRef<"AgendamentoDePrestador", 'Int'>
   readonly observacoes: Prisma.FieldRef<"AgendamentoDePrestador", 'String'>
+  readonly quantidadeDePacientes: Prisma.FieldRef<"AgendamentoDePrestador", 'Int'>
   readonly especialidadeId: Prisma.FieldRef<"AgendamentoDePrestador", 'Int'>
   readonly criadoPorId: Prisma.FieldRef<"AgendamentoDePrestador", 'String'>
   readonly createdAt: Prisma.FieldRef<"AgendamentoDePrestador", 'DateTime'>

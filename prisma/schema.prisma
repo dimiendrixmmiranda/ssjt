@@ -413,6 +413,7 @@ model AgendamentoDePrestador {
   periodo PeriodoDeAtendimento
   salaNumero Int
   observacoes String?
+  quantidadeDePacientes Int @default(0)
 
   especialidadeId Int?
   especialidade Especialidade? @relation(fields: [especialidadeId],references: [id])

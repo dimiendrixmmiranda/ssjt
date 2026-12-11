@@ -41,7 +41,17 @@ export async function PUT(
             periodo,
             salaNumero,
             procedimentosSelecionadosIds,
+            quantidadeDePacientes
         } = body;
+
+        const quantidade = Number(quantidadeDePacientes ?? 0);
+
+        if (!Number.isInteger(quantidade) || quantidade < 0) {
+            return NextResponse.json(
+                { erro: "Quantidade de pacientes inválida." },
+                { status: 400 }
+            );
+        }
 
         // Validação dos campos obrigatórios
         if (!data || !periodo || salaNumero === undefined || salaNumero === null) {
@@ -242,7 +252,7 @@ export async function PUT(
                 periodo,
                 salaNumero,
                 criadoPorId: sessao.user.id,
-
+                quantidadeDePacientes: quantidade,
                 procedimentosSelecionados: {
                     deleteMany: {},
 

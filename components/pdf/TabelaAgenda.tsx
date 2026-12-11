@@ -13,6 +13,8 @@ export interface LinhaAgendaPDF {
     periodo: string
     sala: string
     observacoes: string
+    localDeAtendimento: string
+    quantidadeDePacientes: string
 }
 
 interface TabelaAgendaProps {
@@ -38,6 +40,7 @@ const estilos = StyleSheet.create({
     celula: {
         padding: 7,
         fontSize: 8,
+        textAlign: 'center',
     },
     textoCabecalho: {
         color: "#ffffff",
@@ -50,16 +53,22 @@ const estilos = StyleSheet.create({
         width: "20%",
     },
     especialidade: {
-        width: "17%",
+        width: "20%",
     },
+    local: {
+        width: "15%",
+    },
+
     periodo: {
-        width: "13%",
+        width: "10%",
     },
+
     sala: {
         width: "10%",
     },
-    observacoes: {
-        width: "30%",
+
+    pacientes: {
+        width: "15%",
     },
     vazio: {
         padding: 15,
@@ -87,6 +96,9 @@ export function TabelaAgenda({
                 <Text style={[estilos.celula, estilos.especialidade, estilos.textoCabecalho]}>
                     Especialidade/Procedimento
                 </Text>
+                <Text style={[estilos.celula, estilos.local, estilos.textoCabecalho]}>
+                    Local
+                </Text>
 
                 <Text style={[estilos.celula, estilos.periodo, estilos.textoCabecalho]}>
                     Período
@@ -95,9 +107,8 @@ export function TabelaAgenda({
                 <Text style={[estilos.celula, estilos.sala, estilos.textoCabecalho]}>
                     Sala
                 </Text>
-
-                <Text style={[estilos.celula, estilos.observacoes, estilos.textoCabecalho]}>
-                    Observações
+                <Text style={[estilos.celula, estilos.pacientes, estilos.textoCabecalho]}>
+                    Pacientes
                 </Text>
             </View>
 
@@ -119,6 +130,9 @@ export function TabelaAgenda({
                         <Text style={[estilos.celula, estilos.especialidade]}>
                             {agendamento.especialidade ?? ''} {agendamento.procedimento ?? ''}
                         </Text>
+                        <Text style={[estilos.celula, estilos.local]}>
+                            {agendamento.localDeAtendimento ?? ''}
+                        </Text>
 
                         <Text style={[estilos.celula, estilos.periodo]}>
                             {agendamento.periodo}
@@ -127,9 +141,8 @@ export function TabelaAgenda({
                         <Text style={[estilos.celula, estilos.sala]}>
                             {agendamento.sala}
                         </Text>
-
-                        <Text style={[estilos.celula, estilos.observacoes]}>
-                            {agendamento.observacoes || "-"}
+                        <Text style={[estilos.celula, estilos.pacientes]}>
+                            {agendamento.quantidadeDePacientes ?? '0'}
                         </Text>
                     </View>
                 ))

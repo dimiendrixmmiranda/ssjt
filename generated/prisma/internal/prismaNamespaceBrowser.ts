@@ -225,6 +225,7 @@ export const AgendamentoDePrestadorScalarFieldEnum = {
   periodo: 'periodo',
   salaNumero: 'salaNumero',
   observacoes: 'observacoes',
+  quantidadeDePacientes: 'quantidadeDePacientes',
   especialidadeId: 'especialidadeId',
   criadoPorId: 'criadoPorId',
   createdAt: 'createdAt',
