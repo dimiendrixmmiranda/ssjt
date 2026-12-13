@@ -129,6 +129,7 @@ function Campo({
                 style={{
                     fontSize: 14,
                     flex: 1,
+                    textTransform: 'capitalize' 
                 }}
             >
                 {valor?.trim() || "Não informado"}
@@ -157,7 +158,8 @@ export default function SolicitacaoDeRetorno({
     medico,
     dataDaUltimaConsulta,
     opcaoDeRetorno,
-    dataEmissao
+    dataEmissao,
+    agenteComunitario
 }: SolicitacaoDeRetornoProps) {
 
     return (
@@ -202,7 +204,7 @@ export default function SolicitacaoDeRetorno({
                 <View style={{ display: 'flex', flexDirection: 'row', gap: 20, width: '100%' }}>
                     <Campo
                         nome="Agente Comunitario"
-                        valor={cpf}
+                        valor={agenteComunitario.split(" ")[0]}
                         width="60%"
                     />
                     <Campo

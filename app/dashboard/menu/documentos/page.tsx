@@ -300,7 +300,7 @@ export default function Page() {
 
         return `${numeros.slice(0, 2)}/${numeros.slice(2, 4)}/${numeros.slice(4)}`
     }
-
+    console.log(agenteComunitario)
     const salvarDocumento = async () => {
         const quantidade = Number(quantidadeDeEtiquetas)
 
@@ -906,17 +906,22 @@ export default function Page() {
                                         />
 
                                         <div className="grid grid-cols-[1fr_190px] gap-4">
-                                            <div>
-                                                <InputSelect
-                                                    icone={<AiOutlineSelect />}
-                                                    id="agenteComunitario"
-                                                    label="Agente Comunitário de Saúde"
-                                                    nome="agenteComunitario"
-                                                    setValor={setAgenteComunitarioSelecionado}
-                                                    valor={agenteComunitarioSelecionado}
-                                                    opcoes={opcoesAgentesComunitarios}
-                                                />
-                                            </div>
+                                            <InputSelect
+                                                icone={<AiOutlineSelect />}
+                                                id="agenteComunitario"
+                                                label="Agente Comunitário de Saúde"
+                                                nome="agenteComunitario"
+                                                setValor={(valor) => {
+                                                    const agenteEncontrado = agentes.find(
+                                                        agente => String(agente.id) === String(valor)
+                                                    )
+
+                                                    setAgenteComunitarioSelecionado(String(valor))
+                                                    setAgenteComunitario(agenteEncontrado?.nome ?? "")
+                                                }}
+                                                valor={agenteComunitarioSelecionado}
+                                                opcoes={opcoesAgentesComunitarios}
+                                            />
                                             <InputTexto
                                                 icone={<TiEdit />}
                                                 label="Telefone"

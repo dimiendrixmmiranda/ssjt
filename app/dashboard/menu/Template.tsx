@@ -106,6 +106,12 @@ export default function Template({ children }: TemplateProps) {
                                 <p>Início</p>
                             </Link>
                         </li>
+                        <li>
+                            <Link href={'/dashboard/menu/atendimento-medico'} className={`flex items-center gap-2 font-bold text-[1.1em] p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/atendimento-medico' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
+                                <FaHome />
+                                <p>Atendimento Médico</p>
+                            </Link>
+                        </li>
                         <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' || usuarioLogado?.tipoDeConta === 'ESTAGIARIO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/criar-usuario'} className={`flex items-center gap-2 font-bold text-[1.1em] p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/criar-usuario' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <FaUserPlus />
