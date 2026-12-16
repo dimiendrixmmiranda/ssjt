@@ -31,6 +31,7 @@ import FormularioPaciente from "@/components/componentesProtocoloDeExames/Formul
 import ListaPacientes from "@/components/componentesProtocoloDeExames/ListaDePacientes";
 import ListaDeProtocolos from "@/components/componentesProtocoloDeExames/ListaDeProtocolos";
 import GeracaoDePDF from "@/components/componentesProtocoloDeExames/GeracaoDePDF";
+import { useUsuarioLogado } from "@/hooks/useUsuarioLogado";
 
 
 type ProtocoloComRelacionamentos = Prisma.ProtocoloDeExameGetPayload<{
@@ -65,8 +66,7 @@ export default function Page() {
     const { locais } = useLocais()
     const { buscarProtocolos, protocolos, atualizarProtocoloNaLista, removerProtocoloDaLista } = useProtocoloDeExame()
     const { agentes } = useAgentesComunitarios()
-
-    console.log(protocolos)
+    const { usuarioLogado } = useUsuarioLogado()
 
     const localMunicipal = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio == 'DENTRO_DO_MUNICIPIO')
 
@@ -362,7 +362,11 @@ export default function Page() {
                         </div>
                     </div>
                     <div>
-                        <button className="flex items-center gap-2 rounded-lg px-4 h-[45px] bg-verde-escuro text-white font-bold" onClick={() => setDialogCriarNovoProtocolo(true)}>
+                        <button
+                            className={`flex items-center gap-2 rounded-lg px-4 h-[45px] bg-verde-escuro text-white font-bold ${usuarioLogado?.tipoDeConta === 'AGENTE_COMUNITARIO' ? 'opacity-50' : 'opacity-100'}`}
+                            onClick={() => setDialogCriarNovoProtocolo(true)}
+                            disabled={usuarioLogado?.tipoDeConta == 'AGENTE_COMUNITARIO'}
+                        >
                             <FaPlus />
                             <p>Criar novo protocolo</p>
                         </button>
@@ -511,7 +515,7 @@ export default function Page() {
 
             <Dialog header={`${prestadorSelecionado?.nome} - ${protocoloAtual?.dataDaRealizacaoDoExame ? new Date(protocoloAtual.dataDaRealizacaoDoExame).toLocaleDateString("pt-BR") : ""}`} visible={dialogProtocoloAtual} className="w-[90%] max-w-[1200px] h-[95%]" onHide={() => { if (!dialogProtocoloAtual) return; setDialogProtocoloAtual(false); }}>
                 <div className="flex flex-col gap-4">
-                    {protocoloAtual && (
+                    {usuarioLogado?.tipoDeConta != "AGENTE_COMUNITARIO" && protocoloAtual && (
                         <FormularioPaciente
                             protocoloId={protocoloAtual.id}
                             procedimentos={procedimentos}
@@ -529,16 +533,20 @@ export default function Page() {
                         />
                     )}
 
-                    <div className="flex justify-start">
-                        <button
-                            type="button"
-                            onClick={() => setDialogExcluir(true)}
-                            className="flex items-center gap-2 font-bold rounded-lg border border-red-600 text-red-600 p-2 px-4 transition-all duration-300 cursor-pointer hover:text-white hover:bg-red-600"
-                        >
-                            <HiMiniTrash className="text-2xl" />
-                            <p>Excluir protocolo</p>
-                        </button>
-                    </div>
+                    {
+                        usuarioLogado?.tipoDeConta != "AGENTE_COMUNITARIO" && (
+                            <div className="flex justify-start">
+                                <button
+                                    type="button"
+                                    onClick={() => setDialogExcluir(true)}
+                                    className="flex items-center gap-2 font-bold rounded-lg border border-red-600 text-red-600 p-2 px-4 transition-all duration-300 cursor-pointer hover:text-white hover:bg-red-600"
+                                >
+                                    <HiMiniTrash className="text-2xl" />
+                                    <p>Excluir protocolo</p>
+                                </button>
+                            </div>
+                        )
+                    }
 
                     {protocoloAtual && (
                         <ListaPacientes

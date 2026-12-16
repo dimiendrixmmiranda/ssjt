@@ -14,7 +14,8 @@ export const TipoDeConta = {
   ADMIN: 'ADMIN',
   ENFERMEIRO: 'ENFERMEIRO',
   RECEPCAO: 'RECEPCAO',
-  ESTAGIARIO: 'ESTAGIARIO'
+  ESTAGIARIO: 'ESTAGIARIO',
+  AGENTE_COMUNITARIO: 'AGENTE_COMUNITARIO'
 } as const
 
 export type TipoDeConta = (typeof TipoDeConta)[keyof typeof TipoDeConta]

@@ -18,6 +18,7 @@ enum TipoDeConta {
   ENFERMEIRO
   RECEPCAO
   ESTAGIARIO
+  AGENTE_COMUNITARIO
 }
 
 enum TipoDeLocal {

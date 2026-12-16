@@ -26,6 +26,7 @@ import { Especialidade } from "@/generated/prisma/client";
 import { useProcedimentos } from "@/hooks/useProcedimentos";
 import { InputText } from "primereact/inputtext";
 import InputTexto from "@/components/inputs/InputTexto";
+import { useUsuarioLogadoContext } from "@/context/UsuarioLogadoContext";
 
 export default function Page() {
     type AgendamentoDaAgenda = (typeof agendamentoDePrestadores)[number]
@@ -35,6 +36,9 @@ export default function Page() {
     const { prestadores, carregandoPrestadores } = usePrestadores()
     const { agendamentoDePrestadores, buscarAgendamentoDePrestadores } = useAgendamentoDePrestadores()
     const { procedimentos } = useProcedimentos()
+    const { usuarioLogado, carregandoUsuario } = useUsuarioLogadoContext()
+
+    console.log(usuarioLogado)
 
     const locaisNoMunicipio = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio === 'DENTRO_DO_MUNICIPIO')
 
@@ -751,8 +755,6 @@ export default function Page() {
         }
     }
 
-    console.log(agendamentoAtual)
-
     return (
         <Template>
             <div className="text-verde-escuro flex flex-col gap-4 p-4">
@@ -974,7 +976,7 @@ export default function Page() {
                                                 <div className="ml-auto">
                                                     <button
                                                         type="button"
-                                                        disabled={!agendamentoPrestador}
+                                                        disabled={!agendamentoPrestador || usuarioLogado?.tipoDeConta == 'AGENTE_COMUNITARIO'}
                                                         className="rounded-lg border border-amber-600 text-amber-600 p-2 disabled:opacity-30 disabled:cursor-not-allowed"
                                                         onClick={() => abrirEdicaoAgendamento(agendamentoPrestador!)}
                                                     >
@@ -1080,7 +1082,7 @@ export default function Page() {
                                                     <div className="flex items-center gap-2 text-sm">
                                                         <button
                                                             type="button"
-                                                            disabled={!agendamento}
+                                                            disabled={!agendamento || usuarioLogado?.tipoDeConta == 'AGENTE_COMUNITARIO'}
                                                             className="rounded-lg border border-amber-600 text-amber-600 p-2 disabled:opacity-30 disabled:cursor-not-allowed"
                                                             onClick={() => abrirEdicaoAgendamento(agendamento!)}
                                                         >
@@ -1088,7 +1090,7 @@ export default function Page() {
                                                         </button>
                                                         <button
                                                             type="button"
-                                                            disabled={!agendamento}
+                                                            disabled={!agendamento || usuarioLogado?.tipoDeConta == 'AGENTE_COMUNITARIO'}
                                                             className="rounded-lg border border-red-600 text-red-600 p-2 disabled:opacity-30 disabled:cursor-not-allowed"
                                                             onClick={() => {
                                                                 if (agendamento) {
@@ -1147,7 +1149,7 @@ export default function Page() {
                             </ul>
                         </div>
                     </div>
-                    <div className="p-4 border border-verde-escuro rounded-lg flex flex-col gap-2 text-verde-escuro col-span-2">
+                    <div className={`p-4 border border-verde-escuro rounded-lg flex-col gap-2 text-verde-escuro col-span-2 ${usuarioLogado?.tipoDeConta == 'AGENTE_COMUNITARIO' ? 'hidden': 'flex'}`}>
                         <h3 className="font-bold text-xl">Adicionar Atendimento</h3>
                         <div className="grid grid-cols-2 gap-4">
                             <button
