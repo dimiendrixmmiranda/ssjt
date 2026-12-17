@@ -28,15 +28,18 @@ export type AggregateAgenteComunitario = {
 
 export type AgenteComunitarioAvgAggregateOutputType = {
   id: number | null
+  unidadeDeOrigemId: number | null
 }
 
 export type AgenteComunitarioSumAggregateOutputType = {
   id: number | null
+  unidadeDeOrigemId: number | null
 }
 
 export type AgenteComunitarioMinAggregateOutputType = {
   id: number | null
   nome: string | null
+  unidadeDeOrigemId: number | null
   criadoEm: Date | null
   atualizadoEm: Date | null
 }
@@ -44,6 +47,7 @@ export type AgenteComunitarioMinAggregateOutputType = {
 export type AgenteComunitarioMaxAggregateOutputType = {
   id: number | null
   nome: string | null
+  unidadeDeOrigemId: number | null
   criadoEm: Date | null
   atualizadoEm: Date | null
 }
@@ -51,6 +55,7 @@ export type AgenteComunitarioMaxAggregateOutputType = {
 export type AgenteComunitarioCountAggregateOutputType = {
   id: number
   nome: number
+  unidadeDeOrigemId: number
   criadoEm: number
   atualizadoEm: number
   _all: number
@@ -59,15 +64,18 @@ export type AgenteComunitarioCountAggregateOutputType = {
 
 export type AgenteComunitarioAvgAggregateInputType = {
   id?: true
+  unidadeDeOrigemId?: true
 }
 
 export type AgenteComunitarioSumAggregateInputType = {
   id?: true
+  unidadeDeOrigemId?: true
 }
 
 export type AgenteComunitarioMinAggregateInputType = {
   id?: true
   nome?: true
+  unidadeDeOrigemId?: true
   criadoEm?: true
   atualizadoEm?: true
 }
@@ -75,6 +83,7 @@ export type AgenteComunitarioMinAggregateInputType = {
 export type AgenteComunitarioMaxAggregateInputType = {
   id?: true
   nome?: true
+  unidadeDeOrigemId?: true
   criadoEm?: true
   atualizadoEm?: true
 }
@@ -82,6 +91,7 @@ export type AgenteComunitarioMaxAggregateInputType = {
 export type AgenteComunitarioCountAggregateInputType = {
   id?: true
   nome?: true
+  unidadeDeOrigemId?: true
   criadoEm?: true
   atualizadoEm?: true
   _all?: true
@@ -176,6 +186,7 @@ export type AgenteComunitarioGroupByArgs<ExtArgs extends runtime.Types.Extension
 export type AgenteComunitarioGroupByOutputType = {
   id: number
   nome: string
+  unidadeDeOrigemId: number | null
   criadoEm: Date
   atualizadoEm: Date
   _count: AgenteComunitarioCountAggregateOutputType | null
@@ -206,17 +217,21 @@ export type AgenteComunitarioWhereInput = {
   NOT?: Prisma.AgenteComunitarioWhereInput | Prisma.AgenteComunitarioWhereInput[]
   id?: Prisma.IntFilter<"AgenteComunitario"> | number
   nome?: Prisma.StringFilter<"AgenteComunitario"> | string
+  unidadeDeOrigemId?: Prisma.IntNullableFilter<"AgenteComunitario"> | number | null
   criadoEm?: Prisma.DateTimeFilter<"AgenteComunitario"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"AgenteComunitario"> | Date | string
   pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameListRelationFilter
+  unidadeDeOrigem?: Prisma.XOR<Prisma.LocalNullableScalarRelationFilter, Prisma.LocalWhereInput> | null
 }
 
 export type AgenteComunitarioOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  unidadeDeOrigemId?: Prisma.SortOrderInput | Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
   pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameOrderByRelationAggregateInput
+  unidadeDeOrigem?: Prisma.LocalOrderByWithRelationInput
 }
 
 export type AgenteComunitarioWhereUniqueInput = Prisma.AtLeast<{
@@ -225,14 +240,17 @@ export type AgenteComunitarioWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.AgenteComunitarioWhereInput[]
   NOT?: Prisma.AgenteComunitarioWhereInput | Prisma.AgenteComunitarioWhereInput[]
   nome?: Prisma.StringFilter<"AgenteComunitario"> | string
+  unidadeDeOrigemId?: Prisma.IntNullableFilter<"AgenteComunitario"> | number | null
   criadoEm?: Prisma.DateTimeFilter<"AgenteComunitario"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"AgenteComunitario"> | Date | string
   pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameListRelationFilter
+  unidadeDeOrigem?: Prisma.XOR<Prisma.LocalNullableScalarRelationFilter, Prisma.LocalWhereInput> | null
 }, "id">
 
 export type AgenteComunitarioOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  unidadeDeOrigemId?: Prisma.SortOrderInput | Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
   _count?: Prisma.AgenteComunitarioCountOrderByAggregateInput
@@ -248,6 +266,7 @@ export type AgenteComunitarioScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AgenteComunitarioScalarWhereWithAggregatesInput | Prisma.AgenteComunitarioScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"AgenteComunitario"> | number
   nome?: Prisma.StringWithAggregatesFilter<"AgenteComunitario"> | string
+  unidadeDeOrigemId?: Prisma.IntNullableWithAggregatesFilter<"AgenteComunitario"> | number | null
   criadoEm?: Prisma.DateTimeWithAggregatesFilter<"AgenteComunitario"> | Date | string
   atualizadoEm?: Prisma.DateTimeWithAggregatesFilter<"AgenteComunitario"> | Date | string
 }
@@ -257,11 +276,13 @@ export type AgenteComunitarioCreateInput = {
   criadoEm?: Date | string
   atualizadoEm?: Date | string
   pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameCreateNestedManyWithoutAgenteComunitarioInput
+  unidadeDeOrigem?: Prisma.LocalCreateNestedOneWithoutAgentesComunitariosInput
 }
 
 export type AgenteComunitarioUncheckedCreateInput = {
   id?: number
   nome: string
+  unidadeDeOrigemId?: number | null
   criadoEm?: Date | string
   atualizadoEm?: Date | string
   pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameUncheckedCreateNestedManyWithoutAgenteComunitarioInput
@@ -272,11 +293,13 @@ export type AgenteComunitarioUpdateInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameUpdateManyWithoutAgenteComunitarioNestedInput
+  unidadeDeOrigem?: Prisma.LocalUpdateOneWithoutAgentesComunitariosNestedInput
 }
 
 export type AgenteComunitarioUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  unidadeDeOrigemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameUncheckedUpdateManyWithoutAgenteComunitarioNestedInput
@@ -285,6 +308,7 @@ export type AgenteComunitarioUncheckedUpdateInput = {
 export type AgenteComunitarioCreateManyInput = {
   id?: number
   nome: string
+  unidadeDeOrigemId?: number | null
   criadoEm?: Date | string
   atualizadoEm?: Date | string
 }
@@ -298,8 +322,19 @@ export type AgenteComunitarioUpdateManyMutationInput = {
 export type AgenteComunitarioUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  unidadeDeOrigemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AgenteComunitarioListRelationFilter = {
+  every?: Prisma.AgenteComunitarioWhereInput
+  some?: Prisma.AgenteComunitarioWhereInput
+  none?: Prisma.AgenteComunitarioWhereInput
+}
+
+export type AgenteComunitarioOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type AgenteComunitarioNullableScalarRelationFilter = {
@@ -310,17 +345,20 @@ export type AgenteComunitarioNullableScalarRelationFilter = {
 export type AgenteComunitarioCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  unidadeDeOrigemId?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
 }
 
 export type AgenteComunitarioAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  unidadeDeOrigemId?: Prisma.SortOrder
 }
 
 export type AgenteComunitarioMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  unidadeDeOrigemId?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
 }
@@ -328,12 +366,56 @@ export type AgenteComunitarioMaxOrderByAggregateInput = {
 export type AgenteComunitarioMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  unidadeDeOrigemId?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
 }
 
 export type AgenteComunitarioSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  unidadeDeOrigemId?: Prisma.SortOrder
+}
+
+export type AgenteComunitarioCreateNestedManyWithoutUnidadeDeOrigemInput = {
+  create?: Prisma.XOR<Prisma.AgenteComunitarioCreateWithoutUnidadeDeOrigemInput, Prisma.AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput> | Prisma.AgenteComunitarioCreateWithoutUnidadeDeOrigemInput[] | Prisma.AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput[]
+  connectOrCreate?: Prisma.AgenteComunitarioCreateOrConnectWithoutUnidadeDeOrigemInput | Prisma.AgenteComunitarioCreateOrConnectWithoutUnidadeDeOrigemInput[]
+  createMany?: Prisma.AgenteComunitarioCreateManyUnidadeDeOrigemInputEnvelope
+  connect?: Prisma.AgenteComunitarioWhereUniqueInput | Prisma.AgenteComunitarioWhereUniqueInput[]
+}
+
+export type AgenteComunitarioUncheckedCreateNestedManyWithoutUnidadeDeOrigemInput = {
+  create?: Prisma.XOR<Prisma.AgenteComunitarioCreateWithoutUnidadeDeOrigemInput, Prisma.AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput> | Prisma.AgenteComunitarioCreateWithoutUnidadeDeOrigemInput[] | Prisma.AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput[]
+  connectOrCreate?: Prisma.AgenteComunitarioCreateOrConnectWithoutUnidadeDeOrigemInput | Prisma.AgenteComunitarioCreateOrConnectWithoutUnidadeDeOrigemInput[]
+  createMany?: Prisma.AgenteComunitarioCreateManyUnidadeDeOrigemInputEnvelope
+  connect?: Prisma.AgenteComunitarioWhereUniqueInput | Prisma.AgenteComunitarioWhereUniqueInput[]
+}
+
+export type AgenteComunitarioUpdateManyWithoutUnidadeDeOrigemNestedInput = {
+  create?: Prisma.XOR<Prisma.AgenteComunitarioCreateWithoutUnidadeDeOrigemInput, Prisma.AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput> | Prisma.AgenteComunitarioCreateWithoutUnidadeDeOrigemInput[] | Prisma.AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput[]
+  connectOrCreate?: Prisma.AgenteComunitarioCreateOrConnectWithoutUnidadeDeOrigemInput | Prisma.AgenteComunitarioCreateOrConnectWithoutUnidadeDeOrigemInput[]
+  upsert?: Prisma.AgenteComunitarioUpsertWithWhereUniqueWithoutUnidadeDeOrigemInput | Prisma.AgenteComunitarioUpsertWithWhereUniqueWithoutUnidadeDeOrigemInput[]
+  createMany?: Prisma.AgenteComunitarioCreateManyUnidadeDeOrigemInputEnvelope
+  set?: Prisma.AgenteComunitarioWhereUniqueInput | Prisma.AgenteComunitarioWhereUniqueInput[]
+  disconnect?: Prisma.AgenteComunitarioWhereUniqueInput | Prisma.AgenteComunitarioWhereUniqueInput[]
+  delete?: Prisma.AgenteComunitarioWhereUniqueInput | Prisma.AgenteComunitarioWhereUniqueInput[]
+  connect?: Prisma.AgenteComunitarioWhereUniqueInput | Prisma.AgenteComunitarioWhereUniqueInput[]
+  update?: Prisma.AgenteComunitarioUpdateWithWhereUniqueWithoutUnidadeDeOrigemInput | Prisma.AgenteComunitarioUpdateWithWhereUniqueWithoutUnidadeDeOrigemInput[]
+  updateMany?: Prisma.AgenteComunitarioUpdateManyWithWhereWithoutUnidadeDeOrigemInput | Prisma.AgenteComunitarioUpdateManyWithWhereWithoutUnidadeDeOrigemInput[]
+  deleteMany?: Prisma.AgenteComunitarioScalarWhereInput | Prisma.AgenteComunitarioScalarWhereInput[]
+}
+
+export type AgenteComunitarioUncheckedUpdateManyWithoutUnidadeDeOrigemNestedInput = {
+  create?: Prisma.XOR<Prisma.AgenteComunitarioCreateWithoutUnidadeDeOrigemInput, Prisma.AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput> | Prisma.AgenteComunitarioCreateWithoutUnidadeDeOrigemInput[] | Prisma.AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput[]
+  connectOrCreate?: Prisma.AgenteComunitarioCreateOrConnectWithoutUnidadeDeOrigemInput | Prisma.AgenteComunitarioCreateOrConnectWithoutUnidadeDeOrigemInput[]
+  upsert?: Prisma.AgenteComunitarioUpsertWithWhereUniqueWithoutUnidadeDeOrigemInput | Prisma.AgenteComunitarioUpsertWithWhereUniqueWithoutUnidadeDeOrigemInput[]
+  createMany?: Prisma.AgenteComunitarioCreateManyUnidadeDeOrigemInputEnvelope
+  set?: Prisma.AgenteComunitarioWhereUniqueInput | Prisma.AgenteComunitarioWhereUniqueInput[]
+  disconnect?: Prisma.AgenteComunitarioWhereUniqueInput | Prisma.AgenteComunitarioWhereUniqueInput[]
+  delete?: Prisma.AgenteComunitarioWhereUniqueInput | Prisma.AgenteComunitarioWhereUniqueInput[]
+  connect?: Prisma.AgenteComunitarioWhereUniqueInput | Prisma.AgenteComunitarioWhereUniqueInput[]
+  update?: Prisma.AgenteComunitarioUpdateWithWhereUniqueWithoutUnidadeDeOrigemInput | Prisma.AgenteComunitarioUpdateWithWhereUniqueWithoutUnidadeDeOrigemInput[]
+  updateMany?: Prisma.AgenteComunitarioUpdateManyWithWhereWithoutUnidadeDeOrigemInput | Prisma.AgenteComunitarioUpdateManyWithWhereWithoutUnidadeDeOrigemInput[]
+  deleteMany?: Prisma.AgenteComunitarioScalarWhereInput | Prisma.AgenteComunitarioScalarWhereInput[]
 }
 
 export type AgenteComunitarioCreateNestedOneWithoutPacientesDoProtocoloInput = {
@@ -352,15 +434,69 @@ export type AgenteComunitarioUpdateOneWithoutPacientesDoProtocoloNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AgenteComunitarioUpdateToOneWithWhereWithoutPacientesDoProtocoloInput, Prisma.AgenteComunitarioUpdateWithoutPacientesDoProtocoloInput>, Prisma.AgenteComunitarioUncheckedUpdateWithoutPacientesDoProtocoloInput>
 }
 
+export type AgenteComunitarioCreateWithoutUnidadeDeOrigemInput = {
+  nome: string
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+  pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameCreateNestedManyWithoutAgenteComunitarioInput
+}
+
+export type AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput = {
+  id?: number
+  nome: string
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+  pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameUncheckedCreateNestedManyWithoutAgenteComunitarioInput
+}
+
+export type AgenteComunitarioCreateOrConnectWithoutUnidadeDeOrigemInput = {
+  where: Prisma.AgenteComunitarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.AgenteComunitarioCreateWithoutUnidadeDeOrigemInput, Prisma.AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput>
+}
+
+export type AgenteComunitarioCreateManyUnidadeDeOrigemInputEnvelope = {
+  data: Prisma.AgenteComunitarioCreateManyUnidadeDeOrigemInput | Prisma.AgenteComunitarioCreateManyUnidadeDeOrigemInput[]
+  skipDuplicates?: boolean
+}
+
+export type AgenteComunitarioUpsertWithWhereUniqueWithoutUnidadeDeOrigemInput = {
+  where: Prisma.AgenteComunitarioWhereUniqueInput
+  update: Prisma.XOR<Prisma.AgenteComunitarioUpdateWithoutUnidadeDeOrigemInput, Prisma.AgenteComunitarioUncheckedUpdateWithoutUnidadeDeOrigemInput>
+  create: Prisma.XOR<Prisma.AgenteComunitarioCreateWithoutUnidadeDeOrigemInput, Prisma.AgenteComunitarioUncheckedCreateWithoutUnidadeDeOrigemInput>
+}
+
+export type AgenteComunitarioUpdateWithWhereUniqueWithoutUnidadeDeOrigemInput = {
+  where: Prisma.AgenteComunitarioWhereUniqueInput
+  data: Prisma.XOR<Prisma.AgenteComunitarioUpdateWithoutUnidadeDeOrigemInput, Prisma.AgenteComunitarioUncheckedUpdateWithoutUnidadeDeOrigemInput>
+}
+
+export type AgenteComunitarioUpdateManyWithWhereWithoutUnidadeDeOrigemInput = {
+  where: Prisma.AgenteComunitarioScalarWhereInput
+  data: Prisma.XOR<Prisma.AgenteComunitarioUpdateManyMutationInput, Prisma.AgenteComunitarioUncheckedUpdateManyWithoutUnidadeDeOrigemInput>
+}
+
+export type AgenteComunitarioScalarWhereInput = {
+  AND?: Prisma.AgenteComunitarioScalarWhereInput | Prisma.AgenteComunitarioScalarWhereInput[]
+  OR?: Prisma.AgenteComunitarioScalarWhereInput[]
+  NOT?: Prisma.AgenteComunitarioScalarWhereInput | Prisma.AgenteComunitarioScalarWhereInput[]
+  id?: Prisma.IntFilter<"AgenteComunitario"> | number
+  nome?: Prisma.StringFilter<"AgenteComunitario"> | string
+  unidadeDeOrigemId?: Prisma.IntNullableFilter<"AgenteComunitario"> | number | null
+  criadoEm?: Prisma.DateTimeFilter<"AgenteComunitario"> | Date | string
+  atualizadoEm?: Prisma.DateTimeFilter<"AgenteComunitario"> | Date | string
+}
+
 export type AgenteComunitarioCreateWithoutPacientesDoProtocoloInput = {
   nome: string
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  unidadeDeOrigem?: Prisma.LocalCreateNestedOneWithoutAgentesComunitariosInput
 }
 
 export type AgenteComunitarioUncheckedCreateWithoutPacientesDoProtocoloInput = {
   id?: number
   nome: string
+  unidadeDeOrigemId?: number | null
   criadoEm?: Date | string
   atualizadoEm?: Date | string
 }
@@ -385,9 +521,40 @@ export type AgenteComunitarioUpdateWithoutPacientesDoProtocoloInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  unidadeDeOrigem?: Prisma.LocalUpdateOneWithoutAgentesComunitariosNestedInput
 }
 
 export type AgenteComunitarioUncheckedUpdateWithoutPacientesDoProtocoloInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  unidadeDeOrigemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AgenteComunitarioCreateManyUnidadeDeOrigemInput = {
+  id?: number
+  nome: string
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+}
+
+export type AgenteComunitarioUpdateWithoutUnidadeDeOrigemInput = {
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameUpdateManyWithoutAgenteComunitarioNestedInput
+}
+
+export type AgenteComunitarioUncheckedUpdateWithoutUnidadeDeOrigemInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pacientesDoProtocolo?: Prisma.PacienteDoProtocoloDeExameUncheckedUpdateManyWithoutAgenteComunitarioNestedInput
+}
+
+export type AgenteComunitarioUncheckedUpdateManyWithoutUnidadeDeOrigemInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -428,49 +595,63 @@ export type AgenteComunitarioCountOutputTypeCountPacientesDoProtocoloArgs<ExtArg
 export type AgenteComunitarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nome?: boolean
+  unidadeDeOrigemId?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
   pacientesDoProtocolo?: boolean | Prisma.AgenteComunitario$pacientesDoProtocoloArgs<ExtArgs>
+  unidadeDeOrigem?: boolean | Prisma.AgenteComunitario$unidadeDeOrigemArgs<ExtArgs>
   _count?: boolean | Prisma.AgenteComunitarioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["agenteComunitario"]>
 
 export type AgenteComunitarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nome?: boolean
+  unidadeDeOrigemId?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  unidadeDeOrigem?: boolean | Prisma.AgenteComunitario$unidadeDeOrigemArgs<ExtArgs>
 }, ExtArgs["result"]["agenteComunitario"]>
 
 export type AgenteComunitarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nome?: boolean
+  unidadeDeOrigemId?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  unidadeDeOrigem?: boolean | Prisma.AgenteComunitario$unidadeDeOrigemArgs<ExtArgs>
 }, ExtArgs["result"]["agenteComunitario"]>
 
 export type AgenteComunitarioSelectScalar = {
   id?: boolean
   nome?: boolean
+  unidadeDeOrigemId?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
 }
 
-export type AgenteComunitarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["agenteComunitario"]>
+export type AgenteComunitarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "unidadeDeOrigemId" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["agenteComunitario"]>
 export type AgenteComunitarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pacientesDoProtocolo?: boolean | Prisma.AgenteComunitario$pacientesDoProtocoloArgs<ExtArgs>
+  unidadeDeOrigem?: boolean | Prisma.AgenteComunitario$unidadeDeOrigemArgs<ExtArgs>
   _count?: boolean | Prisma.AgenteComunitarioCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type AgenteComunitarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type AgenteComunitarioIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type AgenteComunitarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  unidadeDeOrigem?: boolean | Prisma.AgenteComunitario$unidadeDeOrigemArgs<ExtArgs>
+}
+export type AgenteComunitarioIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  unidadeDeOrigem?: boolean | Prisma.AgenteComunitario$unidadeDeOrigemArgs<ExtArgs>
+}
 
 export type $AgenteComunitarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AgenteComunitario"
   objects: {
     pacientesDoProtocolo: Prisma.$PacienteDoProtocoloDeExamePayload<ExtArgs>[]
+    unidadeDeOrigem: Prisma.$LocalPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     nome: string
+    unidadeDeOrigemId: number | null
     criadoEm: Date
     atualizadoEm: Date
   }, ExtArgs["result"]["agenteComunitario"]>
@@ -868,6 +1049,7 @@ readonly fields: AgenteComunitarioFieldRefs;
 export interface Prisma__AgenteComunitarioClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   pacientesDoProtocolo<T extends Prisma.AgenteComunitario$pacientesDoProtocoloArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AgenteComunitario$pacientesDoProtocoloArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PacienteDoProtocoloDeExamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  unidadeDeOrigem<T extends Prisma.AgenteComunitario$unidadeDeOrigemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AgenteComunitario$unidadeDeOrigemArgs<ExtArgs>>): Prisma.Prisma__LocalClient<runtime.Types.Result.GetResult<Prisma.$LocalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -899,6 +1081,7 @@ export interface Prisma__AgenteComunitarioClient<T, Null = never, ExtArgs extend
 export interface AgenteComunitarioFieldRefs {
   readonly id: Prisma.FieldRef<"AgenteComunitario", 'Int'>
   readonly nome: Prisma.FieldRef<"AgenteComunitario", 'String'>
+  readonly unidadeDeOrigemId: Prisma.FieldRef<"AgenteComunitario", 'Int'>
   readonly criadoEm: Prisma.FieldRef<"AgenteComunitario", 'DateTime'>
   readonly atualizadoEm: Prisma.FieldRef<"AgenteComunitario", 'DateTime'>
 }
@@ -1155,6 +1338,10 @@ export type AgenteComunitarioCreateManyAndReturnArgs<ExtArgs extends runtime.Typ
    */
   data: Prisma.AgenteComunitarioCreateManyInput | Prisma.AgenteComunitarioCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AgenteComunitarioIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1225,6 +1412,10 @@ export type AgenteComunitarioUpdateManyAndReturnArgs<ExtArgs extends runtime.Typ
    * Limit how many AgenteComunitarios to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AgenteComunitarioIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1315,6 +1506,25 @@ export type AgenteComunitario$pacientesDoProtocoloArgs<ExtArgs extends runtime.T
   take?: number
   skip?: number
   distinct?: Prisma.PacienteDoProtocoloDeExameScalarFieldEnum | Prisma.PacienteDoProtocoloDeExameScalarFieldEnum[]
+}
+
+/**
+ * AgenteComunitario.unidadeDeOrigem
+ */
+export type AgenteComunitario$unidadeDeOrigemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Local
+   */
+  select?: Prisma.LocalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Local
+   */
+  omit?: Prisma.LocalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LocalInclude<ExtArgs> | null
+  where?: Prisma.LocalWhereInput
 }
 
 /**

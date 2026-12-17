@@ -1,7 +1,7 @@
 
 'use client'
 
-import { FaList, FaRegBuilding } from "react-icons/fa"
+import { FaEdit, FaList, FaRegBuilding } from "react-icons/fa"
 import Template from "../Template"
 import { FormEvent, useState } from "react"
 import { HiOutlinePencilAlt, HiSaveAs } from "react-icons/hi"
@@ -9,9 +9,19 @@ import InputTexto from "@/components/inputs/InputTexto"
 import { AiOutlineClear } from "react-icons/ai"
 import { useAgentesComunitarios } from "@/hooks/useAgentesComunitarios"
 import DialogPersonalizado from "@/components/dialog/DialogPersonalizado"
+import { Dialog } from "primereact/dialog"
+import { AgenteComunitario } from "@/generated/prisma/client"
+import { opcoesDeLocais } from "@/constants/dados"
+import { useLocais } from "@/hooks/useListaDeLocais"
+import { MdOutlineLocationCity } from "react-icons/md"
+import InputSelect from "@/components/inputs/InputSelect"
 
 export default function Page() {
+    const { locais } = useLocais()
+
     const [nome, setNome] = useState("")
+    const [visibleDialogAlterarAgente, setVisibleDialogAlterarAgente] = useState(false)
+    const [agenteAtual, setAgenteAtual] = useState<AgenteComunitario | null>(null)
 
     const {
         agentes,
@@ -26,6 +36,12 @@ export default function Page() {
 
     const [tituloResultado, setTituloResultado] = useState("")
     const [mensagemResultado, setMensagemResultado] = useState("")
+
+    const [inputAlterarNome, setInputAlterarNome] = useState("")
+
+    const locaisMunicipais = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio == 'DENTRO_DO_MUNICIPIO')
+    const opcoesDeLocaisNoMunicipio = opcoesDeLocais(locaisMunicipais)
+    const [unidadeDeOrigem, setUnidadeDeOrigem] = useState<number | null>(null)
 
     // Limpar formulário
     function limparFormulario() {
@@ -94,6 +110,54 @@ export default function Page() {
             setDialogResultado(true)
         }
     }
+
+
+    async function alterarAgente() {
+        if (!agenteAtual) return
+
+        try {
+            setCarregando(true)
+
+            const resposta = await fetch(
+                `/api/criar-agente-comunitario/${agenteAtual.id}`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        nome: inputAlterarNome.trim(),
+                        unidadeDeOrigemId: unidadeDeOrigem
+                    })
+                }
+            )
+
+            const resultado = await resposta.json()
+
+            if (!resposta.ok) {
+                throw new Error(resultado.erro)
+            }
+
+            await buscarAgentes()
+
+            setVisibleDialogAlterarAgente(false)
+
+            setTituloResultado("Alteração realizada!")
+            setMensagemResultado(resultado.mensagem)
+
+        } catch (erro) {
+            setTituloResultado("Erro ao alterar agente")
+            setMensagemResultado(
+                erro instanceof Error
+                    ? erro.message
+                    : "Ocorreu um erro inesperado."
+            )
+        } finally {
+            setCarregando(false)
+            setDialogResultado(true)
+        }
+    }
+
 
     return (
         <Template>
@@ -168,9 +232,15 @@ export default function Page() {
                         <div className="w-full min-w-0 max-w-full overflow-x-auto">
                             <table className="w-full table-fixed border-collapse text-left">
                                 <thead>
-                                    <tr className="border-b-2 border-verde-escuro">
+                                    <tr className="border-b-2 border-verde-escuro grid grid-cols-[1fr_1fr_50px]">
                                         <th className="p-2">
                                             Nome do Agente
+                                        </th>
+                                        <th className="p-2">
+                                            Unidade de Origem
+                                        </th>
+                                        <th className="p-2">
+                                            Ações
                                         </th>
                                     </tr>
                                 </thead>
@@ -189,16 +259,32 @@ export default function Page() {
                                             </td>
                                         </tr>
                                     ) : (
-                                        agentes.map((agente) => (
-                                            <tr
-                                                key={agente.id}
-                                                className="border-b border-gray-300 hover:bg-gray-100 transition-colors"
-                                            >
-                                                <td className="p-2">
-                                                    {agente.nome}
-                                                </td>
-                                            </tr>
-                                        ))
+                                        agentes.map((agente) => {
+                                            const local = locais.find(local => local.id == agente.unidadeDeOrigemId)
+                                            return (
+                                                <tr
+                                                    key={agente.id}
+                                                    className="border-b border-gray-300 hover:bg-gray-100 transition-colors grid grid-cols-[1fr_1fr_50px]"
+                                                >
+                                                    <td className="p-2">
+                                                        {agente.nome}
+                                                    </td>
+                                                    <td className="p-2">
+                                                        {local?.nome || 'Não Informado'}
+                                                    </td>
+                                                    <td className="p-2">
+                                                        <button onClick={() => {
+                                                            setAgenteAtual(agente)
+                                                            setInputAlterarNome(agente.nome)
+                                                            setUnidadeDeOrigem(agente.unidadeDeOrigemId)
+                                                            setVisibleDialogAlterarAgente(true)
+                                                        }}>
+                                                            <FaEdit />
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            )
+                                        })
                                     )}
                                 </tbody>
                             </table>
@@ -230,6 +316,56 @@ export default function Page() {
                 aoCancelar={() => setDialogResultado(false)}
             />
 
+            {/* Dialog de alterar agente */}
+            <Dialog header={`Alterar infromações do agente ${agenteAtual?.nome.split(' ')[0]}`} visible={visibleDialogAlterarAgente} className="w-full max-w-[1000px]" onHide={() => { if (!visibleDialogAlterarAgente) return; setVisibleDialogAlterarAgente(false); }}>
+                <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-4">
+                        <InputTexto
+                            icone={<HiOutlinePencilAlt />}
+                            id="alterarNome"
+                            label="Alterar Nome do Agente"
+                            nome="alterarNome"
+                            placeholder="Alterar nome do agente..."
+                            setValor={setInputAlterarNome}
+                            valor={inputAlterarNome}
+                        />
+
+                        <InputSelect
+                            icone={<MdOutlineLocationCity />}
+                            id="unidadeDeOrigem"
+                            label="Selecione a unidade de origem do agente"
+                            nome="unidadeDeOrigem"
+                            setValor={(valor) => {
+                                setUnidadeDeOrigem(valor === "" ? null : Number(valor));
+                            }}
+                            valor={unidadeDeOrigem === null ? "" : String(unidadeDeOrigem)}
+                            opcoes={opcoesDeLocaisNoMunicipio}
+                        />
+                    </div>
+
+                    <div className="flex items-center gap-3 ml-auto">
+                        <button
+                            type="button"
+                            onClick={limparFormulario}
+                            disabled={carregando}
+                            className="flex items-center gap-2 font-bold rounded-lg border border-red-600 text-red-600 p-2 px-4 transition-all duration-300 cursor-pointer hover:text-white hover:bg-red-600 disabled:opacity-50"
+                        >
+                            <AiOutlineClear className="text-2xl" />
+                            <p>Limpar</p>
+                        </button>
+
+                        <button
+                            type="submit"
+                            disabled={carregando}
+                            onClick={alterarAgente}
+                            className="flex items-center gap-2 font-bold rounded-lg border border-verde p-2 px-4 transition-all duration-300 cursor-pointer hover:text-white hover:bg-verde disabled:opacity-50"
+                        >
+                            <HiSaveAs className="text-2xl" />
+                            <p>Salvar</p>
+                        </button>
+                    </div>
+                </div>
+            </Dialog>
         </Template>
     )
 }

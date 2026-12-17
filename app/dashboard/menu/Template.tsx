@@ -15,7 +15,7 @@ import { LuUserCog } from "react-icons/lu"
 import { RiServiceLine } from "react-icons/ri"
 import { SiModelcontextprotocol } from "react-icons/si"
 import { TbNotebook } from "react-icons/tb"
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { UsuarioLogado } from "@/interface/UsuarioLogado"
 import { Dialog } from 'primereact/dialog';
 import InputTexto from "@/components/inputs/InputTexto"
@@ -48,6 +48,17 @@ export default function Template({ children }: TemplateProps) {
     const [menuConfiguracaoAtivo, setMenuConfiguracaoAtivo] = useState<'MEU_PERFIL' | 'PREFERENCIAS' | 'SEGURANCA' | 'SOBRE'>('MEU_PERFIL')
     const [dialogSairDoSistema, setDialogSairDoSistema] = useState(false)
 
+    const inputFotoRef = useRef<HTMLInputElement>(null)
+    const [imagemPerfil, setImagemPerfil] = useState<string | null>(null)
+    const [enviandoFoto, setEnviandoFoto] = useState(false)
+
+    const [salvandoPerfil, setSalvandoPerfil] = useState(false)
+    const [salvandoSenha, setSalvandoSenha] = useState(false)
+
+    const [dialogResultado, setDialogResultado] = useState(false)
+    const [tituloResultado, setTituloResultado] = useState("")
+    const [mensagemResultado, setMensagemResultado] = useState("")
+
     useEffect(() => {
         let ativo = true
 
@@ -69,7 +80,20 @@ export default function Template({ children }: TemplateProps) {
 
                 if (ativo) {
                     setUsuarioLogado(dados.usuario)
+                    setImagemPerfil(dados.usuario.imagem ?? null)
+
+                    setNome(dados.usuario.nome ?? "")
+                    setEmail(dados.usuario.email ?? "")
+
+                    setDataDeNascimento(
+                        dados.usuario.dataDeNascimento
+                            ? new Date(dados.usuario.dataDeNascimento)
+                                .toISOString()
+                                .slice(0, 10)
+                            : ""
+                    )
                 }
+
             } catch (erro) {
                 console.error("Erro ao buscar usuário logado:", erro)
                 router.replace("/")
@@ -93,6 +117,124 @@ export default function Template({ children }: TemplateProps) {
         await signOut({
             redirectTo: "/",
         })
+    }
+
+    async function handleAtualizarPerfil() {
+        try {
+            setSalvandoPerfil(true)
+
+            const resposta = await fetch("/api/usuario-logado", {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    nome,
+                    dataDeNascimento
+                })
+            })
+
+            const dados = await resposta.json()
+
+            if (!resposta.ok) {
+                throw new Error(dados.mensagem || "Não foi possível atualizar o perfil.")
+            }
+
+            setUsuarioLogado(prev =>
+                prev
+                    ? {
+                        ...prev,
+                        nome: dados.usuario.nome,
+                        dataDeNascimento: dados.usuario.dataDeNascimento
+                    }
+                    : prev
+            )
+
+            setDialogResultado(true)
+            setTituloResultado("Atualização Salva")
+            setMensagemResultado("Seus dados pessoais foram atualizados com sucesso!")
+
+            // Limpa os campos de senha
+            setSenhaAtual("")
+            setNovaSenha("")
+            setConfirmacaoNovaSenha("")
+
+            setVisibleDialogConfiguracoes(false)
+
+        } catch (erro) {
+            setDialogResultado(true)
+            setTituloResultado("Erro na Atualização")
+            setMensagemResultado(
+                erro instanceof Error
+                    ? erro.message
+                    : "Não foi possível atualizar seus dados."
+            )
+        } finally {
+            setSalvandoPerfil(false)
+        }
+    }
+
+    async function handleSelecionarFoto(event: React.ChangeEvent<HTMLInputElement>) {
+        const arquivo = event.target.files?.[0]
+
+        if (!arquivo) return
+
+        if (!["image/jpeg", "image/png", "image/webp"].includes(arquivo.type)) {
+            alert("Selecione uma imagem JPG, PNG ou WEBP.")
+            event.target.value = ""
+            return
+        }
+
+        if (arquivo.size > 3 * 1024 * 1024) {
+            alert("A imagem deve ter no máximo 3 MB.")
+            event.target.value = ""
+            return
+        }
+
+        const formData = new FormData()
+        formData.append("foto", arquivo)
+
+        try {
+            setEnviandoFoto(true)
+
+            const resposta = await fetch("/api/criar-usuario/foto-perfil", {
+                method: "POST",
+                body: formData
+            })
+
+            const textoResposta = await resposta.text()
+
+            let dados: { mensagem?: string; imagem?: string | null } = {}
+
+            try {
+                dados = textoResposta ? JSON.parse(textoResposta) : {}
+            } catch {
+                console.error("Resposta inválida da API:", textoResposta)
+                throw new Error("O servidor retornou uma resposta inválida.")
+            }
+
+            if (!resposta.ok) {
+                throw new Error(dados.mensagem || `Erro ao atualizar foto. Status: ${resposta.status}`)
+            }
+
+            if (!dados.imagem) {
+                throw new Error("A API não retornou a URL da imagem.")
+            }
+
+            setImagemPerfil(dados.imagem)
+            setUsuarioLogado(prev => prev ? { ...prev, imagem: dados.imagem! } : prev)
+
+            setDialogResultado(true)
+            setTituloResultado("Atualização Salva")
+            setMensagemResultado("Imagem atualizada com sucesso!")
+
+        } catch (erro) {
+            console.error("Erro ao enviar foto:", erro)
+            alert(erro instanceof Error ? erro.message : "Não foi possível atualizar a foto.")
+        } finally {
+            setEnviandoFoto(false)
+            event.target.value = ""
+        }
     }
 
     if (carregandoUsuario) {
@@ -212,7 +354,17 @@ export default function Template({ children }: TemplateProps) {
                     </ul>
                     <div className="bg-verde-escuro p-4 rounded-lg flex flex-col gap-3 items-center mt-auto">
                         <div className="grid grid-cols-[64px_auto_auto]">
-                            <div className="w-16 h-16 rounded-full bg-zinc-300 my-auto"></div>
+                            <div className="w-16 h-16 rounded-full bg-zinc-300 my-auto overflow-hidden flex items-center justify-center">
+                                {imagemPerfil ? (
+                                    <img
+                                        src={imagemPerfil}
+                                        alt="Foto de perfil"
+                                        className="w-full h-full object-cover"
+                                    />
+                                ) : (
+                                    <FaUser className="text-3xl text-zinc-500" />
+                                )}
+                            </div>
                             <div className="h-full w-[2px] bg-white mx-3" />
                             <div className="flex flex-col text-white h-full">
                                 <h4 className="font-bold text-xl line-clamp-1">{usuarioLogado.nome}</h4>
@@ -284,10 +436,41 @@ export default function Template({ children }: TemplateProps) {
                         <div className="bg-verde/20 p-4 rounded-lg text-verde-escuro flex flex-col gap-3">
                             <h4 className="font-bold text-2xl">Informações do Usuário</h4>
                             <div className="items-center w-full h-full gap-3 grid grid-cols-[96px_auto_170px_auto_auto_auto]">
-                                <div className="relative">
-                                    <div className="rounded-full w-24 h-24 bg-zinc-300"></div>
-                                    <button className="absolute bottom-0 right-0 p-2 bg-verde-escuro text-white rounded-full">
-                                        <IoCameraReverse />
+                                <div className="relative w-24 h-24">
+                                    <div className="w-24 h-24 rounded-full bg-zinc-300 overflow-hidden flex items-center justify-center border-2 border-verde-escuro">
+
+                                        {imagemPerfil ? (
+                                            <img
+                                                src={imagemPerfil}
+                                                alt="Foto de perfil"
+                                                className="w-full h-full object-cover"
+                                            />
+                                        ) : (
+                                            <FaUser className="text-4xl text-zinc-500" />
+                                        )}
+
+                                    </div>
+
+                                    <input
+                                        ref={inputFotoRef}
+                                        type="file"
+                                        accept="image/jpeg,image/png,image/webp"
+                                        className="hidden"
+                                        onChange={handleSelecionarFoto}
+                                    />
+
+                                    <button
+                                        type="button"
+                                        disabled={enviandoFoto}
+                                        onClick={() => inputFotoRef.current?.click()}
+                                        className="absolute bottom-0 right-0 p-2 bg-verde-escuro text-white rounded-full hover:bg-verde transition-colors disabled:opacity-50"
+                                        title="Alterar foto de perfil"
+                                    >
+                                        {enviandoFoto ? (
+                                            <i className="pi pi-spin pi-spinner" />
+                                        ) : (
+                                            <IoCameraReverse />
+                                        )}
                                     </button>
                                 </div>
                                 <div className="w-[2px] h-24 bg-verde-escuro" />
@@ -391,10 +574,22 @@ export default function Template({ children }: TemplateProps) {
                                         valor={confirmacaoNovaSenha}
                                     />
                                 </div>
-                                <button className="flex items-center gap-1 mt-auto bg-verde-escuro text-white p-2 px-4 rounded-lg">
-                                    <MdOutlineSaveAs />
-                                    <p>Salvar</p>
-                                </button>
+                                <div className="flex justify-end mt-auto">
+                                    <button
+                                        type="button"
+                                        disabled={salvandoPerfil}
+                                        onClick={handleAtualizarPerfil}
+                                        className="flex items-center gap-2 bg-verde-escuro text-white p-2 px-4 rounded-lg hover:bg-verde transition-colors disabled:opacity-50 mt-auto"
+                                    >
+                                        {salvandoPerfil ? (
+                                            <i className="pi pi-spin pi-spinner" />
+                                        ) : (
+                                            <MdOutlineSaveAs />
+                                        )}
+
+                                        <p>Salvar</p>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -408,6 +603,16 @@ export default function Template({ children }: TemplateProps) {
                 textoConfirmar="Entendi"
                 aoConfirmar={() => handleSair()}
                 aoCancelar={() => setDialogSairDoSistema(false)}
+            />
+
+            <DialogPersonalizado
+                visivel={dialogResultado}
+                titulo={tituloResultado}
+                mensagem={mensagemResultado}
+                textoConfirmar="Fechar"
+                mostrarCancelar={false}
+                aoConfirmar={() => setDialogResultado(false)}
+                aoCancelar={() => setDialogResultado(false)}
             />
         </section>
     )

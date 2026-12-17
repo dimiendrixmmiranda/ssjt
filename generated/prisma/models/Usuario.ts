@@ -39,6 +39,7 @@ export type UsuarioMinAggregateOutputType = {
   nome: string | null
   email: string | null
   imagem: string | null
+  imagemPublicId: string | null
   dataDeNascimento: Date | null
   ativo: boolean | null
   senhaHash: string | null
@@ -53,6 +54,7 @@ export type UsuarioMaxAggregateOutputType = {
   nome: string | null
   email: string | null
   imagem: string | null
+  imagemPublicId: string | null
   dataDeNascimento: Date | null
   ativo: boolean | null
   senhaHash: string | null
@@ -67,6 +69,7 @@ export type UsuarioCountAggregateOutputType = {
   nome: number
   email: number
   imagem: number
+  imagemPublicId: number
   dataDeNascimento: number
   ativo: number
   senhaHash: number
@@ -91,6 +94,7 @@ export type UsuarioMinAggregateInputType = {
   nome?: true
   email?: true
   imagem?: true
+  imagemPublicId?: true
   dataDeNascimento?: true
   ativo?: true
   senhaHash?: true
@@ -105,6 +109,7 @@ export type UsuarioMaxAggregateInputType = {
   nome?: true
   email?: true
   imagem?: true
+  imagemPublicId?: true
   dataDeNascimento?: true
   ativo?: true
   senhaHash?: true
@@ -119,6 +124,7 @@ export type UsuarioCountAggregateInputType = {
   nome?: true
   email?: true
   imagem?: true
+  imagemPublicId?: true
   dataDeNascimento?: true
   ativo?: true
   senhaHash?: true
@@ -220,6 +226,7 @@ export type UsuarioGroupByOutputType = {
   nome: string
   email: string
   imagem: string | null
+  imagemPublicId: string | null
   dataDeNascimento: Date | null
   ativo: boolean
   senhaHash: string
@@ -257,6 +264,7 @@ export type UsuarioWhereInput = {
   nome?: Prisma.StringFilter<"Usuario"> | string
   email?: Prisma.StringFilter<"Usuario"> | string
   imagem?: Prisma.StringNullableFilter<"Usuario"> | string | null
+  imagemPublicId?: Prisma.StringNullableFilter<"Usuario"> | string | null
   dataDeNascimento?: Prisma.DateTimeNullableFilter<"Usuario"> | Date | string | null
   ativo?: Prisma.BoolFilter<"Usuario"> | boolean
   senhaHash?: Prisma.StringFilter<"Usuario"> | string
@@ -275,6 +283,7 @@ export type UsuarioOrderByWithRelationInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   imagem?: Prisma.SortOrderInput | Prisma.SortOrder
+  imagemPublicId?: Prisma.SortOrderInput | Prisma.SortOrder
   dataDeNascimento?: Prisma.SortOrderInput | Prisma.SortOrder
   ativo?: Prisma.SortOrder
   senhaHash?: Prisma.SortOrder
@@ -296,6 +305,7 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UsuarioWhereInput | Prisma.UsuarioWhereInput[]
   nome?: Prisma.StringFilter<"Usuario"> | string
   imagem?: Prisma.StringNullableFilter<"Usuario"> | string | null
+  imagemPublicId?: Prisma.StringNullableFilter<"Usuario"> | string | null
   dataDeNascimento?: Prisma.DateTimeNullableFilter<"Usuario"> | Date | string | null
   ativo?: Prisma.BoolFilter<"Usuario"> | boolean
   senhaHash?: Prisma.StringFilter<"Usuario"> | string
@@ -314,6 +324,7 @@ export type UsuarioOrderByWithAggregationInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   imagem?: Prisma.SortOrderInput | Prisma.SortOrder
+  imagemPublicId?: Prisma.SortOrderInput | Prisma.SortOrder
   dataDeNascimento?: Prisma.SortOrderInput | Prisma.SortOrder
   ativo?: Prisma.SortOrder
   senhaHash?: Prisma.SortOrder
@@ -336,6 +347,7 @@ export type UsuarioScalarWhereWithAggregatesInput = {
   nome?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   email?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   imagem?: Prisma.StringNullableWithAggregatesFilter<"Usuario"> | string | null
+  imagemPublicId?: Prisma.StringNullableWithAggregatesFilter<"Usuario"> | string | null
   dataDeNascimento?: Prisma.DateTimeNullableWithAggregatesFilter<"Usuario"> | Date | string | null
   ativo?: Prisma.BoolWithAggregatesFilter<"Usuario"> | boolean
   senhaHash?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
@@ -350,6 +362,7 @@ export type UsuarioCreateInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -367,6 +380,7 @@ export type UsuarioUncheckedCreateInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -384,6 +398,7 @@ export type UsuarioUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -401,6 +416,7 @@ export type UsuarioUncheckedUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -418,6 +434,7 @@ export type UsuarioCreateManyInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -432,6 +449,7 @@ export type UsuarioUpdateManyMutationInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -445,6 +463,7 @@ export type UsuarioUncheckedUpdateManyInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -459,6 +478,7 @@ export type UsuarioCountOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   imagem?: Prisma.SortOrder
+  imagemPublicId?: Prisma.SortOrder
   dataDeNascimento?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
   senhaHash?: Prisma.SortOrder
@@ -477,6 +497,7 @@ export type UsuarioMaxOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   imagem?: Prisma.SortOrder
+  imagemPublicId?: Prisma.SortOrder
   dataDeNascimento?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
   senhaHash?: Prisma.SortOrder
@@ -491,6 +512,7 @@ export type UsuarioMinOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   imagem?: Prisma.SortOrder
+  imagemPublicId?: Prisma.SortOrder
   dataDeNascimento?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
   senhaHash?: Prisma.SortOrder
@@ -649,6 +671,7 @@ export type UsuarioCreateWithoutLocalInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -665,6 +688,7 @@ export type UsuarioUncheckedCreateWithoutLocalInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -710,6 +734,7 @@ export type UsuarioScalarWhereInput = {
   nome?: Prisma.StringFilter<"Usuario"> | string
   email?: Prisma.StringFilter<"Usuario"> | string
   imagem?: Prisma.StringNullableFilter<"Usuario"> | string | null
+  imagemPublicId?: Prisma.StringNullableFilter<"Usuario"> | string | null
   dataDeNascimento?: Prisma.DateTimeNullableFilter<"Usuario"> | Date | string | null
   ativo?: Prisma.BoolFilter<"Usuario"> | boolean
   senhaHash?: Prisma.StringFilter<"Usuario"> | string
@@ -724,6 +749,7 @@ export type UsuarioCreateWithoutAgendamentosCriadosInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -740,6 +766,7 @@ export type UsuarioUncheckedCreateWithoutAgendamentosCriadosInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -772,6 +799,7 @@ export type UsuarioUpdateWithoutAgendamentosCriadosInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -788,6 +816,7 @@ export type UsuarioUncheckedUpdateWithoutAgendamentosCriadosInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -804,6 +833,7 @@ export type UsuarioCreateWithoutLiberacoesDeRaioXInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -820,6 +850,7 @@ export type UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -841,6 +872,7 @@ export type UsuarioCreateWithoutLiberacoesDeRaioXInativadasInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -857,6 +889,7 @@ export type UsuarioUncheckedCreateWithoutLiberacoesDeRaioXInativadasInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -889,6 +922,7 @@ export type UsuarioUpdateWithoutLiberacoesDeRaioXInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -905,6 +939,7 @@ export type UsuarioUncheckedUpdateWithoutLiberacoesDeRaioXInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -932,6 +967,7 @@ export type UsuarioUpdateWithoutLiberacoesDeRaioXInativadasInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -948,6 +984,7 @@ export type UsuarioUncheckedUpdateWithoutLiberacoesDeRaioXInativadasInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -964,6 +1001,7 @@ export type UsuarioCreateManyLocalInput = {
   nome: string
   email: string
   imagem?: string | null
+  imagemPublicId?: string | null
   dataDeNascimento?: Date | string | null
   ativo?: boolean
   senhaHash: string
@@ -977,6 +1015,7 @@ export type UsuarioUpdateWithoutLocalInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -993,6 +1032,7 @@ export type UsuarioUncheckedUpdateWithoutLocalInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1009,6 +1049,7 @@ export type UsuarioUncheckedUpdateManyWithoutLocalInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   imagem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagemPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataDeNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1071,6 +1112,7 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   nome?: boolean
   email?: boolean
   imagem?: boolean
+  imagemPublicId?: boolean
   dataDeNascimento?: boolean
   ativo?: boolean
   senhaHash?: boolean
@@ -1090,6 +1132,7 @@ export type UsuarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   nome?: boolean
   email?: boolean
   imagem?: boolean
+  imagemPublicId?: boolean
   dataDeNascimento?: boolean
   ativo?: boolean
   senhaHash?: boolean
@@ -1105,6 +1148,7 @@ export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   nome?: boolean
   email?: boolean
   imagem?: boolean
+  imagemPublicId?: boolean
   dataDeNascimento?: boolean
   ativo?: boolean
   senhaHash?: boolean
@@ -1120,6 +1164,7 @@ export type UsuarioSelectScalar = {
   nome?: boolean
   email?: boolean
   imagem?: boolean
+  imagemPublicId?: boolean
   dataDeNascimento?: boolean
   ativo?: boolean
   senhaHash?: boolean
@@ -1129,7 +1174,7 @@ export type UsuarioSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "email" | "imagem" | "dataDeNascimento" | "ativo" | "senhaHash" | "tipoDeConta" | "localId" | "createdAt" | "updatedAt", ExtArgs["result"]["usuario"]>
+export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "email" | "imagem" | "imagemPublicId" | "dataDeNascimento" | "ativo" | "senhaHash" | "tipoDeConta" | "localId" | "createdAt" | "updatedAt", ExtArgs["result"]["usuario"]>
 export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   local?: boolean | Prisma.Usuario$localArgs<ExtArgs>
   agendamentosCriados?: boolean | Prisma.Usuario$agendamentosCriadosArgs<ExtArgs>
@@ -1157,6 +1202,7 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     nome: string
     email: string
     imagem: string | null
+    imagemPublicId: string | null
     dataDeNascimento: Date | null
     ativo: boolean
     senhaHash: string
@@ -1595,6 +1641,7 @@ export interface UsuarioFieldRefs {
   readonly nome: Prisma.FieldRef<"Usuario", 'String'>
   readonly email: Prisma.FieldRef<"Usuario", 'String'>
   readonly imagem: Prisma.FieldRef<"Usuario", 'String'>
+  readonly imagemPublicId: Prisma.FieldRef<"Usuario", 'String'>
   readonly dataDeNascimento: Prisma.FieldRef<"Usuario", 'DateTime'>
   readonly ativo: Prisma.FieldRef<"Usuario", 'Boolean'>
   readonly senhaHash: Prisma.FieldRef<"Usuario", 'String'>

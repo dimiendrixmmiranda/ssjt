@@ -212,6 +212,7 @@ model Usuario {
   nome              String
   email             String   @unique
   imagem            String?
+  imagemPublicId    String?
   dataDeNascimento  DateTime?
   ativo             Boolean  @default(true)
   senhaHash         String
@@ -254,6 +255,7 @@ model Local {
   agendamentos AgendamentoDePrestador[]
   pacientes    Paciente[]
   protocolosDeExames ProtocoloDeExame[]
+  agentesComunitarios AgenteComunitario[] @relation("AgentesComunitariosLocal")
 
   encaminhamentosDeOrigem Encaminhamento[] @relation("EncaminhamentoOrigem")
   encaminhamentosDeAtendimento Encaminhamento[] @relation("LocalDeAtendimentoEncaminhamento")
@@ -643,6 +645,9 @@ model AgenteComunitario {
   nome String
 
   pacientesDoProtocolo PacienteDoProtocoloDeExame[]
+  
+  unidadeDeOrigemId Int?
+  unidadeDeOrigem Local? @relation("AgentesComunitariosLocal",fields: [unidadeDeOrigemId],references: [id])
 
   criadoEm DateTime @default(now())
   atualizadoEm DateTime @updatedAt

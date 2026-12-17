@@ -91,6 +91,7 @@ export const UsuarioScalarFieldEnum = {
   nome: 'nome',
   email: 'email',
   imagem: 'imagem',
+  imagemPublicId: 'imagemPublicId',
   dataDeNascimento: 'dataDeNascimento',
   ativo: 'ativo',
   senhaHash: 'senhaHash',
@@ -378,6 +379,7 @@ export type PacienteDoProtocoloDeExameScalarFieldEnum = (typeof PacienteDoProtoc
 export const AgenteComunitarioScalarFieldEnum = {
   id: 'id',
   nome: 'nome',
+  unidadeDeOrigemId: 'unidadeDeOrigemId',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm'
 } as const
