@@ -10,9 +10,9 @@ import { FaHome, FaProcedures, FaRegBell, FaRegUser, FaUser, FaUserPlus } from "
 import { FaBuildingUn, FaUserDoctor, FaUserPen } from "react-icons/fa6"
 import { GoGear } from "react-icons/go"
 import { GrDocumentDownload } from "react-icons/gr"
-import { IoCameraReverse, IoLogOutOutline } from "react-icons/io5"
+import { IoCalendarOutline, IoCameraReverse, IoLogOutOutline, IoShieldCheckmarkSharp } from "react-icons/io5"
 import { LuUserCog } from "react-icons/lu"
-import { RiServiceLine } from "react-icons/ri"
+import { RiComputerLine, RiServiceLine } from "react-icons/ri"
 import { SiModelcontextprotocol } from "react-icons/si"
 import { TbNotebook } from "react-icons/tb"
 import { useEffect, useRef, useState } from "react";
@@ -402,7 +402,7 @@ export default function Template({ children }: TemplateProps) {
                 </div>
             </div>
 
-            <Dialog header={'Configurações da conta'} visible={visibleDialogConfiguracoes} className="w-[90%] max-w-[1000px]" onHide={() => { if (!visibleDialogConfiguracoes) return; setVisibleDialogConfiguracoes(false); }}>
+            <Dialog header={'CONFIGURAÇÕES DA CONTA'} visible={visibleDialogConfiguracoes} className="w-[90%] max-w-[1100px]" onHide={() => { if (!visibleDialogConfiguracoes) return; setVisibleDialogConfiguracoes(false); }}>
                 <div className="grid grid-cols-[220px_1fr] gap-6">
                     <div className="flex flex-col bg-verde/20 p-4">
                         <ul className="flex flex-col gap-2">
@@ -432,166 +432,247 @@ export default function Template({ children }: TemplateProps) {
                             </li>
                         </ul>
                     </div>
-                    <div className="flex flex-col gap-4">
-                        <div className="bg-verde/20 p-4 rounded-lg text-verde-escuro flex flex-col gap-3">
-                            <h4 className="font-bold text-2xl">Informações do Usuário</h4>
-                            <div className="items-center w-full h-full gap-3 grid grid-cols-[96px_auto_170px_auto_auto_auto]">
-                                <div className="relative w-24 h-24">
-                                    <div className="w-24 h-24 rounded-full bg-zinc-300 overflow-hidden flex items-center justify-center border-2 border-verde-escuro">
+                    <div className="h-[500px]">
+                        {
+                            menuConfiguracaoAtivo === 'MEU_PERFIL' && (
+                                <div className="flex flex-col gap-4">
+                                    <div className="bg-verde/20 p-4 rounded-lg text-verde-escuro flex flex-col gap-3">
+                                        <h4 className="font-bold text-2xl">Informações do Usuário</h4>
+                                        <div className="items-center w-full h-full gap-3 grid grid-cols-[96px_auto_170px_auto_auto_auto]">
+                                            <div className="relative w-24 h-24">
+                                                <div className="w-24 h-24 rounded-full bg-zinc-300 overflow-hidden flex items-center justify-center border-2 border-verde-escuro">
 
-                                        {imagemPerfil ? (
-                                            <img
-                                                src={imagemPerfil}
-                                                alt="Foto de perfil"
-                                                className="w-full h-full object-cover"
-                                            />
-                                        ) : (
-                                            <FaUser className="text-4xl text-zinc-500" />
-                                        )}
+                                                    {imagemPerfil ? (
+                                                        <img
+                                                            src={imagemPerfil}
+                                                            alt="Foto de perfil"
+                                                            className="w-full h-full object-cover"
+                                                        />
+                                                    ) : (
+                                                        <FaUser className="text-4xl text-zinc-500" />
+                                                    )}
 
+                                                </div>
+
+                                                <input
+                                                    ref={inputFotoRef}
+                                                    type="file"
+                                                    accept="image/jpeg,image/png,image/webp"
+                                                    className="hidden"
+                                                    onChange={handleSelecionarFoto}
+                                                />
+
+                                                <button
+                                                    type="button"
+                                                    disabled={enviandoFoto}
+                                                    onClick={() => inputFotoRef.current?.click()}
+                                                    className="absolute bottom-0 right-0 p-2 bg-verde-escuro text-white rounded-full hover:bg-verde transition-colors disabled:opacity-50"
+                                                    title="Alterar foto de perfil"
+                                                >
+                                                    {enviandoFoto ? (
+                                                        <i className="pi pi-spin pi-spinner" />
+                                                    ) : (
+                                                        <IoCameraReverse />
+                                                    )}
+                                                </button>
+                                            </div>
+                                            <div className="w-[2px] h-24 bg-verde-escuro" />
+                                            <div className="flex flex-col">
+                                                <h3 className="font-bold text-xl line-clamp-1">{usuarioLogado.nome}</h3>
+                                                <span>
+                                                    {usuarioLogado.dataDeNascimento
+                                                        ? new Date(usuarioLogado.dataDeNascimento).toLocaleDateString('pt-BR', {
+                                                            timeZone: 'UTC'
+                                                        })
+                                                        : 'Não informado'}
+                                                </span>
+                                                <span className="capitalize">{usuarioLogado.tipoDeConta.replaceAll("_", ' ').toLowerCase()}</span>
+                                            </div>
+                                            <div className="w-[2px] h-24 bg-verde-escuro" />
+                                            <div className="flex items-center">
+                                                <FaBuildingUn className="font-bold text-7xl" />
+                                                <div>
+                                                    <span>Unidade de Atendimento:</span>
+                                                    <p className="text-2xl font-bold">{usuarioLogado.local?.nome}</p>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-
-                                    <input
-                                        ref={inputFotoRef}
-                                        type="file"
-                                        accept="image/jpeg,image/png,image/webp"
-                                        className="hidden"
-                                        onChange={handleSelecionarFoto}
-                                    />
-
-                                    <button
-                                        type="button"
-                                        disabled={enviandoFoto}
-                                        onClick={() => inputFotoRef.current?.click()}
-                                        className="absolute bottom-0 right-0 p-2 bg-verde-escuro text-white rounded-full hover:bg-verde transition-colors disabled:opacity-50"
-                                        title="Alterar foto de perfil"
-                                    >
-                                        {enviandoFoto ? (
-                                            <i className="pi pi-spin pi-spinner" />
-                                        ) : (
-                                            <IoCameraReverse />
-                                        )}
-                                    </button>
-                                </div>
-                                <div className="w-[2px] h-24 bg-verde-escuro" />
-                                <div className="flex flex-col">
-                                    <h3 className="font-bold text-xl line-clamp-1">{usuarioLogado.nome}</h3>
-                                    <span>
-                                        {usuarioLogado.dataDeNascimento
-                                            ? new Date(usuarioLogado.dataDeNascimento).toLocaleDateString('pt-BR', {
-                                                timeZone: 'UTC'
-                                            })
-                                            : 'Não informado'}
-                                    </span>
-                                    <span className="capitalize">{usuarioLogado.tipoDeConta.replaceAll("_", ' ').toLowerCase()}</span>
-                                </div>
-                                <div className="w-[2px] h-24 bg-verde-escuro" />
-                                <div className="flex items-center">
-                                    <FaBuildingUn className="font-bold text-7xl" />
                                     <div>
-                                        <span>Unidade de Atendimento:</span>
-                                        <p className="text-2xl font-bold">{usuarioLogado.local?.nome}</p>
+                                        <div className="flex items-center gap-2">
+                                            <FaUser className="text-xl" />
+                                            <h4 className="font-bold text-2xl">Dados Pessoais</h4>
+                                        </div>
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <InputTexto
+                                                icone={<MdDriveFileRenameOutline />}
+                                                id="nome"
+                                                label="Nome"
+                                                nome="nome"
+                                                placeholder="Informe o nome completo..."
+                                                setValor={setNome}
+                                                valor={nome}
+                                            />
+                                            <InputTexto
+                                                icone={<MdDriveFileRenameOutline />}
+                                                id="email"
+                                                label="Email"
+                                                nome="email"
+                                                placeholder="Informe o email..."
+                                                setValor={setEmail}
+                                                valor={email}
+                                            />
+                                            <InputData
+                                                icone={<MdDriveFileRenameOutline />}
+                                                id="dataDeNascimento"
+                                                label="Data de Nascimento"
+                                                nome="dataDeNascimento"
+                                                placeholder="Informe a data de nascimento..."
+                                                setValor={setDataDeNascimento}
+                                                valor={dataDeNascimento}
+                                            />
+                                            <InputTexto
+                                                icone={<MdDriveFileRenameOutline />}
+                                                id="telefone"
+                                                label="Telefone"
+                                                nome="telefone"
+                                                placeholder="Informe o telefone..."
+                                                setValor={setTelefone}
+                                                valor={telefone}
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-col">
+                                        <div className="flex items-center gap-2">
+                                            <GiPadlock className="text-xl" />
+                                            <h4 className="font-bold text-2xl">Alterar Senha</h4>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                            <div className="grid grid-cols-3 gap-3 w-full">
+                                                <InputSenha
+                                                    icone={<MdDriveFileRenameOutline />}
+                                                    id="senhaAtual"
+                                                    label="Informe a senha atual:"
+                                                    nome="senhaAtual"
+                                                    placeholder="Informe a senha atual..."
+                                                    setValor={setSenhaAtual}
+                                                    valor={senhaAtual}
+                                                />
+                                                <InputSenha
+                                                    icone={<MdDriveFileRenameOutline />}
+                                                    id="novaSenha"
+                                                    label="Informe a nova senha:"
+                                                    nome="novaSenha"
+                                                    placeholder="Informe a nova senha..."
+                                                    setValor={setNovaSenha}
+                                                    valor={novaSenha}
+                                                />
+                                                <InputSenha
+                                                    icone={<MdDriveFileRenameOutline />}
+                                                    id="confirmacaoNovaSenha"
+                                                    label="Confirme a nova senha:"
+                                                    nome="confirmacaoNovaSenha"
+                                                    placeholder="Confirme a nova senha..."
+                                                    setValor={setConfirmacaoNovaSenha}
+                                                    valor={confirmacaoNovaSenha}
+                                                />
+                                            </div>
+                                            <div className="flex justify-end mt-auto">
+                                                <button
+                                                    type="button"
+                                                    disabled={salvandoPerfil}
+                                                    onClick={handleAtualizarPerfil}
+                                                    className="flex items-center gap-2 bg-verde-escuro text-white p-2 px-4 rounded-lg hover:bg-verde transition-colors disabled:opacity-50 mt-auto"
+                                                >
+                                                    {salvandoPerfil ? (
+                                                        <i className="pi pi-spin pi-spinner" />
+                                                    ) : (
+                                                        <MdOutlineSaveAs />
+                                                    )}
+
+                                                    <p>Salvar</p>
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <FaUser className="text-xl" />
-                                <h4 className="font-bold text-2xl">Dados Pessoais</h4>
-                            </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <InputTexto
-                                    icone={<MdDriveFileRenameOutline />}
-                                    id="nome"
-                                    label="Nome"
-                                    nome="nome"
-                                    placeholder="Informe o nome completo..."
-                                    setValor={setNome}
-                                    valor={nome}
-                                />
-                                <InputTexto
-                                    icone={<MdDriveFileRenameOutline />}
-                                    id="email"
-                                    label="Email"
-                                    nome="email"
-                                    placeholder="Informe o email..."
-                                    setValor={setEmail}
-                                    valor={email}
-                                />
-                                <InputData
-                                    icone={<MdDriveFileRenameOutline />}
-                                    id="dataDeNascimento"
-                                    label="Data de Nascimento"
-                                    nome="dataDeNascimento"
-                                    placeholder="Informe a data de nascimento..."
-                                    setValor={setDataDeNascimento}
-                                    valor={dataDeNascimento}
-                                />
-                                <InputTexto
-                                    icone={<MdDriveFileRenameOutline />}
-                                    id="telefone"
-                                    label="Telefone"
-                                    nome="telefone"
-                                    placeholder="Informe o telefone..."
-                                    setValor={setTelefone}
-                                    valor={telefone}
-                                />
-                            </div>
-                        </div>
-                        <div className="flex flex-col">
-                            <div className="flex items-center gap-2">
-                                <GiPadlock className="text-xl" />
-                                <h4 className="font-bold text-2xl">Alterar Senha</h4>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <div className="grid grid-cols-3 gap-3 w-full">
-                                    <InputSenha
-                                        icone={<MdDriveFileRenameOutline />}
-                                        id="senhaAtual"
-                                        label="Informe a senha atual:"
-                                        nome="senhaAtual"
-                                        placeholder="Informe a senha atual..."
-                                        setValor={setSenhaAtual}
-                                        valor={senhaAtual}
-                                    />
-                                    <InputSenha
-                                        icone={<MdDriveFileRenameOutline />}
-                                        id="novaSenha"
-                                        label="Informe a nova senha:"
-                                        nome="novaSenha"
-                                        placeholder="Informe a nova senha..."
-                                        setValor={setNovaSenha}
-                                        valor={novaSenha}
-                                    />
-                                    <InputSenha
-                                        icone={<MdDriveFileRenameOutline />}
-                                        id="confirmacaoNovaSenha"
-                                        label="Confirme a nova senha:"
-                                        nome="confirmacaoNovaSenha"
-                                        placeholder="Confirme a nova senha..."
-                                        setValor={setConfirmacaoNovaSenha}
-                                        valor={confirmacaoNovaSenha}
-                                    />
-                                </div>
-                                <div className="flex justify-end mt-auto">
-                                    <button
-                                        type="button"
-                                        disabled={salvandoPerfil}
-                                        onClick={handleAtualizarPerfil}
-                                        className="flex items-center gap-2 bg-verde-escuro text-white p-2 px-4 rounded-lg hover:bg-verde transition-colors disabled:opacity-50 mt-auto"
-                                    >
-                                        {salvandoPerfil ? (
-                                            <i className="pi pi-spin pi-spinner" />
-                                        ) : (
-                                            <MdOutlineSaveAs />
-                                        )}
+                            )
+                        }
 
-                                        <p>Salvar</p>
-                                    </button>
+                        {
+                            menuConfiguracaoAtivo === "SOBRE" && (
+                                <div className="flex flex-col gap-4">
+                                    <div
+                                        className="relative bg-verde/40 bg-cover bg-center w-full flex items-center rounded-lg"
+                                        style={{
+                                            backgroundImage: "url('/ondas.png')"
+                                        }}
+                                    >
+                                        <div className="relative w-40 h-40">
+                                            <Image alt="imagem" src={'/vetor.png'} fill className="object-contain" />
+                                        </div>
+                                        <div className="h-full w-[2px] bg-verde-escuro" />
+                                        <div className="text-white text-shadow-[1px_1px_2px_black]">
+                                            <h3 className="uppercase text-2xl">Sistema de Saúde de</h3>
+                                            <h2 className="font-bold text-5xl">Joaquim Távora</h2>
+                                            <span className="italic text-xl">"Cuidando da nossa gente sempre"</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 className="text-verde-escuro font-bold text-2xl">Sistema de Saúde de Joaquim Távora - SSJT</h4>
+                                        <p>
+                                            Uma plataforma desenvolvida para modernizar e otimizar a gestão interna da saúde pública, proporcionando aos profissionais mais organização, agilidade e praticidade na execução de suas atividades diárias.
+                                        </p>
+                                    </div>
+                                    <div className="bg-verde/20 p-4 rounded-lg border border-verde-escuro grid grid-cols-[1fr_auto_1fr_auto_1fr] gap-4">
+                                        <div className="flex items-center gap-2 w-full">
+                                            <div className="text-5xl font-bold">
+                                                <RiComputerLine />
+                                            </div>
+                                            <div className="flex flex-col w-full">
+                                                <p className="text-sm text-verde">Versão</p>
+                                                <span className="text-black font-black text-xl">
+                                                    v.1.0.0
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div className="h-full w-[2px] bg-verde-escuro" />
+                                        <div className="flex items-center gap-2 w-full">
+                                            <div className="text-5xl font-bold">
+                                                <IoCalendarOutline />
+                                            </div>
+                                            <div className="flex flex-col">
+                                                <p className="text-sm text-verde whitespace-nowrap">Última Atulização</p>
+                                                <span className="text-black font-black text-xl">
+                                                    16/12/2026
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div className="h-full w-[2px] bg-verde-escuro" />
+                                        <div className=" flex items-center gap-2 w-full">
+                                            <div className="text-5xl font-bold">
+                                                <RiComputerLine />
+                                            </div>
+                                            <div className="flex flex-col">
+                                                <p className="text-sm text-verde">Tecnologia</p>
+                                                <span className="text-black font-black text-xl whitespace-nowrap">
+                                                    Next + Prisma
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-4">
+                                        <div className="text-8xl font-bold text-verde">
+                                            <IoShieldCheckmarkSharp />
+                                        </div>
+                                        <div>
+                                            <h5 className="text-xl font-bold">Desenvolvido por <b>Dimi Endrix Martins Miranda</b></h5>
+                                            <span>Como projeto de conclusão de estágio para o curso de Engenharia da Computação.</span>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
+                            )
+                        }
                     </div>
                 </div>
             </Dialog>

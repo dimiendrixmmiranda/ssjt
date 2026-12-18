@@ -34,6 +34,7 @@ import EtiquetaEdsonGineco from "@/components/pdf/documentosPDF/EtiquetaEdsonGin
 import { Paginator, PaginatorPageChangeEvent } from "primereact/paginator"
 import { MdOutlineFilterList, MdOutlineFilterListOff } from "react-icons/md"
 import EtiquetaEdaRLXAndira from "@/components/pdf/documentosPDF/PreparoEndoscopiaRLXAndira"
+import PreparoUltrassomRibeiro from "@/components/pdf/documentosPDF/PreparoUltrassomRibeiro"
 
 type TipoDocumento =
     | "SOLICITACAO_DE_RETORNO"
@@ -47,11 +48,13 @@ type TipoDocumento =
     | "ETIQUETA_DR_MARIO_VASCULAR"
     | "ETIQUETA_DR_MARIANA_DERMATO"
     | "PREPARO_ENDOSCOPIA_RLX_ANDIRA"
+    | "PREPARO_ULTRASSOM_RIBEIRO"
 
 export default function Page() {
     const { locais } = useLocais()
     const { prestadores } = usePrestadores()
     const { agentes } = useAgentesComunitarios()
+    const prestadorRibeiroServicosMedicos = prestadores.find(prestador => prestador.id === 22)
 
     const locaisMunicipais = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio == 'DENTRO_DO_MUNICIPIO')
     const opcoesUnidadesDoCliente = opcoesDeLocais(locaisMunicipais)
@@ -91,6 +94,22 @@ export default function Page() {
     const [retornarEm, setRetornarEm] = useState("")
     const [telefone, setTelefone] = useState("")
     const [agenteComunitarioSelecionado, setAgenteComunitarioSelecionado] = useState("")
+
+    const opcoesProcedimentosRibeiro = [
+        { valor: "", label: "Selecione o tipo de ultrassom" },
+
+        ...(prestadorRibeiroServicosMedicos?.procedimentos ?? []).map(item => ({
+            valor: String(item.procedimento.id),
+            label: item.procedimento.nome
+        }))
+    ]
+    const [procedimentoSelecionado, setProcedimentoSelecionado] = useState("")
+    const procedimentoSelecionadoObjeto =
+        prestadorRibeiroServicosMedicos?.procedimentos.find(
+            item =>
+                String(item.procedimento.id) === String(procedimentoSelecionado)
+        )
+
 
     const handleFiltrar = () => {
         setFiltroAplicado(normalizarTexto(filtroPorNome.trim()))
@@ -162,6 +181,11 @@ export default function Page() {
                 tipo: "PREPARO_ENDOSCOPIA_RLX_ANDIRA",
                 titulo: "Etiqueta Endoscopia RLX",
                 descricao: "Orientações gerais, com data, hora e local da consulta.",
+            },
+            {
+                tipo: "PREPARO_ULTRASSOM_RIBEIRO",
+                titulo: "Preparo Ultrassom Ribeiro",
+                descricao: "Orientações para a realização do ultrassom do Doutor Henrique Ribeiro Serviços Médicos",
             },
         ]
 
@@ -283,6 +307,8 @@ export default function Page() {
         // Retorno
         setOpcaoDeRetorno("")
         setRetornarEm("")
+        
+        setProcedimentoSelecionado("")
     }
 
     const documentoExigeDataEHora = documentosComDataEHora.includes(
@@ -300,7 +326,7 @@ export default function Page() {
 
         return `${numeros.slice(0, 2)}/${numeros.slice(2, 4)}/${numeros.slice(4)}`
     }
-    console.log(agenteComunitario)
+
     const salvarDocumento = async () => {
         const quantidade = Number(quantidadeDeEtiquetas)
 
@@ -464,6 +490,19 @@ export default function Page() {
 
                     nomeArquivo = `etiqueta-dra-adriana-gineco-${quantidade}-etiquetas.pdf`
                     break
+                case "PREPARO_ULTRASSOM_RIBEIRO":
+                    documento = pdf(
+                        <PreparoUltrassomRibeiro
+                            local={nomeLocalSelecionado}
+                            tipoUltrassom={
+                                procedimentoSelecionadoObjeto?.procedimento.nome ?? ""
+                            }
+                            quantidade={quantidade}
+                        />
+                    )
+
+                    nomeArquivo = `preparo-ultrassom-ribeiro-${quantidade}-etiquetas.pdf`
+                    break
 
                 default:
                     alert("Selecione um documento válido.")
@@ -603,6 +642,16 @@ export default function Page() {
                         quantidade={quantidade}
                     />
                 )
+            case "PREPARO_ULTRASSOM_RIBEIRO":
+                return (
+                    <PreparoUltrassomRibeiro
+                        local={nomeLocalSelecionado || "SELECIONE A UNIDADE"}
+                        tipoUltrassom={
+                            procedimentoSelecionadoObjeto?.procedimento.nome ?? ""
+                        }
+                        quantidade={quantidade}
+                    />
+                )
 
             default:
                 return null
@@ -626,8 +675,10 @@ export default function Page() {
         especialidadeSelecionada,
         medicoSelecionado,
         nomeMedicoSelecionado,
-        opcaoDeRetorno
+        opcaoDeRetorno,
+        procedimentoSelecionado
     ])
+
 
     return (
         <Template>
@@ -1127,6 +1178,36 @@ export default function Page() {
                                             setValor={setQuantidadeDeEtiquetas}
                                             icone={<BsCardText />}
                                             placeholder="Digite a quantidade de etiquetas..."
+                                        />
+                                    </>
+                                )
+                            }
+
+                            {
+                                documentoSelecionado === 'PREPARO_ULTRASSOM_RIBEIRO' && (
+                                    <>
+                                        {/* Local */}
+                                        <InputSelect
+                                            icone={<AiOutlineSelect />}
+                                            id="unidadeCliente"
+                                            label="Local de atendimento"
+                                            nome="unidadeCliente"
+                                            setValor={setLocalDeAtendimento}
+                                            valor={localDeAtendimento}
+                                            opcoes={opcoesUnidadesDoCliente}
+                                        />
+                                        {/* Tipo de Ultrassom */}
+                                        <InputSelect
+                                            icone={<AiOutlineSelect />}
+                                            id="procedimentoSelecionado"
+                                            label="Tipo de ultrassom"
+                                            nome="procedimentoSelecionado"
+                                            valor={procedimentoSelecionado}
+                                            setValor={(valor) => {
+                                                console.log("ID selecionado:", valor)
+                                                setProcedimentoSelecionado(String(valor))
+                                            }}
+                                            opcoes={opcoesProcedimentosRibeiro}
                                         />
                                     </>
                                 )
