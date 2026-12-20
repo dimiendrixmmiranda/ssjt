@@ -284,6 +284,7 @@ export type PrestadorWhereInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoListRelationFilter
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorListRelationFilter
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXListRelationFilter
+  consultas?: Prisma.ConsultaListRelationFilter
 }
 
 export type PrestadorOrderByWithRelationInput = {
@@ -307,6 +308,7 @@ export type PrestadorOrderByWithRelationInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoOrderByRelationAggregateInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorOrderByRelationAggregateInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXOrderByRelationAggregateInput
+  consultas?: Prisma.ConsultaOrderByRelationAggregateInput
 }
 
 export type PrestadorWhereUniqueInput = Prisma.AtLeast<{
@@ -333,6 +335,7 @@ export type PrestadorWhereUniqueInput = Prisma.AtLeast<{
   encaminhamentosExecutados?: Prisma.EncaminhamentoListRelationFilter
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorListRelationFilter
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXListRelationFilter
+  consultas?: Prisma.ConsultaListRelationFilter
 }, "id" | "cor">
 
 export type PrestadorOrderByWithAggregationInput = {
@@ -392,6 +395,7 @@ export type PrestadorCreateInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorUncheckedCreateInput = {
@@ -414,6 +418,7 @@ export type PrestadorUncheckedCreateInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorUpdateInput = {
@@ -435,6 +440,7 @@ export type PrestadorUpdateInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUncheckedUpdateInput = {
@@ -457,6 +463,7 @@ export type PrestadorUncheckedUpdateInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorCreateManyInput = {
@@ -669,6 +676,20 @@ export type PrestadorUpdateOneRequiredWithoutAgendamentosDePrestadoresNestedInpu
   update?: Prisma.XOR<Prisma.XOR<Prisma.PrestadorUpdateToOneWithWhereWithoutAgendamentosDePrestadoresInput, Prisma.PrestadorUpdateWithoutAgendamentosDePrestadoresInput>, Prisma.PrestadorUncheckedUpdateWithoutAgendamentosDePrestadoresInput>
 }
 
+export type PrestadorCreateNestedOneWithoutConsultasInput = {
+  create?: Prisma.XOR<Prisma.PrestadorCreateWithoutConsultasInput, Prisma.PrestadorUncheckedCreateWithoutConsultasInput>
+  connectOrCreate?: Prisma.PrestadorCreateOrConnectWithoutConsultasInput
+  connect?: Prisma.PrestadorWhereUniqueInput
+}
+
+export type PrestadorUpdateOneRequiredWithoutConsultasNestedInput = {
+  create?: Prisma.XOR<Prisma.PrestadorCreateWithoutConsultasInput, Prisma.PrestadorUncheckedCreateWithoutConsultasInput>
+  connectOrCreate?: Prisma.PrestadorCreateOrConnectWithoutConsultasInput
+  upsert?: Prisma.PrestadorUpsertWithoutConsultasInput
+  connect?: Prisma.PrestadorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PrestadorUpdateToOneWithWhereWithoutConsultasInput, Prisma.PrestadorUpdateWithoutConsultasInput>, Prisma.PrestadorUncheckedUpdateWithoutConsultasInput>
+}
+
 export type PrestadorCreateNestedOneWithoutEncaminhamentosSolicitadosInput = {
   create?: Prisma.XOR<Prisma.PrestadorCreateWithoutEncaminhamentosSolicitadosInput, Prisma.PrestadorUncheckedCreateWithoutEncaminhamentosSolicitadosInput>
   connectOrCreate?: Prisma.PrestadorCreateOrConnectWithoutEncaminhamentosSolicitadosInput
@@ -749,6 +770,7 @@ export type PrestadorCreateWithoutLocalInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorUncheckedCreateWithoutLocalInput = {
@@ -770,6 +792,7 @@ export type PrestadorUncheckedCreateWithoutLocalInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorCreateOrConnectWithoutLocalInput = {
@@ -834,6 +857,7 @@ export type PrestadorCreateWithoutEspecialidadesInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorUncheckedCreateWithoutEspecialidadesInput = {
@@ -855,6 +879,7 @@ export type PrestadorUncheckedCreateWithoutEspecialidadesInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorCreateOrConnectWithoutEspecialidadesInput = {
@@ -891,6 +916,7 @@ export type PrestadorUpdateWithoutEspecialidadesInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUncheckedUpdateWithoutEspecialidadesInput = {
@@ -912,6 +938,7 @@ export type PrestadorUncheckedUpdateWithoutEspecialidadesInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorCreateWithoutProcedimentosInput = {
@@ -932,6 +959,7 @@ export type PrestadorCreateWithoutProcedimentosInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorUncheckedCreateWithoutProcedimentosInput = {
@@ -953,6 +981,7 @@ export type PrestadorUncheckedCreateWithoutProcedimentosInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorCreateOrConnectWithoutProcedimentosInput = {
@@ -989,6 +1018,7 @@ export type PrestadorUpdateWithoutProcedimentosInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUncheckedUpdateWithoutProcedimentosInput = {
@@ -1010,6 +1040,7 @@ export type PrestadorUncheckedUpdateWithoutProcedimentosInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorCreateWithoutAgendamentosDePrestadoresInput = {
@@ -1030,6 +1061,7 @@ export type PrestadorCreateWithoutAgendamentosDePrestadoresInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoCreateNestedManyWithoutMedicoSolicitanteInput
   encaminhamentosExecutados?: Prisma.EncaminhamentoCreateNestedManyWithoutPrestadorExecutanteInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorUncheckedCreateWithoutAgendamentosDePrestadoresInput = {
@@ -1051,6 +1083,7 @@ export type PrestadorUncheckedCreateWithoutAgendamentosDePrestadoresInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPrestadorExecutanteInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorCreateOrConnectWithoutAgendamentosDePrestadoresInput = {
@@ -1087,6 +1120,7 @@ export type PrestadorUpdateWithoutAgendamentosDePrestadoresInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoUpdateManyWithoutMedicoSolicitanteNestedInput
   encaminhamentosExecutados?: Prisma.EncaminhamentoUpdateManyWithoutPrestadorExecutanteNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUncheckedUpdateWithoutAgendamentosDePrestadoresInput = {
@@ -1108,6 +1142,109 @@ export type PrestadorUncheckedUpdateWithoutAgendamentosDePrestadoresInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPrestadorNestedInput
+}
+
+export type PrestadorCreateWithoutConsultasInput = {
+  nome: string
+  tipo: $Enums.TipoDoPrestador
+  crm?: string
+  telefone: string
+  email: string
+  cor: string
+  tipoDeAtendimento?: $Enums.TipoDeAtendimentoDoPrestador
+  ativo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  especialidades?: Prisma.PrestadorEspecialidadeCreateNestedManyWithoutPrestadorInput
+  procedimentos?: Prisma.PrestadorProcedimentoCreateNestedManyWithoutPrestadorInput
+  local?: Prisma.LocalCreateNestedOneWithoutPrestadoresInput
+  protocolosDeExames?: Prisma.ProtocoloDeExameCreateNestedManyWithoutPrestadorInput
+  encaminhamentosSolicitados?: Prisma.EncaminhamentoCreateNestedManyWithoutMedicoSolicitanteInput
+  encaminhamentosExecutados?: Prisma.EncaminhamentoCreateNestedManyWithoutPrestadorExecutanteInput
+  agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutPrestadorInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutMedicoSolicitanteInput
+}
+
+export type PrestadorUncheckedCreateWithoutConsultasInput = {
+  id?: number
+  nome: string
+  tipo: $Enums.TipoDoPrestador
+  crm?: string
+  telefone: string
+  email: string
+  cor: string
+  tipoDeAtendimento?: $Enums.TipoDeAtendimentoDoPrestador
+  localId?: number | null
+  ativo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  especialidades?: Prisma.PrestadorEspecialidadeUncheckedCreateNestedManyWithoutPrestadorInput
+  procedimentos?: Prisma.PrestadorProcedimentoUncheckedCreateNestedManyWithoutPrestadorInput
+  protocolosDeExames?: Prisma.ProtocoloDeExameUncheckedCreateNestedManyWithoutPrestadorInput
+  encaminhamentosSolicitados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
+  encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPrestadorExecutanteInput
+  agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutPrestadorInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
+}
+
+export type PrestadorCreateOrConnectWithoutConsultasInput = {
+  where: Prisma.PrestadorWhereUniqueInput
+  create: Prisma.XOR<Prisma.PrestadorCreateWithoutConsultasInput, Prisma.PrestadorUncheckedCreateWithoutConsultasInput>
+}
+
+export type PrestadorUpsertWithoutConsultasInput = {
+  update: Prisma.XOR<Prisma.PrestadorUpdateWithoutConsultasInput, Prisma.PrestadorUncheckedUpdateWithoutConsultasInput>
+  create: Prisma.XOR<Prisma.PrestadorCreateWithoutConsultasInput, Prisma.PrestadorUncheckedCreateWithoutConsultasInput>
+  where?: Prisma.PrestadorWhereInput
+}
+
+export type PrestadorUpdateToOneWithWhereWithoutConsultasInput = {
+  where?: Prisma.PrestadorWhereInput
+  data: Prisma.XOR<Prisma.PrestadorUpdateWithoutConsultasInput, Prisma.PrestadorUncheckedUpdateWithoutConsultasInput>
+}
+
+export type PrestadorUpdateWithoutConsultasInput = {
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo?: Prisma.EnumTipoDoPrestadorFieldUpdateOperationsInput | $Enums.TipoDoPrestador
+  crm?: Prisma.StringFieldUpdateOperationsInput | string
+  telefone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.StringFieldUpdateOperationsInput | string
+  tipoDeAtendimento?: Prisma.EnumTipoDeAtendimentoDoPrestadorFieldUpdateOperationsInput | $Enums.TipoDeAtendimentoDoPrestador
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  especialidades?: Prisma.PrestadorEspecialidadeUpdateManyWithoutPrestadorNestedInput
+  procedimentos?: Prisma.PrestadorProcedimentoUpdateManyWithoutPrestadorNestedInput
+  local?: Prisma.LocalUpdateOneWithoutPrestadoresNestedInput
+  protocolosDeExames?: Prisma.ProtocoloDeExameUpdateManyWithoutPrestadorNestedInput
+  encaminhamentosSolicitados?: Prisma.EncaminhamentoUpdateManyWithoutMedicoSolicitanteNestedInput
+  encaminhamentosExecutados?: Prisma.EncaminhamentoUpdateManyWithoutPrestadorExecutanteNestedInput
+  agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUpdateManyWithoutPrestadorNestedInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutMedicoSolicitanteNestedInput
+}
+
+export type PrestadorUncheckedUpdateWithoutConsultasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo?: Prisma.EnumTipoDoPrestadorFieldUpdateOperationsInput | $Enums.TipoDoPrestador
+  crm?: Prisma.StringFieldUpdateOperationsInput | string
+  telefone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.StringFieldUpdateOperationsInput | string
+  tipoDeAtendimento?: Prisma.EnumTipoDeAtendimentoDoPrestadorFieldUpdateOperationsInput | $Enums.TipoDeAtendimentoDoPrestador
+  localId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  especialidades?: Prisma.PrestadorEspecialidadeUncheckedUpdateManyWithoutPrestadorNestedInput
+  procedimentos?: Prisma.PrestadorProcedimentoUncheckedUpdateManyWithoutPrestadorNestedInput
+  protocolosDeExames?: Prisma.ProtocoloDeExameUncheckedUpdateManyWithoutPrestadorNestedInput
+  encaminhamentosSolicitados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
+  encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteNestedInput
+  agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutPrestadorNestedInput
+  liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
 }
 
 export type PrestadorCreateWithoutEncaminhamentosSolicitadosInput = {
@@ -1128,6 +1265,7 @@ export type PrestadorCreateWithoutEncaminhamentosSolicitadosInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorUncheckedCreateWithoutEncaminhamentosSolicitadosInput = {
@@ -1149,6 +1287,7 @@ export type PrestadorUncheckedCreateWithoutEncaminhamentosSolicitadosInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorCreateOrConnectWithoutEncaminhamentosSolicitadosInput = {
@@ -1174,6 +1313,7 @@ export type PrestadorCreateWithoutEncaminhamentosExecutadosInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoCreateNestedManyWithoutMedicoSolicitanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorUncheckedCreateWithoutEncaminhamentosExecutadosInput = {
@@ -1195,6 +1335,7 @@ export type PrestadorUncheckedCreateWithoutEncaminhamentosExecutadosInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorCreateOrConnectWithoutEncaminhamentosExecutadosInput = {
@@ -1231,6 +1372,7 @@ export type PrestadorUpdateWithoutEncaminhamentosSolicitadosInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUncheckedUpdateWithoutEncaminhamentosSolicitadosInput = {
@@ -1252,6 +1394,7 @@ export type PrestadorUncheckedUpdateWithoutEncaminhamentosSolicitadosInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUpsertWithoutEncaminhamentosExecutadosInput = {
@@ -1283,6 +1426,7 @@ export type PrestadorUpdateWithoutEncaminhamentosExecutadosInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoUpdateManyWithoutMedicoSolicitanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUncheckedUpdateWithoutEncaminhamentosExecutadosInput = {
@@ -1304,6 +1448,7 @@ export type PrestadorUncheckedUpdateWithoutEncaminhamentosExecutadosInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorCreateWithoutProtocolosDeExamesInput = {
@@ -1324,6 +1469,7 @@ export type PrestadorCreateWithoutProtocolosDeExamesInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorUncheckedCreateWithoutProtocolosDeExamesInput = {
@@ -1345,6 +1491,7 @@ export type PrestadorUncheckedCreateWithoutProtocolosDeExamesInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutPrestadorInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorCreateOrConnectWithoutProtocolosDeExamesInput = {
@@ -1381,6 +1528,7 @@ export type PrestadorUpdateWithoutProtocolosDeExamesInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUncheckedUpdateWithoutProtocolosDeExamesInput = {
@@ -1402,6 +1550,7 @@ export type PrestadorUncheckedUpdateWithoutProtocolosDeExamesInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorCreateWithoutLiberacoesDeRaioXInput = {
@@ -1422,6 +1571,7 @@ export type PrestadorCreateWithoutLiberacoesDeRaioXInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoCreateNestedManyWithoutMedicoSolicitanteInput
   encaminhamentosExecutados?: Prisma.EncaminhamentoCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutPrestadorInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorUncheckedCreateWithoutLiberacoesDeRaioXInput = {
@@ -1443,6 +1593,7 @@ export type PrestadorUncheckedCreateWithoutLiberacoesDeRaioXInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutMedicoSolicitanteInput
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPrestadorExecutanteInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutPrestadorInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPrestadorInput
 }
 
 export type PrestadorCreateOrConnectWithoutLiberacoesDeRaioXInput = {
@@ -1479,6 +1630,7 @@ export type PrestadorUpdateWithoutLiberacoesDeRaioXInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoUpdateManyWithoutMedicoSolicitanteNestedInput
   encaminhamentosExecutados?: Prisma.EncaminhamentoUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUpdateManyWithoutPrestadorNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUncheckedUpdateWithoutLiberacoesDeRaioXInput = {
@@ -1500,6 +1652,7 @@ export type PrestadorUncheckedUpdateWithoutLiberacoesDeRaioXInput = {
   encaminhamentosSolicitados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutPrestadorNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorCreateManyLocalInput = {
@@ -1534,6 +1687,7 @@ export type PrestadorUpdateWithoutLocalInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUncheckedUpdateWithoutLocalInput = {
@@ -1555,6 +1709,7 @@ export type PrestadorUncheckedUpdateWithoutLocalInput = {
   encaminhamentosExecutados?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteNestedInput
   agendamentosDePrestadores?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutPrestadorNestedInput
   liberacoesDeRaioX?: Prisma.LiberacaoDeRaioXUncheckedUpdateManyWithoutMedicoSolicitanteNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPrestadorNestedInput
 }
 
 export type PrestadorUncheckedUpdateManyWithoutLocalInput = {
@@ -1584,6 +1739,7 @@ export type PrestadorCountOutputType = {
   encaminhamentosExecutados: number
   agendamentosDePrestadores: number
   liberacoesDeRaioX: number
+  consultas: number
 }
 
 export type PrestadorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1594,6 +1750,7 @@ export type PrestadorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   encaminhamentosExecutados?: boolean | PrestadorCountOutputTypeCountEncaminhamentosExecutadosArgs
   agendamentosDePrestadores?: boolean | PrestadorCountOutputTypeCountAgendamentosDePrestadoresArgs
   liberacoesDeRaioX?: boolean | PrestadorCountOutputTypeCountLiberacoesDeRaioXArgs
+  consultas?: boolean | PrestadorCountOutputTypeCountConsultasArgs
 }
 
 /**
@@ -1655,6 +1812,13 @@ export type PrestadorCountOutputTypeCountLiberacoesDeRaioXArgs<ExtArgs extends r
   where?: Prisma.LiberacaoDeRaioXWhereInput
 }
 
+/**
+ * PrestadorCountOutputType without action
+ */
+export type PrestadorCountOutputTypeCountConsultasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConsultaWhereInput
+}
+
 
 export type PrestadorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1677,6 +1841,7 @@ export type PrestadorSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   encaminhamentosExecutados?: boolean | Prisma.Prestador$encaminhamentosExecutadosArgs<ExtArgs>
   agendamentosDePrestadores?: boolean | Prisma.Prestador$agendamentosDePrestadoresArgs<ExtArgs>
   liberacoesDeRaioX?: boolean | Prisma.Prestador$liberacoesDeRaioXArgs<ExtArgs>
+  consultas?: boolean | Prisma.Prestador$consultasArgs<ExtArgs>
   _count?: boolean | Prisma.PrestadorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["prestador"]>
 
@@ -1737,6 +1902,7 @@ export type PrestadorInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   encaminhamentosExecutados?: boolean | Prisma.Prestador$encaminhamentosExecutadosArgs<ExtArgs>
   agendamentosDePrestadores?: boolean | Prisma.Prestador$agendamentosDePrestadoresArgs<ExtArgs>
   liberacoesDeRaioX?: boolean | Prisma.Prestador$liberacoesDeRaioXArgs<ExtArgs>
+  consultas?: boolean | Prisma.Prestador$consultasArgs<ExtArgs>
   _count?: boolean | Prisma.PrestadorCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PrestadorIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1757,6 +1923,7 @@ export type $PrestadorPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     encaminhamentosExecutados: Prisma.$EncaminhamentoPayload<ExtArgs>[]
     agendamentosDePrestadores: Prisma.$AgendamentoDePrestadorPayload<ExtArgs>[]
     liberacoesDeRaioX: Prisma.$LiberacaoDeRaioXPayload<ExtArgs>[]
+    consultas: Prisma.$ConsultaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2173,6 +2340,7 @@ export interface Prisma__PrestadorClient<T, Null = never, ExtArgs extends runtim
   encaminhamentosExecutados<T extends Prisma.Prestador$encaminhamentosExecutadosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Prestador$encaminhamentosExecutadosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncaminhamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   agendamentosDePrestadores<T extends Prisma.Prestador$agendamentosDePrestadoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Prestador$agendamentosDePrestadoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgendamentoDePrestadorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   liberacoesDeRaioX<T extends Prisma.Prestador$liberacoesDeRaioXArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Prestador$liberacoesDeRaioXArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiberacaoDeRaioXPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  consultas<T extends Prisma.Prestador$consultasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Prestador$consultasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsultaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2799,6 +2967,30 @@ export type Prestador$liberacoesDeRaioXArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.LiberacaoDeRaioXScalarFieldEnum | Prisma.LiberacaoDeRaioXScalarFieldEnum[]
+}
+
+/**
+ * Prestador.consultas
+ */
+export type Prestador$consultasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Consulta
+   */
+  select?: Prisma.ConsultaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Consulta
+   */
+  omit?: Prisma.ConsultaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsultaInclude<ExtArgs> | null
+  where?: Prisma.ConsultaWhereInput
+  orderBy?: Prisma.ConsultaOrderByWithRelationInput | Prisma.ConsultaOrderByWithRelationInput[]
+  cursor?: Prisma.ConsultaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConsultaScalarFieldEnum | Prisma.ConsultaScalarFieldEnum[]
 }
 
 /**

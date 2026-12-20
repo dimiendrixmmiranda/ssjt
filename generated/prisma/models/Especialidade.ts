@@ -233,6 +233,7 @@ export type EspecialidadeWhereInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorListRelationFilter
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoListRelationFilter
   encaminhamentosComoDestino?: Prisma.EncaminhamentoListRelationFilter
+  consultas?: Prisma.ConsultaListRelationFilter
 }
 
 export type EspecialidadeOrderByWithRelationInput = {
@@ -248,6 +249,7 @@ export type EspecialidadeOrderByWithRelationInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorOrderByRelationAggregateInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoOrderByRelationAggregateInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoOrderByRelationAggregateInput
+  consultas?: Prisma.ConsultaOrderByRelationAggregateInput
 }
 
 export type EspecialidadeWhereUniqueInput = Prisma.AtLeast<{
@@ -266,6 +268,7 @@ export type EspecialidadeWhereUniqueInput = Prisma.AtLeast<{
   agendamentos?: Prisma.AgendamentoDePrestadorListRelationFilter
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoListRelationFilter
   encaminhamentosComoDestino?: Prisma.EncaminhamentoListRelationFilter
+  consultas?: Prisma.ConsultaListRelationFilter
 }, "id" | "nome" | "codigo">
 
 export type EspecialidadeOrderByWithAggregationInput = {
@@ -308,6 +311,7 @@ export type EspecialidadeCreateInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeDoPrestadorInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeUncheckedCreateInput = {
@@ -323,6 +327,7 @@ export type EspecialidadeUncheckedCreateInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeDoPrestadorInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeUpdateInput = {
@@ -337,6 +342,7 @@ export type EspecialidadeUpdateInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutEspecialidadeNestedInput
 }
 
 export type EspecialidadeUncheckedUpdateInput = {
@@ -352,6 +358,7 @@ export type EspecialidadeUncheckedUpdateInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutEspecialidadeNestedInput
 }
 
 export type EspecialidadeCreateManyInput = {
@@ -490,6 +497,22 @@ export type EspecialidadeUpdateOneWithoutAgendamentosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EspecialidadeUpdateToOneWithWhereWithoutAgendamentosInput, Prisma.EspecialidadeUpdateWithoutAgendamentosInput>, Prisma.EspecialidadeUncheckedUpdateWithoutAgendamentosInput>
 }
 
+export type EspecialidadeCreateNestedOneWithoutConsultasInput = {
+  create?: Prisma.XOR<Prisma.EspecialidadeCreateWithoutConsultasInput, Prisma.EspecialidadeUncheckedCreateWithoutConsultasInput>
+  connectOrCreate?: Prisma.EspecialidadeCreateOrConnectWithoutConsultasInput
+  connect?: Prisma.EspecialidadeWhereUniqueInput
+}
+
+export type EspecialidadeUpdateOneWithoutConsultasNestedInput = {
+  create?: Prisma.XOR<Prisma.EspecialidadeCreateWithoutConsultasInput, Prisma.EspecialidadeUncheckedCreateWithoutConsultasInput>
+  connectOrCreate?: Prisma.EspecialidadeCreateOrConnectWithoutConsultasInput
+  upsert?: Prisma.EspecialidadeUpsertWithoutConsultasInput
+  disconnect?: Prisma.EspecialidadeWhereInput | boolean
+  delete?: Prisma.EspecialidadeWhereInput | boolean
+  connect?: Prisma.EspecialidadeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EspecialidadeUpdateToOneWithWhereWithoutConsultasInput, Prisma.EspecialidadeUpdateWithoutConsultasInput>, Prisma.EspecialidadeUncheckedUpdateWithoutConsultasInput>
+}
+
 export type EspecialidadeCreateNestedOneWithoutEncaminhamentosComoEspecialidadeDoMedicoInput = {
   create?: Prisma.XOR<Prisma.EspecialidadeCreateWithoutEncaminhamentosComoEspecialidadeDoMedicoInput, Prisma.EspecialidadeUncheckedCreateWithoutEncaminhamentosComoEspecialidadeDoMedicoInput>
   connectOrCreate?: Prisma.EspecialidadeCreateOrConnectWithoutEncaminhamentosComoEspecialidadeDoMedicoInput
@@ -533,6 +556,7 @@ export type EspecialidadeCreateWithoutTiposDeCirurgiaInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeDoPrestadorInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeUncheckedCreateWithoutTiposDeCirurgiaInput = {
@@ -547,6 +571,7 @@ export type EspecialidadeUncheckedCreateWithoutTiposDeCirurgiaInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeDoPrestadorInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeCreateOrConnectWithoutTiposDeCirurgiaInput = {
@@ -576,6 +601,7 @@ export type EspecialidadeUpdateWithoutTiposDeCirurgiaInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutEspecialidadeNestedInput
 }
 
 export type EspecialidadeUncheckedUpdateWithoutTiposDeCirurgiaInput = {
@@ -590,6 +616,7 @@ export type EspecialidadeUncheckedUpdateWithoutTiposDeCirurgiaInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutEspecialidadeNestedInput
 }
 
 export type EspecialidadeCreateWithoutPrestadoresInput = {
@@ -603,6 +630,7 @@ export type EspecialidadeCreateWithoutPrestadoresInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeDoPrestadorInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeUncheckedCreateWithoutPrestadoresInput = {
@@ -617,6 +645,7 @@ export type EspecialidadeUncheckedCreateWithoutPrestadoresInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeDoPrestadorInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeCreateOrConnectWithoutPrestadoresInput = {
@@ -646,6 +675,7 @@ export type EspecialidadeUpdateWithoutPrestadoresInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutEspecialidadeNestedInput
 }
 
 export type EspecialidadeUncheckedUpdateWithoutPrestadoresInput = {
@@ -660,6 +690,7 @@ export type EspecialidadeUncheckedUpdateWithoutPrestadoresInput = {
   agendamentos?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutEspecialidadeNestedInput
 }
 
 export type EspecialidadeCreateWithoutAgendamentosInput = {
@@ -673,6 +704,7 @@ export type EspecialidadeCreateWithoutAgendamentosInput = {
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeDoPrestadorInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeUncheckedCreateWithoutAgendamentosInput = {
@@ -687,6 +719,7 @@ export type EspecialidadeUncheckedCreateWithoutAgendamentosInput = {
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaUncheckedCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeDoPrestadorInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeCreateOrConnectWithoutAgendamentosInput = {
@@ -716,6 +749,7 @@ export type EspecialidadeUpdateWithoutAgendamentosInput = {
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutEspecialidadeNestedInput
 }
 
 export type EspecialidadeUncheckedUpdateWithoutAgendamentosInput = {
@@ -728,6 +762,81 @@ export type EspecialidadeUncheckedUpdateWithoutAgendamentosInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   prestadores?: Prisma.PrestadorEspecialidadeUncheckedUpdateManyWithoutEspecialidadeNestedInput
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaUncheckedUpdateManyWithoutEspecialidadeNestedInput
+  encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
+  encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutEspecialidadeNestedInput
+}
+
+export type EspecialidadeCreateWithoutConsultasInput = {
+  nome: string
+  codigo: string
+  categoria?: Prisma.EspecialidadeCreatecategoriaInput | $Enums.CategoriaEspecialidade[]
+  ativo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  prestadores?: Prisma.PrestadorEspecialidadeCreateNestedManyWithoutEspecialidadeInput
+  tiposDeCirurgia?: Prisma.TipoDeCirurgiaCreateNestedManyWithoutEspecialidadeInput
+  agendamentos?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutEspecialidadeInput
+  encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeDoPrestadorInput
+  encaminhamentosComoDestino?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+}
+
+export type EspecialidadeUncheckedCreateWithoutConsultasInput = {
+  id?: number
+  nome: string
+  codigo: string
+  categoria?: Prisma.EspecialidadeCreatecategoriaInput | $Enums.CategoriaEspecialidade[]
+  ativo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  prestadores?: Prisma.PrestadorEspecialidadeUncheckedCreateNestedManyWithoutEspecialidadeInput
+  tiposDeCirurgia?: Prisma.TipoDeCirurgiaUncheckedCreateNestedManyWithoutEspecialidadeInput
+  agendamentos?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutEspecialidadeInput
+  encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeDoPrestadorInput
+  encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+}
+
+export type EspecialidadeCreateOrConnectWithoutConsultasInput = {
+  where: Prisma.EspecialidadeWhereUniqueInput
+  create: Prisma.XOR<Prisma.EspecialidadeCreateWithoutConsultasInput, Prisma.EspecialidadeUncheckedCreateWithoutConsultasInput>
+}
+
+export type EspecialidadeUpsertWithoutConsultasInput = {
+  update: Prisma.XOR<Prisma.EspecialidadeUpdateWithoutConsultasInput, Prisma.EspecialidadeUncheckedUpdateWithoutConsultasInput>
+  create: Prisma.XOR<Prisma.EspecialidadeCreateWithoutConsultasInput, Prisma.EspecialidadeUncheckedCreateWithoutConsultasInput>
+  where?: Prisma.EspecialidadeWhereInput
+}
+
+export type EspecialidadeUpdateToOneWithWhereWithoutConsultasInput = {
+  where?: Prisma.EspecialidadeWhereInput
+  data: Prisma.XOR<Prisma.EspecialidadeUpdateWithoutConsultasInput, Prisma.EspecialidadeUncheckedUpdateWithoutConsultasInput>
+}
+
+export type EspecialidadeUpdateWithoutConsultasInput = {
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  categoria?: Prisma.EspecialidadeUpdatecategoriaInput | $Enums.CategoriaEspecialidade[]
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prestadores?: Prisma.PrestadorEspecialidadeUpdateManyWithoutEspecialidadeNestedInput
+  tiposDeCirurgia?: Prisma.TipoDeCirurgiaUpdateManyWithoutEspecialidadeNestedInput
+  agendamentos?: Prisma.AgendamentoDePrestadorUpdateManyWithoutEspecialidadeNestedInput
+  encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
+  encaminhamentosComoDestino?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+}
+
+export type EspecialidadeUncheckedUpdateWithoutConsultasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  categoria?: Prisma.EspecialidadeUpdatecategoriaInput | $Enums.CategoriaEspecialidade[]
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prestadores?: Prisma.PrestadorEspecialidadeUncheckedUpdateManyWithoutEspecialidadeNestedInput
+  tiposDeCirurgia?: Prisma.TipoDeCirurgiaUncheckedUpdateManyWithoutEspecialidadeNestedInput
+  agendamentos?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
 }
@@ -743,6 +852,7 @@ export type EspecialidadeCreateWithoutEncaminhamentosComoEspecialidadeDoMedicoIn
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaCreateNestedManyWithoutEspecialidadeInput
   agendamentos?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeUncheckedCreateWithoutEncaminhamentosComoEspecialidadeDoMedicoInput = {
@@ -757,6 +867,7 @@ export type EspecialidadeUncheckedCreateWithoutEncaminhamentosComoEspecialidadeD
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaUncheckedCreateNestedManyWithoutEspecialidadeInput
   agendamentos?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeEncaminhadaInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeCreateOrConnectWithoutEncaminhamentosComoEspecialidadeDoMedicoInput = {
@@ -775,6 +886,7 @@ export type EspecialidadeCreateWithoutEncaminhamentosComoDestinoInput = {
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaCreateNestedManyWithoutEspecialidadeInput
   agendamentos?: Prisma.AgendamentoDePrestadorCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoCreateNestedManyWithoutEspecialidadeDoPrestadorInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeUncheckedCreateWithoutEncaminhamentosComoDestinoInput = {
@@ -789,6 +901,7 @@ export type EspecialidadeUncheckedCreateWithoutEncaminhamentosComoDestinoInput =
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaUncheckedCreateNestedManyWithoutEspecialidadeInput
   agendamentos?: Prisma.AgendamentoDePrestadorUncheckedCreateNestedManyWithoutEspecialidadeInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutEspecialidadeDoPrestadorInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutEspecialidadeInput
 }
 
 export type EspecialidadeCreateOrConnectWithoutEncaminhamentosComoDestinoInput = {
@@ -818,6 +931,7 @@ export type EspecialidadeUpdateWithoutEncaminhamentosComoEspecialidadeDoMedicoIn
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaUpdateManyWithoutEspecialidadeNestedInput
   agendamentos?: Prisma.AgendamentoDePrestadorUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutEspecialidadeNestedInput
 }
 
 export type EspecialidadeUncheckedUpdateWithoutEncaminhamentosComoEspecialidadeDoMedicoInput = {
@@ -832,6 +946,7 @@ export type EspecialidadeUncheckedUpdateWithoutEncaminhamentosComoEspecialidadeD
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaUncheckedUpdateManyWithoutEspecialidadeNestedInput
   agendamentos?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoDestino?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeEncaminhadaNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutEspecialidadeNestedInput
 }
 
 export type EspecialidadeUpsertWithoutEncaminhamentosComoDestinoInput = {
@@ -856,6 +971,7 @@ export type EspecialidadeUpdateWithoutEncaminhamentosComoDestinoInput = {
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaUpdateManyWithoutEspecialidadeNestedInput
   agendamentos?: Prisma.AgendamentoDePrestadorUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutEspecialidadeNestedInput
 }
 
 export type EspecialidadeUncheckedUpdateWithoutEncaminhamentosComoDestinoInput = {
@@ -870,6 +986,7 @@ export type EspecialidadeUncheckedUpdateWithoutEncaminhamentosComoDestinoInput =
   tiposDeCirurgia?: Prisma.TipoDeCirurgiaUncheckedUpdateManyWithoutEspecialidadeNestedInput
   agendamentos?: Prisma.AgendamentoDePrestadorUncheckedUpdateManyWithoutEspecialidadeNestedInput
   encaminhamentosComoEspecialidadeDoMedico?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeDoPrestadorNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutEspecialidadeNestedInput
 }
 
 
@@ -883,6 +1000,7 @@ export type EspecialidadeCountOutputType = {
   agendamentos: number
   encaminhamentosComoEspecialidadeDoMedico: number
   encaminhamentosComoDestino: number
+  consultas: number
 }
 
 export type EspecialidadeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -891,6 +1009,7 @@ export type EspecialidadeCountOutputTypeSelect<ExtArgs extends runtime.Types.Ext
   agendamentos?: boolean | EspecialidadeCountOutputTypeCountAgendamentosArgs
   encaminhamentosComoEspecialidadeDoMedico?: boolean | EspecialidadeCountOutputTypeCountEncaminhamentosComoEspecialidadeDoMedicoArgs
   encaminhamentosComoDestino?: boolean | EspecialidadeCountOutputTypeCountEncaminhamentosComoDestinoArgs
+  consultas?: boolean | EspecialidadeCountOutputTypeCountConsultasArgs
 }
 
 /**
@@ -938,6 +1057,13 @@ export type EspecialidadeCountOutputTypeCountEncaminhamentosComoDestinoArgs<ExtA
   where?: Prisma.EncaminhamentoWhereInput
 }
 
+/**
+ * EspecialidadeCountOutputType without action
+ */
+export type EspecialidadeCountOutputTypeCountConsultasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConsultaWhereInput
+}
+
 
 export type EspecialidadeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -952,6 +1078,7 @@ export type EspecialidadeSelect<ExtArgs extends runtime.Types.Extensions.Interna
   agendamentos?: boolean | Prisma.Especialidade$agendamentosArgs<ExtArgs>
   encaminhamentosComoEspecialidadeDoMedico?: boolean | Prisma.Especialidade$encaminhamentosComoEspecialidadeDoMedicoArgs<ExtArgs>
   encaminhamentosComoDestino?: boolean | Prisma.Especialidade$encaminhamentosComoDestinoArgs<ExtArgs>
+  consultas?: boolean | Prisma.Especialidade$consultasArgs<ExtArgs>
   _count?: boolean | Prisma.EspecialidadeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["especialidade"]>
 
@@ -992,6 +1119,7 @@ export type EspecialidadeInclude<ExtArgs extends runtime.Types.Extensions.Intern
   agendamentos?: boolean | Prisma.Especialidade$agendamentosArgs<ExtArgs>
   encaminhamentosComoEspecialidadeDoMedico?: boolean | Prisma.Especialidade$encaminhamentosComoEspecialidadeDoMedicoArgs<ExtArgs>
   encaminhamentosComoDestino?: boolean | Prisma.Especialidade$encaminhamentosComoDestinoArgs<ExtArgs>
+  consultas?: boolean | Prisma.Especialidade$consultasArgs<ExtArgs>
   _count?: boolean | Prisma.EspecialidadeCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EspecialidadeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1005,6 +1133,7 @@ export type $EspecialidadePayload<ExtArgs extends runtime.Types.Extensions.Inter
     agendamentos: Prisma.$AgendamentoDePrestadorPayload<ExtArgs>[]
     encaminhamentosComoEspecialidadeDoMedico: Prisma.$EncaminhamentoPayload<ExtArgs>[]
     encaminhamentosComoDestino: Prisma.$EncaminhamentoPayload<ExtArgs>[]
+    consultas: Prisma.$ConsultaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1413,6 +1542,7 @@ export interface Prisma__EspecialidadeClient<T, Null = never, ExtArgs extends ru
   agendamentos<T extends Prisma.Especialidade$agendamentosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Especialidade$agendamentosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgendamentoDePrestadorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   encaminhamentosComoEspecialidadeDoMedico<T extends Prisma.Especialidade$encaminhamentosComoEspecialidadeDoMedicoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Especialidade$encaminhamentosComoEspecialidadeDoMedicoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncaminhamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   encaminhamentosComoDestino<T extends Prisma.Especialidade$encaminhamentosComoDestinoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Especialidade$encaminhamentosComoDestinoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncaminhamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  consultas<T extends Prisma.Especialidade$consultasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Especialidade$consultasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsultaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1959,6 +2089,30 @@ export type Especialidade$encaminhamentosComoDestinoArgs<ExtArgs extends runtime
   take?: number
   skip?: number
   distinct?: Prisma.EncaminhamentoScalarFieldEnum | Prisma.EncaminhamentoScalarFieldEnum[]
+}
+
+/**
+ * Especialidade.consultas
+ */
+export type Especialidade$consultasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Consulta
+   */
+  select?: Prisma.ConsultaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Consulta
+   */
+  omit?: Prisma.ConsultaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsultaInclude<ExtArgs> | null
+  where?: Prisma.ConsultaWhereInput
+  orderBy?: Prisma.ConsultaOrderByWithRelationInput | Prisma.ConsultaOrderByWithRelationInput[]
+  cursor?: Prisma.ConsultaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConsultaScalarFieldEnum | Prisma.ConsultaScalarFieldEnum[]
 }
 
 /**

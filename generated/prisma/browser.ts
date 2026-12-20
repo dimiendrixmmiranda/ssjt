@@ -78,6 +78,16 @@ export type AgendamentoDePrestador = Prisma.AgendamentoDePrestadorModel
  */
 export type Paciente = Prisma.PacienteModel
 /**
+ * Model Consulta
+ * 
+ */
+export type Consulta = Prisma.ConsultaModel
+/**
+ * Model PreConsulta
+ * 
+ */
+export type PreConsulta = Prisma.PreConsultaModel
+/**
  * Model Encaminhamento
  * 
  */

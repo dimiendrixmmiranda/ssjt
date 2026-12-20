@@ -446,7 +446,7 @@ export default function Page() {
                     break
                 case "ETIQUETA_DR_EDSON_GINECO":
                     documento = pdf(
-                        <EtiquetaAdrianaGineco
+                        <EtiquetaEdsonGineco
                             local={nomeLocalSelecionado}
                             quantidade={quantidade}
                             data={dataDaConsulta}

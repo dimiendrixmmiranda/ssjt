@@ -15,7 +15,8 @@ export const TipoDeConta = {
   ENFERMEIRO: 'ENFERMEIRO',
   RECEPCAO: 'RECEPCAO',
   ESTAGIARIO: 'ESTAGIARIO',
-  AGENTE_COMUNITARIO: 'AGENTE_COMUNITARIO'
+  AGENTE_COMUNITARIO: 'AGENTE_COMUNITARIO',
+  MEDICO: 'MEDICO'
 } as const
 
 export type TipoDeConta = (typeof TipoDeConta)[keyof typeof TipoDeConta]
@@ -281,6 +282,15 @@ export const Convenio = {
 } as const
 
 export type Convenio = (typeof Convenio)[keyof typeof Convenio]
+
+
+export const StatusConsulta = {
+  EM_ANDAMENTO: 'EM_ANDAMENTO',
+  FINALIZADA: 'FINALIZADA',
+  CANCELADA: 'CANCELADA'
+} as const
+
+export type StatusConsulta = (typeof StatusConsulta)[keyof typeof StatusConsulta]
 
 
 export const SituacaoDeEncaminhamento = {

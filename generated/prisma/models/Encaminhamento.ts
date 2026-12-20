@@ -37,6 +37,7 @@ export type EncaminhamentoAvgAggregateOutputType = {
   membroProcedimentoId: number | null
   prestadorExecutanteId: number | null
   localDeAtendimentoId: number | null
+  consultaId: number | null
 }
 
 export type EncaminhamentoSumAggregateOutputType = {
@@ -50,6 +51,7 @@ export type EncaminhamentoSumAggregateOutputType = {
   membroProcedimentoId: number | null
   prestadorExecutanteId: number | null
   localDeAtendimentoId: number | null
+  consultaId: number | null
 }
 
 export type EncaminhamentoMinAggregateOutputType = {
@@ -77,6 +79,7 @@ export type EncaminhamentoMinAggregateOutputType = {
   horarioDeAgendamento: string | null
   prestadorExecutanteId: number | null
   localDeAtendimentoId: number | null
+  consultaId: number | null
   cid: string | null
   dadosClinicos: string | null
   editadoUmaVez: boolean | null
@@ -109,6 +112,7 @@ export type EncaminhamentoMaxAggregateOutputType = {
   horarioDeAgendamento: string | null
   prestadorExecutanteId: number | null
   localDeAtendimentoId: number | null
+  consultaId: number | null
   cid: string | null
   dadosClinicos: string | null
   editadoUmaVez: boolean | null
@@ -141,6 +145,7 @@ export type EncaminhamentoCountAggregateOutputType = {
   horarioDeAgendamento: number
   prestadorExecutanteId: number
   localDeAtendimentoId: number
+  consultaId: number
   cid: number
   dadosClinicos: number
   editadoUmaVez: number
@@ -161,6 +166,7 @@ export type EncaminhamentoAvgAggregateInputType = {
   membroProcedimentoId?: true
   prestadorExecutanteId?: true
   localDeAtendimentoId?: true
+  consultaId?: true
 }
 
 export type EncaminhamentoSumAggregateInputType = {
@@ -174,6 +180,7 @@ export type EncaminhamentoSumAggregateInputType = {
   membroProcedimentoId?: true
   prestadorExecutanteId?: true
   localDeAtendimentoId?: true
+  consultaId?: true
 }
 
 export type EncaminhamentoMinAggregateInputType = {
@@ -201,6 +208,7 @@ export type EncaminhamentoMinAggregateInputType = {
   horarioDeAgendamento?: true
   prestadorExecutanteId?: true
   localDeAtendimentoId?: true
+  consultaId?: true
   cid?: true
   dadosClinicos?: true
   editadoUmaVez?: true
@@ -233,6 +241,7 @@ export type EncaminhamentoMaxAggregateInputType = {
   horarioDeAgendamento?: true
   prestadorExecutanteId?: true
   localDeAtendimentoId?: true
+  consultaId?: true
   cid?: true
   dadosClinicos?: true
   editadoUmaVez?: true
@@ -265,6 +274,7 @@ export type EncaminhamentoCountAggregateInputType = {
   horarioDeAgendamento?: true
   prestadorExecutanteId?: true
   localDeAtendimentoId?: true
+  consultaId?: true
   cid?: true
   dadosClinicos?: true
   editadoUmaVez?: true
@@ -384,6 +394,7 @@ export type EncaminhamentoGroupByOutputType = {
   horarioDeAgendamento: string | null
   prestadorExecutanteId: number | null
   localDeAtendimentoId: number | null
+  consultaId: number | null
   cid: string | null
   dadosClinicos: string | null
   editadoUmaVez: boolean
@@ -439,6 +450,7 @@ export type EncaminhamentoWhereInput = {
   horarioDeAgendamento?: Prisma.StringNullableFilter<"Encaminhamento"> | string | null
   prestadorExecutanteId?: Prisma.IntNullableFilter<"Encaminhamento"> | number | null
   localDeAtendimentoId?: Prisma.IntNullableFilter<"Encaminhamento"> | number | null
+  consultaId?: Prisma.IntNullableFilter<"Encaminhamento"> | number | null
   cid?: Prisma.StringNullableFilter<"Encaminhamento"> | string | null
   dadosClinicos?: Prisma.StringNullableFilter<"Encaminhamento"> | string | null
   editadoUmaVez?: Prisma.BoolFilter<"Encaminhamento"> | boolean
@@ -453,6 +465,7 @@ export type EncaminhamentoWhereInput = {
   membroProcedimento?: Prisma.XOR<Prisma.MembroProcedimentoNullableScalarRelationFilter, Prisma.MembroProcedimentoWhereInput> | null
   prestadorExecutante?: Prisma.XOR<Prisma.PrestadorNullableScalarRelationFilter, Prisma.PrestadorWhereInput> | null
   localDeAtendimento?: Prisma.XOR<Prisma.LocalNullableScalarRelationFilter, Prisma.LocalWhereInput> | null
+  consulta?: Prisma.XOR<Prisma.ConsultaNullableScalarRelationFilter, Prisma.ConsultaWhereInput> | null
 }
 
 export type EncaminhamentoOrderByWithRelationInput = {
@@ -480,6 +493,7 @@ export type EncaminhamentoOrderByWithRelationInput = {
   horarioDeAgendamento?: Prisma.SortOrderInput | Prisma.SortOrder
   prestadorExecutanteId?: Prisma.SortOrderInput | Prisma.SortOrder
   localDeAtendimentoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  consultaId?: Prisma.SortOrderInput | Prisma.SortOrder
   cid?: Prisma.SortOrderInput | Prisma.SortOrder
   dadosClinicos?: Prisma.SortOrderInput | Prisma.SortOrder
   editadoUmaVez?: Prisma.SortOrder
@@ -494,6 +508,7 @@ export type EncaminhamentoOrderByWithRelationInput = {
   membroProcedimento?: Prisma.MembroProcedimentoOrderByWithRelationInput
   prestadorExecutante?: Prisma.PrestadorOrderByWithRelationInput
   localDeAtendimento?: Prisma.LocalOrderByWithRelationInput
+  consulta?: Prisma.ConsultaOrderByWithRelationInput
 }
 
 export type EncaminhamentoWhereUniqueInput = Prisma.AtLeast<{
@@ -524,6 +539,7 @@ export type EncaminhamentoWhereUniqueInput = Prisma.AtLeast<{
   horarioDeAgendamento?: Prisma.StringNullableFilter<"Encaminhamento"> | string | null
   prestadorExecutanteId?: Prisma.IntNullableFilter<"Encaminhamento"> | number | null
   localDeAtendimentoId?: Prisma.IntNullableFilter<"Encaminhamento"> | number | null
+  consultaId?: Prisma.IntNullableFilter<"Encaminhamento"> | number | null
   cid?: Prisma.StringNullableFilter<"Encaminhamento"> | string | null
   dadosClinicos?: Prisma.StringNullableFilter<"Encaminhamento"> | string | null
   editadoUmaVez?: Prisma.BoolFilter<"Encaminhamento"> | boolean
@@ -538,6 +554,7 @@ export type EncaminhamentoWhereUniqueInput = Prisma.AtLeast<{
   membroProcedimento?: Prisma.XOR<Prisma.MembroProcedimentoNullableScalarRelationFilter, Prisma.MembroProcedimentoWhereInput> | null
   prestadorExecutante?: Prisma.XOR<Prisma.PrestadorNullableScalarRelationFilter, Prisma.PrestadorWhereInput> | null
   localDeAtendimento?: Prisma.XOR<Prisma.LocalNullableScalarRelationFilter, Prisma.LocalWhereInput> | null
+  consulta?: Prisma.XOR<Prisma.ConsultaNullableScalarRelationFilter, Prisma.ConsultaWhereInput> | null
 }, "id">
 
 export type EncaminhamentoOrderByWithAggregationInput = {
@@ -565,6 +582,7 @@ export type EncaminhamentoOrderByWithAggregationInput = {
   horarioDeAgendamento?: Prisma.SortOrderInput | Prisma.SortOrder
   prestadorExecutanteId?: Prisma.SortOrderInput | Prisma.SortOrder
   localDeAtendimentoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  consultaId?: Prisma.SortOrderInput | Prisma.SortOrder
   cid?: Prisma.SortOrderInput | Prisma.SortOrder
   dadosClinicos?: Prisma.SortOrderInput | Prisma.SortOrder
   editadoUmaVez?: Prisma.SortOrder
@@ -605,6 +623,7 @@ export type EncaminhamentoScalarWhereWithAggregatesInput = {
   horarioDeAgendamento?: Prisma.StringNullableWithAggregatesFilter<"Encaminhamento"> | string | null
   prestadorExecutanteId?: Prisma.IntNullableWithAggregatesFilter<"Encaminhamento"> | number | null
   localDeAtendimentoId?: Prisma.IntNullableWithAggregatesFilter<"Encaminhamento"> | number | null
+  consultaId?: Prisma.IntNullableWithAggregatesFilter<"Encaminhamento"> | number | null
   cid?: Prisma.StringNullableWithAggregatesFilter<"Encaminhamento"> | string | null
   dadosClinicos?: Prisma.StringNullableWithAggregatesFilter<"Encaminhamento"> | string | null
   editadoUmaVez?: Prisma.BoolWithAggregatesFilter<"Encaminhamento"> | boolean
@@ -613,7 +632,6 @@ export type EncaminhamentoScalarWhereWithAggregatesInput = {
 }
 
 export type EncaminhamentoCreateInput = {
-  id: number
   tipo: $Enums.TipoDeEncaminhamento
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -642,10 +660,11 @@ export type EncaminhamentoCreateInput = {
   membroProcedimento?: Prisma.MembroProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   prestadorExecutante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosExecutadosInput
   localDeAtendimento?: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeAtendimentoInput
+  consulta?: Prisma.ConsultaCreateNestedOneWithoutEncaminhamentosInput
 }
 
 export type EncaminhamentoUncheckedCreateInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -669,6 +688,7 @@ export type EncaminhamentoUncheckedCreateInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -677,7 +697,6 @@ export type EncaminhamentoUncheckedCreateInput = {
 }
 
 export type EncaminhamentoUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -706,6 +725,7 @@ export type EncaminhamentoUpdateInput = {
   membroProcedimento?: Prisma.MembroProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   prestadorExecutante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosExecutadosNestedInput
   localDeAtendimento?: Prisma.LocalUpdateOneWithoutEncaminhamentosDeAtendimentoNestedInput
+  consulta?: Prisma.ConsultaUpdateOneWithoutEncaminhamentosNestedInput
 }
 
 export type EncaminhamentoUncheckedUpdateInput = {
@@ -733,6 +753,7 @@ export type EncaminhamentoUncheckedUpdateInput = {
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -741,7 +762,7 @@ export type EncaminhamentoUncheckedUpdateInput = {
 }
 
 export type EncaminhamentoCreateManyInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -765,6 +786,7 @@ export type EncaminhamentoCreateManyInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -773,7 +795,6 @@ export type EncaminhamentoCreateManyInput = {
 }
 
 export type EncaminhamentoUpdateManyMutationInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -820,6 +841,7 @@ export type EncaminhamentoUncheckedUpdateManyInput = {
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -862,6 +884,7 @@ export type EncaminhamentoCountOrderByAggregateInput = {
   horarioDeAgendamento?: Prisma.SortOrder
   prestadorExecutanteId?: Prisma.SortOrder
   localDeAtendimentoId?: Prisma.SortOrder
+  consultaId?: Prisma.SortOrder
   cid?: Prisma.SortOrder
   dadosClinicos?: Prisma.SortOrder
   editadoUmaVez?: Prisma.SortOrder
@@ -880,6 +903,7 @@ export type EncaminhamentoAvgOrderByAggregateInput = {
   membroProcedimentoId?: Prisma.SortOrder
   prestadorExecutanteId?: Prisma.SortOrder
   localDeAtendimentoId?: Prisma.SortOrder
+  consultaId?: Prisma.SortOrder
 }
 
 export type EncaminhamentoMaxOrderByAggregateInput = {
@@ -907,6 +931,7 @@ export type EncaminhamentoMaxOrderByAggregateInput = {
   horarioDeAgendamento?: Prisma.SortOrder
   prestadorExecutanteId?: Prisma.SortOrder
   localDeAtendimentoId?: Prisma.SortOrder
+  consultaId?: Prisma.SortOrder
   cid?: Prisma.SortOrder
   dadosClinicos?: Prisma.SortOrder
   editadoUmaVez?: Prisma.SortOrder
@@ -939,6 +964,7 @@ export type EncaminhamentoMinOrderByAggregateInput = {
   horarioDeAgendamento?: Prisma.SortOrder
   prestadorExecutanteId?: Prisma.SortOrder
   localDeAtendimentoId?: Prisma.SortOrder
+  consultaId?: Prisma.SortOrder
   cid?: Prisma.SortOrder
   dadosClinicos?: Prisma.SortOrder
   editadoUmaVez?: Prisma.SortOrder
@@ -957,6 +983,7 @@ export type EncaminhamentoSumOrderByAggregateInput = {
   membroProcedimentoId?: Prisma.SortOrder
   prestadorExecutanteId?: Prisma.SortOrder
   localDeAtendimentoId?: Prisma.SortOrder
+  consultaId?: Prisma.SortOrder
 }
 
 export type EncaminhamentoCreateNestedManyWithoutUnidadeDeOrigemInput = {
@@ -1337,6 +1364,48 @@ export type EncaminhamentoUncheckedUpdateManyWithoutPacienteNestedInput = {
   deleteMany?: Prisma.EncaminhamentoScalarWhereInput | Prisma.EncaminhamentoScalarWhereInput[]
 }
 
+export type EncaminhamentoCreateNestedManyWithoutConsultaInput = {
+  create?: Prisma.XOR<Prisma.EncaminhamentoCreateWithoutConsultaInput, Prisma.EncaminhamentoUncheckedCreateWithoutConsultaInput> | Prisma.EncaminhamentoCreateWithoutConsultaInput[] | Prisma.EncaminhamentoUncheckedCreateWithoutConsultaInput[]
+  connectOrCreate?: Prisma.EncaminhamentoCreateOrConnectWithoutConsultaInput | Prisma.EncaminhamentoCreateOrConnectWithoutConsultaInput[]
+  createMany?: Prisma.EncaminhamentoCreateManyConsultaInputEnvelope
+  connect?: Prisma.EncaminhamentoWhereUniqueInput | Prisma.EncaminhamentoWhereUniqueInput[]
+}
+
+export type EncaminhamentoUncheckedCreateNestedManyWithoutConsultaInput = {
+  create?: Prisma.XOR<Prisma.EncaminhamentoCreateWithoutConsultaInput, Prisma.EncaminhamentoUncheckedCreateWithoutConsultaInput> | Prisma.EncaminhamentoCreateWithoutConsultaInput[] | Prisma.EncaminhamentoUncheckedCreateWithoutConsultaInput[]
+  connectOrCreate?: Prisma.EncaminhamentoCreateOrConnectWithoutConsultaInput | Prisma.EncaminhamentoCreateOrConnectWithoutConsultaInput[]
+  createMany?: Prisma.EncaminhamentoCreateManyConsultaInputEnvelope
+  connect?: Prisma.EncaminhamentoWhereUniqueInput | Prisma.EncaminhamentoWhereUniqueInput[]
+}
+
+export type EncaminhamentoUpdateManyWithoutConsultaNestedInput = {
+  create?: Prisma.XOR<Prisma.EncaminhamentoCreateWithoutConsultaInput, Prisma.EncaminhamentoUncheckedCreateWithoutConsultaInput> | Prisma.EncaminhamentoCreateWithoutConsultaInput[] | Prisma.EncaminhamentoUncheckedCreateWithoutConsultaInput[]
+  connectOrCreate?: Prisma.EncaminhamentoCreateOrConnectWithoutConsultaInput | Prisma.EncaminhamentoCreateOrConnectWithoutConsultaInput[]
+  upsert?: Prisma.EncaminhamentoUpsertWithWhereUniqueWithoutConsultaInput | Prisma.EncaminhamentoUpsertWithWhereUniqueWithoutConsultaInput[]
+  createMany?: Prisma.EncaminhamentoCreateManyConsultaInputEnvelope
+  set?: Prisma.EncaminhamentoWhereUniqueInput | Prisma.EncaminhamentoWhereUniqueInput[]
+  disconnect?: Prisma.EncaminhamentoWhereUniqueInput | Prisma.EncaminhamentoWhereUniqueInput[]
+  delete?: Prisma.EncaminhamentoWhereUniqueInput | Prisma.EncaminhamentoWhereUniqueInput[]
+  connect?: Prisma.EncaminhamentoWhereUniqueInput | Prisma.EncaminhamentoWhereUniqueInput[]
+  update?: Prisma.EncaminhamentoUpdateWithWhereUniqueWithoutConsultaInput | Prisma.EncaminhamentoUpdateWithWhereUniqueWithoutConsultaInput[]
+  updateMany?: Prisma.EncaminhamentoUpdateManyWithWhereWithoutConsultaInput | Prisma.EncaminhamentoUpdateManyWithWhereWithoutConsultaInput[]
+  deleteMany?: Prisma.EncaminhamentoScalarWhereInput | Prisma.EncaminhamentoScalarWhereInput[]
+}
+
+export type EncaminhamentoUncheckedUpdateManyWithoutConsultaNestedInput = {
+  create?: Prisma.XOR<Prisma.EncaminhamentoCreateWithoutConsultaInput, Prisma.EncaminhamentoUncheckedCreateWithoutConsultaInput> | Prisma.EncaminhamentoCreateWithoutConsultaInput[] | Prisma.EncaminhamentoUncheckedCreateWithoutConsultaInput[]
+  connectOrCreate?: Prisma.EncaminhamentoCreateOrConnectWithoutConsultaInput | Prisma.EncaminhamentoCreateOrConnectWithoutConsultaInput[]
+  upsert?: Prisma.EncaminhamentoUpsertWithWhereUniqueWithoutConsultaInput | Prisma.EncaminhamentoUpsertWithWhereUniqueWithoutConsultaInput[]
+  createMany?: Prisma.EncaminhamentoCreateManyConsultaInputEnvelope
+  set?: Prisma.EncaminhamentoWhereUniqueInput | Prisma.EncaminhamentoWhereUniqueInput[]
+  disconnect?: Prisma.EncaminhamentoWhereUniqueInput | Prisma.EncaminhamentoWhereUniqueInput[]
+  delete?: Prisma.EncaminhamentoWhereUniqueInput | Prisma.EncaminhamentoWhereUniqueInput[]
+  connect?: Prisma.EncaminhamentoWhereUniqueInput | Prisma.EncaminhamentoWhereUniqueInput[]
+  update?: Prisma.EncaminhamentoUpdateWithWhereUniqueWithoutConsultaInput | Prisma.EncaminhamentoUpdateWithWhereUniqueWithoutConsultaInput[]
+  updateMany?: Prisma.EncaminhamentoUpdateManyWithWhereWithoutConsultaInput | Prisma.EncaminhamentoUpdateManyWithWhereWithoutConsultaInput[]
+  deleteMany?: Prisma.EncaminhamentoScalarWhereInput | Prisma.EncaminhamentoScalarWhereInput[]
+}
+
 export type EnumTipoDeEncaminhamentoFieldUpdateOperationsInput = {
   set?: $Enums.TipoDeEncaminhamento
 }
@@ -1358,7 +1427,6 @@ export type NullableEnumLadoDoCorpoFieldUpdateOperationsInput = {
 }
 
 export type EncaminhamentoCreateWithoutUnidadeDeOrigemInput = {
-  id: number
   tipo: $Enums.TipoDeEncaminhamento
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -1386,10 +1454,11 @@ export type EncaminhamentoCreateWithoutUnidadeDeOrigemInput = {
   membroProcedimento?: Prisma.MembroProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   prestadorExecutante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosExecutadosInput
   localDeAtendimento?: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeAtendimentoInput
+  consulta?: Prisma.ConsultaCreateNestedOneWithoutEncaminhamentosInput
 }
 
 export type EncaminhamentoUncheckedCreateWithoutUnidadeDeOrigemInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   dataDeEntrada: Date | string
@@ -1412,6 +1481,7 @@ export type EncaminhamentoUncheckedCreateWithoutUnidadeDeOrigemInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -1430,7 +1500,6 @@ export type EncaminhamentoCreateManyUnidadeDeOrigemInputEnvelope = {
 }
 
 export type EncaminhamentoCreateWithoutLocalDeAtendimentoInput = {
-  id: number
   tipo: $Enums.TipoDeEncaminhamento
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -1458,10 +1527,11 @@ export type EncaminhamentoCreateWithoutLocalDeAtendimentoInput = {
   procedimento?: Prisma.ProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   membroProcedimento?: Prisma.MembroProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   prestadorExecutante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosExecutadosInput
+  consulta?: Prisma.ConsultaCreateNestedOneWithoutEncaminhamentosInput
 }
 
 export type EncaminhamentoUncheckedCreateWithoutLocalDeAtendimentoInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -1484,6 +1554,7 @@ export type EncaminhamentoUncheckedCreateWithoutLocalDeAtendimentoInput = {
   dataDeAgendamentoLocal?: Date | string | null
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -1545,6 +1616,7 @@ export type EncaminhamentoScalarWhereInput = {
   horarioDeAgendamento?: Prisma.StringNullableFilter<"Encaminhamento"> | string | null
   prestadorExecutanteId?: Prisma.IntNullableFilter<"Encaminhamento"> | number | null
   localDeAtendimentoId?: Prisma.IntNullableFilter<"Encaminhamento"> | number | null
+  consultaId?: Prisma.IntNullableFilter<"Encaminhamento"> | number | null
   cid?: Prisma.StringNullableFilter<"Encaminhamento"> | string | null
   dadosClinicos?: Prisma.StringNullableFilter<"Encaminhamento"> | string | null
   editadoUmaVez?: Prisma.BoolFilter<"Encaminhamento"> | boolean
@@ -1569,7 +1641,6 @@ export type EncaminhamentoUpdateManyWithWhereWithoutLocalDeAtendimentoInput = {
 }
 
 export type EncaminhamentoCreateWithoutEspecialidadeDoPrestadorInput = {
-  id: number
   tipo: $Enums.TipoDeEncaminhamento
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -1597,10 +1668,11 @@ export type EncaminhamentoCreateWithoutEspecialidadeDoPrestadorInput = {
   membroProcedimento?: Prisma.MembroProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   prestadorExecutante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosExecutadosInput
   localDeAtendimento?: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeAtendimentoInput
+  consulta?: Prisma.ConsultaCreateNestedOneWithoutEncaminhamentosInput
 }
 
 export type EncaminhamentoUncheckedCreateWithoutEspecialidadeDoPrestadorInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -1623,6 +1695,7 @@ export type EncaminhamentoUncheckedCreateWithoutEspecialidadeDoPrestadorInput = 
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -1641,7 +1714,6 @@ export type EncaminhamentoCreateManyEspecialidadeDoPrestadorInputEnvelope = {
 }
 
 export type EncaminhamentoCreateWithoutEspecialidadeEncaminhadaInput = {
-  id: number
   tipo: $Enums.TipoDeEncaminhamento
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -1669,10 +1741,11 @@ export type EncaminhamentoCreateWithoutEspecialidadeEncaminhadaInput = {
   membroProcedimento?: Prisma.MembroProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   prestadorExecutante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosExecutadosInput
   localDeAtendimento?: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeAtendimentoInput
+  consulta?: Prisma.ConsultaCreateNestedOneWithoutEncaminhamentosInput
 }
 
 export type EncaminhamentoUncheckedCreateWithoutEspecialidadeEncaminhadaInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -1695,6 +1768,7 @@ export type EncaminhamentoUncheckedCreateWithoutEspecialidadeEncaminhadaInput = 
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -1745,7 +1819,6 @@ export type EncaminhamentoUpdateManyWithWhereWithoutEspecialidadeEncaminhadaInpu
 }
 
 export type EncaminhamentoCreateWithoutProcedimentoInput = {
-  id: number
   tipo: $Enums.TipoDeEncaminhamento
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -1773,10 +1846,11 @@ export type EncaminhamentoCreateWithoutProcedimentoInput = {
   membroProcedimento?: Prisma.MembroProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   prestadorExecutante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosExecutadosInput
   localDeAtendimento?: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeAtendimentoInput
+  consulta?: Prisma.ConsultaCreateNestedOneWithoutEncaminhamentosInput
 }
 
 export type EncaminhamentoUncheckedCreateWithoutProcedimentoInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -1799,6 +1873,7 @@ export type EncaminhamentoUncheckedCreateWithoutProcedimentoInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -1833,7 +1908,6 @@ export type EncaminhamentoUpdateManyWithWhereWithoutProcedimentoInput = {
 }
 
 export type EncaminhamentoCreateWithoutMembroProcedimentoInput = {
-  id: number
   tipo: $Enums.TipoDeEncaminhamento
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -1861,10 +1935,11 @@ export type EncaminhamentoCreateWithoutMembroProcedimentoInput = {
   procedimento?: Prisma.ProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   prestadorExecutante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosExecutadosInput
   localDeAtendimento?: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeAtendimentoInput
+  consulta?: Prisma.ConsultaCreateNestedOneWithoutEncaminhamentosInput
 }
 
 export type EncaminhamentoUncheckedCreateWithoutMembroProcedimentoInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -1887,6 +1962,7 @@ export type EncaminhamentoUncheckedCreateWithoutMembroProcedimentoInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -1921,7 +1997,6 @@ export type EncaminhamentoUpdateManyWithWhereWithoutMembroProcedimentoInput = {
 }
 
 export type EncaminhamentoCreateWithoutMedicoSolicitanteInput = {
-  id: number
   tipo: $Enums.TipoDeEncaminhamento
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -1949,10 +2024,11 @@ export type EncaminhamentoCreateWithoutMedicoSolicitanteInput = {
   membroProcedimento?: Prisma.MembroProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   prestadorExecutante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosExecutadosInput
   localDeAtendimento?: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeAtendimentoInput
+  consulta?: Prisma.ConsultaCreateNestedOneWithoutEncaminhamentosInput
 }
 
 export type EncaminhamentoUncheckedCreateWithoutMedicoSolicitanteInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -1975,6 +2051,7 @@ export type EncaminhamentoUncheckedCreateWithoutMedicoSolicitanteInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -1993,7 +2070,6 @@ export type EncaminhamentoCreateManyMedicoSolicitanteInputEnvelope = {
 }
 
 export type EncaminhamentoCreateWithoutPrestadorExecutanteInput = {
-  id: number
   tipo: $Enums.TipoDeEncaminhamento
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -2021,10 +2097,11 @@ export type EncaminhamentoCreateWithoutPrestadorExecutanteInput = {
   procedimento?: Prisma.ProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   membroProcedimento?: Prisma.MembroProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   localDeAtendimento?: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeAtendimentoInput
+  consulta?: Prisma.ConsultaCreateNestedOneWithoutEncaminhamentosInput
 }
 
 export type EncaminhamentoUncheckedCreateWithoutPrestadorExecutanteInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -2047,6 +2124,7 @@ export type EncaminhamentoUncheckedCreateWithoutPrestadorExecutanteInput = {
   dataDeAgendamentoLocal?: Date | string | null
   horarioDeAgendamento?: string | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -2097,7 +2175,6 @@ export type EncaminhamentoUpdateManyWithWhereWithoutPrestadorExecutanteInput = {
 }
 
 export type EncaminhamentoCreateWithoutPacienteInput = {
-  id: number
   tipo: $Enums.TipoDeEncaminhamento
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -2125,10 +2202,11 @@ export type EncaminhamentoCreateWithoutPacienteInput = {
   membroProcedimento?: Prisma.MembroProcedimentoCreateNestedOneWithoutEncaminhamentosInput
   prestadorExecutante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosExecutadosInput
   localDeAtendimento?: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeAtendimentoInput
+  consulta?: Prisma.ConsultaCreateNestedOneWithoutEncaminhamentosInput
 }
 
 export type EncaminhamentoUncheckedCreateWithoutPacienteInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   unidadeDeOrigemId: number
   dataDeEntrada: Date | string
@@ -2151,6 +2229,7 @@ export type EncaminhamentoUncheckedCreateWithoutPacienteInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -2184,10 +2263,42 @@ export type EncaminhamentoUpdateManyWithWhereWithoutPacienteInput = {
   data: Prisma.XOR<Prisma.EncaminhamentoUpdateManyMutationInput, Prisma.EncaminhamentoUncheckedUpdateManyWithoutPacienteInput>
 }
 
-export type EncaminhamentoCreateManyUnidadeDeOrigemInput = {
-  id: number
+export type EncaminhamentoCreateWithoutConsultaInput = {
+  tipo: $Enums.TipoDeEncaminhamento
+  dataDeEntrada: Date | string
+  statusDeAgendamento?: $Enums.StatusDeAgendamento
+  categoria?: $Enums.CategoriaEspecialidade | null
+  tipoDeConsulta?: $Enums.TipoDeConsulta | null
+  tipoDeCirurgia?: string | null
+  lado?: $Enums.LadoDoCorpo | null
+  situacao: string
+  encaminhamentoRemarcado?: boolean
+  condicaoDeRetorno?: string | null
+  dataDoRetorno?: Date | string | null
+  dataDeSaida?: Date | string | null
+  dataDeAgendamentoLocal?: Date | string | null
+  horarioDeAgendamento?: string | null
+  cid?: string | null
+  dadosClinicos?: string | null
+  editadoUmaVez?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  paciente: Prisma.PacienteCreateNestedOneWithoutEncaminhamentosInput
+  unidadeDeOrigem: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeOrigemInput
+  medicoSolicitante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosSolicitadosInput
+  especialidadeDoPrestador?: Prisma.EspecialidadeCreateNestedOneWithoutEncaminhamentosComoEspecialidadeDoMedicoInput
+  especialidadeEncaminhada?: Prisma.EspecialidadeCreateNestedOneWithoutEncaminhamentosComoDestinoInput
+  procedimento?: Prisma.ProcedimentoCreateNestedOneWithoutEncaminhamentosInput
+  membroProcedimento?: Prisma.MembroProcedimentoCreateNestedOneWithoutEncaminhamentosInput
+  prestadorExecutante?: Prisma.PrestadorCreateNestedOneWithoutEncaminhamentosExecutadosInput
+  localDeAtendimento?: Prisma.LocalCreateNestedOneWithoutEncaminhamentosDeAtendimentoInput
+}
+
+export type EncaminhamentoUncheckedCreateWithoutConsultaInput = {
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
+  unidadeDeOrigemId: number
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
   medicoSolicitanteId?: number | null
@@ -2215,8 +2326,66 @@ export type EncaminhamentoCreateManyUnidadeDeOrigemInput = {
   updatedAt?: Date | string
 }
 
+export type EncaminhamentoCreateOrConnectWithoutConsultaInput = {
+  where: Prisma.EncaminhamentoWhereUniqueInput
+  create: Prisma.XOR<Prisma.EncaminhamentoCreateWithoutConsultaInput, Prisma.EncaminhamentoUncheckedCreateWithoutConsultaInput>
+}
+
+export type EncaminhamentoCreateManyConsultaInputEnvelope = {
+  data: Prisma.EncaminhamentoCreateManyConsultaInput | Prisma.EncaminhamentoCreateManyConsultaInput[]
+  skipDuplicates?: boolean
+}
+
+export type EncaminhamentoUpsertWithWhereUniqueWithoutConsultaInput = {
+  where: Prisma.EncaminhamentoWhereUniqueInput
+  update: Prisma.XOR<Prisma.EncaminhamentoUpdateWithoutConsultaInput, Prisma.EncaminhamentoUncheckedUpdateWithoutConsultaInput>
+  create: Prisma.XOR<Prisma.EncaminhamentoCreateWithoutConsultaInput, Prisma.EncaminhamentoUncheckedCreateWithoutConsultaInput>
+}
+
+export type EncaminhamentoUpdateWithWhereUniqueWithoutConsultaInput = {
+  where: Prisma.EncaminhamentoWhereUniqueInput
+  data: Prisma.XOR<Prisma.EncaminhamentoUpdateWithoutConsultaInput, Prisma.EncaminhamentoUncheckedUpdateWithoutConsultaInput>
+}
+
+export type EncaminhamentoUpdateManyWithWhereWithoutConsultaInput = {
+  where: Prisma.EncaminhamentoScalarWhereInput
+  data: Prisma.XOR<Prisma.EncaminhamentoUpdateManyMutationInput, Prisma.EncaminhamentoUncheckedUpdateManyWithoutConsultaInput>
+}
+
+export type EncaminhamentoCreateManyUnidadeDeOrigemInput = {
+  id?: number
+  tipo: $Enums.TipoDeEncaminhamento
+  pacienteId: number
+  dataDeEntrada: Date | string
+  statusDeAgendamento?: $Enums.StatusDeAgendamento
+  medicoSolicitanteId?: number | null
+  especialidadeDoPrestadorId?: number | null
+  categoria?: $Enums.CategoriaEspecialidade | null
+  tipoDeConsulta?: $Enums.TipoDeConsulta | null
+  especialidadeEncaminhadaId?: number | null
+  tipoDeCirurgia?: string | null
+  procedimentoId?: number | null
+  membroProcedimentoId?: number | null
+  lado?: $Enums.LadoDoCorpo | null
+  situacao: string
+  encaminhamentoRemarcado?: boolean
+  condicaoDeRetorno?: string | null
+  dataDoRetorno?: Date | string | null
+  dataDeSaida?: Date | string | null
+  dataDeAgendamentoLocal?: Date | string | null
+  horarioDeAgendamento?: string | null
+  prestadorExecutanteId?: number | null
+  localDeAtendimentoId?: number | null
+  consultaId?: number | null
+  cid?: string | null
+  dadosClinicos?: string | null
+  editadoUmaVez?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
 export type EncaminhamentoCreateManyLocalDeAtendimentoInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -2239,6 +2408,7 @@ export type EncaminhamentoCreateManyLocalDeAtendimentoInput = {
   dataDeAgendamentoLocal?: Date | string | null
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -2247,7 +2417,6 @@ export type EncaminhamentoCreateManyLocalDeAtendimentoInput = {
 }
 
 export type EncaminhamentoUpdateWithoutUnidadeDeOrigemInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -2275,6 +2444,7 @@ export type EncaminhamentoUpdateWithoutUnidadeDeOrigemInput = {
   membroProcedimento?: Prisma.MembroProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   prestadorExecutante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosExecutadosNestedInput
   localDeAtendimento?: Prisma.LocalUpdateOneWithoutEncaminhamentosDeAtendimentoNestedInput
+  consulta?: Prisma.ConsultaUpdateOneWithoutEncaminhamentosNestedInput
 }
 
 export type EncaminhamentoUncheckedUpdateWithoutUnidadeDeOrigemInput = {
@@ -2301,6 +2471,7 @@ export type EncaminhamentoUncheckedUpdateWithoutUnidadeDeOrigemInput = {
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2332,6 +2503,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutUnidadeDeOrigemInput = {
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2340,7 +2512,6 @@ export type EncaminhamentoUncheckedUpdateManyWithoutUnidadeDeOrigemInput = {
 }
 
 export type EncaminhamentoUpdateWithoutLocalDeAtendimentoInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -2368,6 +2539,7 @@ export type EncaminhamentoUpdateWithoutLocalDeAtendimentoInput = {
   procedimento?: Prisma.ProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   membroProcedimento?: Prisma.MembroProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   prestadorExecutante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosExecutadosNestedInput
+  consulta?: Prisma.ConsultaUpdateOneWithoutEncaminhamentosNestedInput
 }
 
 export type EncaminhamentoUncheckedUpdateWithoutLocalDeAtendimentoInput = {
@@ -2394,6 +2566,7 @@ export type EncaminhamentoUncheckedUpdateWithoutLocalDeAtendimentoInput = {
   dataDeAgendamentoLocal?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2425,6 +2598,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutLocalDeAtendimentoInput = {
   dataDeAgendamentoLocal?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2433,7 +2607,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutLocalDeAtendimentoInput = {
 }
 
 export type EncaminhamentoCreateManyEspecialidadeDoPrestadorInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -2456,6 +2630,7 @@ export type EncaminhamentoCreateManyEspecialidadeDoPrestadorInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -2464,7 +2639,7 @@ export type EncaminhamentoCreateManyEspecialidadeDoPrestadorInput = {
 }
 
 export type EncaminhamentoCreateManyEspecialidadeEncaminhadaInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -2487,6 +2662,7 @@ export type EncaminhamentoCreateManyEspecialidadeEncaminhadaInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -2495,7 +2671,6 @@ export type EncaminhamentoCreateManyEspecialidadeEncaminhadaInput = {
 }
 
 export type EncaminhamentoUpdateWithoutEspecialidadeDoPrestadorInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -2523,6 +2698,7 @@ export type EncaminhamentoUpdateWithoutEspecialidadeDoPrestadorInput = {
   membroProcedimento?: Prisma.MembroProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   prestadorExecutante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosExecutadosNestedInput
   localDeAtendimento?: Prisma.LocalUpdateOneWithoutEncaminhamentosDeAtendimentoNestedInput
+  consulta?: Prisma.ConsultaUpdateOneWithoutEncaminhamentosNestedInput
 }
 
 export type EncaminhamentoUncheckedUpdateWithoutEspecialidadeDoPrestadorInput = {
@@ -2549,6 +2725,7 @@ export type EncaminhamentoUncheckedUpdateWithoutEspecialidadeDoPrestadorInput = 
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2580,6 +2757,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeDoPrestadorInpu
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2588,7 +2766,6 @@ export type EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeDoPrestadorInpu
 }
 
 export type EncaminhamentoUpdateWithoutEspecialidadeEncaminhadaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -2616,6 +2793,7 @@ export type EncaminhamentoUpdateWithoutEspecialidadeEncaminhadaInput = {
   membroProcedimento?: Prisma.MembroProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   prestadorExecutante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosExecutadosNestedInput
   localDeAtendimento?: Prisma.LocalUpdateOneWithoutEncaminhamentosDeAtendimentoNestedInput
+  consulta?: Prisma.ConsultaUpdateOneWithoutEncaminhamentosNestedInput
 }
 
 export type EncaminhamentoUncheckedUpdateWithoutEspecialidadeEncaminhadaInput = {
@@ -2642,6 +2820,7 @@ export type EncaminhamentoUncheckedUpdateWithoutEspecialidadeEncaminhadaInput = 
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2673,6 +2852,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeEncaminhadaInpu
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2681,7 +2861,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutEspecialidadeEncaminhadaInpu
 }
 
 export type EncaminhamentoCreateManyProcedimentoInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -2704,6 +2884,7 @@ export type EncaminhamentoCreateManyProcedimentoInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -2712,7 +2893,6 @@ export type EncaminhamentoCreateManyProcedimentoInput = {
 }
 
 export type EncaminhamentoUpdateWithoutProcedimentoInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -2740,6 +2920,7 @@ export type EncaminhamentoUpdateWithoutProcedimentoInput = {
   membroProcedimento?: Prisma.MembroProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   prestadorExecutante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosExecutadosNestedInput
   localDeAtendimento?: Prisma.LocalUpdateOneWithoutEncaminhamentosDeAtendimentoNestedInput
+  consulta?: Prisma.ConsultaUpdateOneWithoutEncaminhamentosNestedInput
 }
 
 export type EncaminhamentoUncheckedUpdateWithoutProcedimentoInput = {
@@ -2766,6 +2947,7 @@ export type EncaminhamentoUncheckedUpdateWithoutProcedimentoInput = {
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2797,6 +2979,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutProcedimentoInput = {
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2805,7 +2988,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutProcedimentoInput = {
 }
 
 export type EncaminhamentoCreateManyMembroProcedimentoInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -2828,6 +3011,7 @@ export type EncaminhamentoCreateManyMembroProcedimentoInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -2836,7 +3020,6 @@ export type EncaminhamentoCreateManyMembroProcedimentoInput = {
 }
 
 export type EncaminhamentoUpdateWithoutMembroProcedimentoInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -2864,6 +3047,7 @@ export type EncaminhamentoUpdateWithoutMembroProcedimentoInput = {
   procedimento?: Prisma.ProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   prestadorExecutante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosExecutadosNestedInput
   localDeAtendimento?: Prisma.LocalUpdateOneWithoutEncaminhamentosDeAtendimentoNestedInput
+  consulta?: Prisma.ConsultaUpdateOneWithoutEncaminhamentosNestedInput
 }
 
 export type EncaminhamentoUncheckedUpdateWithoutMembroProcedimentoInput = {
@@ -2890,6 +3074,7 @@ export type EncaminhamentoUncheckedUpdateWithoutMembroProcedimentoInput = {
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2921,6 +3106,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutMembroProcedimentoInput = {
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2929,7 +3115,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutMembroProcedimentoInput = {
 }
 
 export type EncaminhamentoCreateManyMedicoSolicitanteInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -2952,6 +3138,7 @@ export type EncaminhamentoCreateManyMedicoSolicitanteInput = {
   horarioDeAgendamento?: string | null
   prestadorExecutanteId?: number | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -2960,7 +3147,7 @@ export type EncaminhamentoCreateManyMedicoSolicitanteInput = {
 }
 
 export type EncaminhamentoCreateManyPrestadorExecutanteInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
   pacienteId: number
   unidadeDeOrigemId: number
@@ -2983,6 +3170,7 @@ export type EncaminhamentoCreateManyPrestadorExecutanteInput = {
   dataDeAgendamentoLocal?: Date | string | null
   horarioDeAgendamento?: string | null
   localDeAtendimentoId?: number | null
+  consultaId?: number | null
   cid?: string | null
   dadosClinicos?: string | null
   editadoUmaVez?: boolean
@@ -2991,7 +3179,6 @@ export type EncaminhamentoCreateManyPrestadorExecutanteInput = {
 }
 
 export type EncaminhamentoUpdateWithoutMedicoSolicitanteInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -3019,6 +3206,7 @@ export type EncaminhamentoUpdateWithoutMedicoSolicitanteInput = {
   membroProcedimento?: Prisma.MembroProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   prestadorExecutante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosExecutadosNestedInput
   localDeAtendimento?: Prisma.LocalUpdateOneWithoutEncaminhamentosDeAtendimentoNestedInput
+  consulta?: Prisma.ConsultaUpdateOneWithoutEncaminhamentosNestedInput
 }
 
 export type EncaminhamentoUncheckedUpdateWithoutMedicoSolicitanteInput = {
@@ -3045,6 +3233,7 @@ export type EncaminhamentoUncheckedUpdateWithoutMedicoSolicitanteInput = {
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3076,6 +3265,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutMedicoSolicitanteInput = {
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3084,7 +3274,6 @@ export type EncaminhamentoUncheckedUpdateManyWithoutMedicoSolicitanteInput = {
 }
 
 export type EncaminhamentoUpdateWithoutPrestadorExecutanteInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -3112,6 +3301,7 @@ export type EncaminhamentoUpdateWithoutPrestadorExecutanteInput = {
   procedimento?: Prisma.ProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   membroProcedimento?: Prisma.MembroProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
   localDeAtendimento?: Prisma.LocalUpdateOneWithoutEncaminhamentosDeAtendimentoNestedInput
+  consulta?: Prisma.ConsultaUpdateOneWithoutEncaminhamentosNestedInput
 }
 
 export type EncaminhamentoUncheckedUpdateWithoutPrestadorExecutanteInput = {
@@ -3138,6 +3328,7 @@ export type EncaminhamentoUncheckedUpdateWithoutPrestadorExecutanteInput = {
   dataDeAgendamentoLocal?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3169,6 +3360,7 @@ export type EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteInput = {
   dataDeAgendamentoLocal?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3177,8 +3369,136 @@ export type EncaminhamentoUncheckedUpdateManyWithoutPrestadorExecutanteInput = {
 }
 
 export type EncaminhamentoCreateManyPacienteInput = {
-  id: number
+  id?: number
   tipo: $Enums.TipoDeEncaminhamento
+  unidadeDeOrigemId: number
+  dataDeEntrada: Date | string
+  statusDeAgendamento?: $Enums.StatusDeAgendamento
+  medicoSolicitanteId?: number | null
+  especialidadeDoPrestadorId?: number | null
+  categoria?: $Enums.CategoriaEspecialidade | null
+  tipoDeConsulta?: $Enums.TipoDeConsulta | null
+  especialidadeEncaminhadaId?: number | null
+  tipoDeCirurgia?: string | null
+  procedimentoId?: number | null
+  membroProcedimentoId?: number | null
+  lado?: $Enums.LadoDoCorpo | null
+  situacao: string
+  encaminhamentoRemarcado?: boolean
+  condicaoDeRetorno?: string | null
+  dataDoRetorno?: Date | string | null
+  dataDeSaida?: Date | string | null
+  dataDeAgendamentoLocal?: Date | string | null
+  horarioDeAgendamento?: string | null
+  prestadorExecutanteId?: number | null
+  localDeAtendimentoId?: number | null
+  consultaId?: number | null
+  cid?: string | null
+  dadosClinicos?: string | null
+  editadoUmaVez?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EncaminhamentoUpdateWithoutPacienteInput = {
+  tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
+  dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
+  categoria?: Prisma.NullableEnumCategoriaEspecialidadeFieldUpdateOperationsInput | $Enums.CategoriaEspecialidade | null
+  tipoDeConsulta?: Prisma.NullableEnumTipoDeConsultaFieldUpdateOperationsInput | $Enums.TipoDeConsulta | null
+  tipoDeCirurgia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lado?: Prisma.NullableEnumLadoDoCorpoFieldUpdateOperationsInput | $Enums.LadoDoCorpo | null
+  situacao?: Prisma.StringFieldUpdateOperationsInput | string
+  encaminhamentoRemarcado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicaoDeRetorno?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDoRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dataDeSaida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dataDeAgendamentoLocal?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  unidadeDeOrigem?: Prisma.LocalUpdateOneRequiredWithoutEncaminhamentosDeOrigemNestedInput
+  medicoSolicitante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosSolicitadosNestedInput
+  especialidadeDoPrestador?: Prisma.EspecialidadeUpdateOneWithoutEncaminhamentosComoEspecialidadeDoMedicoNestedInput
+  especialidadeEncaminhada?: Prisma.EspecialidadeUpdateOneWithoutEncaminhamentosComoDestinoNestedInput
+  procedimento?: Prisma.ProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
+  membroProcedimento?: Prisma.MembroProcedimentoUpdateOneWithoutEncaminhamentosNestedInput
+  prestadorExecutante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosExecutadosNestedInput
+  localDeAtendimento?: Prisma.LocalUpdateOneWithoutEncaminhamentosDeAtendimentoNestedInput
+  consulta?: Prisma.ConsultaUpdateOneWithoutEncaminhamentosNestedInput
+}
+
+export type EncaminhamentoUncheckedUpdateWithoutPacienteInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
+  unidadeDeOrigemId?: Prisma.IntFieldUpdateOperationsInput | number
+  dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
+  medicoSolicitanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  especialidadeDoPrestadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  categoria?: Prisma.NullableEnumCategoriaEspecialidadeFieldUpdateOperationsInput | $Enums.CategoriaEspecialidade | null
+  tipoDeConsulta?: Prisma.NullableEnumTipoDeConsultaFieldUpdateOperationsInput | $Enums.TipoDeConsulta | null
+  especialidadeEncaminhadaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tipoDeCirurgia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  procedimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  membroProcedimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lado?: Prisma.NullableEnumLadoDoCorpoFieldUpdateOperationsInput | $Enums.LadoDoCorpo | null
+  situacao?: Prisma.StringFieldUpdateOperationsInput | string
+  encaminhamentoRemarcado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicaoDeRetorno?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDoRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dataDeSaida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dataDeAgendamentoLocal?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EncaminhamentoUncheckedUpdateManyWithoutPacienteInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
+  unidadeDeOrigemId?: Prisma.IntFieldUpdateOperationsInput | number
+  dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
+  medicoSolicitanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  especialidadeDoPrestadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  categoria?: Prisma.NullableEnumCategoriaEspecialidadeFieldUpdateOperationsInput | $Enums.CategoriaEspecialidade | null
+  tipoDeConsulta?: Prisma.NullableEnumTipoDeConsultaFieldUpdateOperationsInput | $Enums.TipoDeConsulta | null
+  especialidadeEncaminhadaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tipoDeCirurgia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  procedimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  membroProcedimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lado?: Prisma.NullableEnumLadoDoCorpoFieldUpdateOperationsInput | $Enums.LadoDoCorpo | null
+  situacao?: Prisma.StringFieldUpdateOperationsInput | string
+  encaminhamentoRemarcado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicaoDeRetorno?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDoRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dataDeSaida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dataDeAgendamentoLocal?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  horarioDeAgendamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prestadorExecutanteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  localDeAtendimentoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  consultaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dadosClinicos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EncaminhamentoCreateManyConsultaInput = {
+  id?: number
+  tipo: $Enums.TipoDeEncaminhamento
+  pacienteId: number
   unidadeDeOrigemId: number
   dataDeEntrada: Date | string
   statusDeAgendamento?: $Enums.StatusDeAgendamento
@@ -3207,8 +3527,7 @@ export type EncaminhamentoCreateManyPacienteInput = {
   updatedAt?: Date | string
 }
 
-export type EncaminhamentoUpdateWithoutPacienteInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+export type EncaminhamentoUpdateWithoutConsultaInput = {
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -3228,6 +3547,7 @@ export type EncaminhamentoUpdateWithoutPacienteInput = {
   editadoUmaVez?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paciente?: Prisma.PacienteUpdateOneRequiredWithoutEncaminhamentosNestedInput
   unidadeDeOrigem?: Prisma.LocalUpdateOneRequiredWithoutEncaminhamentosDeOrigemNestedInput
   medicoSolicitante?: Prisma.PrestadorUpdateOneWithoutEncaminhamentosSolicitadosNestedInput
   especialidadeDoPrestador?: Prisma.EspecialidadeUpdateOneWithoutEncaminhamentosComoEspecialidadeDoMedicoNestedInput
@@ -3238,9 +3558,10 @@ export type EncaminhamentoUpdateWithoutPacienteInput = {
   localDeAtendimento?: Prisma.LocalUpdateOneWithoutEncaminhamentosDeAtendimentoNestedInput
 }
 
-export type EncaminhamentoUncheckedUpdateWithoutPacienteInput = {
+export type EncaminhamentoUncheckedUpdateWithoutConsultaInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
+  pacienteId?: Prisma.IntFieldUpdateOperationsInput | number
   unidadeDeOrigemId?: Prisma.IntFieldUpdateOperationsInput | number
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -3269,9 +3590,10 @@ export type EncaminhamentoUncheckedUpdateWithoutPacienteInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type EncaminhamentoUncheckedUpdateManyWithoutPacienteInput = {
+export type EncaminhamentoUncheckedUpdateManyWithoutConsultaInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.EnumTipoDeEncaminhamentoFieldUpdateOperationsInput | $Enums.TipoDeEncaminhamento
+  pacienteId?: Prisma.IntFieldUpdateOperationsInput | number
   unidadeDeOrigemId?: Prisma.IntFieldUpdateOperationsInput | number
   dataDeEntrada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusDeAgendamento?: Prisma.EnumStatusDeAgendamentoFieldUpdateOperationsInput | $Enums.StatusDeAgendamento
@@ -3327,6 +3649,7 @@ export type EncaminhamentoSelect<ExtArgs extends runtime.Types.Extensions.Intern
   horarioDeAgendamento?: boolean
   prestadorExecutanteId?: boolean
   localDeAtendimentoId?: boolean
+  consultaId?: boolean
   cid?: boolean
   dadosClinicos?: boolean
   editadoUmaVez?: boolean
@@ -3341,6 +3664,7 @@ export type EncaminhamentoSelect<ExtArgs extends runtime.Types.Extensions.Intern
   membroProcedimento?: boolean | Prisma.Encaminhamento$membroProcedimentoArgs<ExtArgs>
   prestadorExecutante?: boolean | Prisma.Encaminhamento$prestadorExecutanteArgs<ExtArgs>
   localDeAtendimento?: boolean | Prisma.Encaminhamento$localDeAtendimentoArgs<ExtArgs>
+  consulta?: boolean | Prisma.Encaminhamento$consultaArgs<ExtArgs>
 }, ExtArgs["result"]["encaminhamento"]>
 
 export type EncaminhamentoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -3368,6 +3692,7 @@ export type EncaminhamentoSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   horarioDeAgendamento?: boolean
   prestadorExecutanteId?: boolean
   localDeAtendimentoId?: boolean
+  consultaId?: boolean
   cid?: boolean
   dadosClinicos?: boolean
   editadoUmaVez?: boolean
@@ -3382,6 +3707,7 @@ export type EncaminhamentoSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   membroProcedimento?: boolean | Prisma.Encaminhamento$membroProcedimentoArgs<ExtArgs>
   prestadorExecutante?: boolean | Prisma.Encaminhamento$prestadorExecutanteArgs<ExtArgs>
   localDeAtendimento?: boolean | Prisma.Encaminhamento$localDeAtendimentoArgs<ExtArgs>
+  consulta?: boolean | Prisma.Encaminhamento$consultaArgs<ExtArgs>
 }, ExtArgs["result"]["encaminhamento"]>
 
 export type EncaminhamentoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -3409,6 +3735,7 @@ export type EncaminhamentoSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   horarioDeAgendamento?: boolean
   prestadorExecutanteId?: boolean
   localDeAtendimentoId?: boolean
+  consultaId?: boolean
   cid?: boolean
   dadosClinicos?: boolean
   editadoUmaVez?: boolean
@@ -3423,6 +3750,7 @@ export type EncaminhamentoSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   membroProcedimento?: boolean | Prisma.Encaminhamento$membroProcedimentoArgs<ExtArgs>
   prestadorExecutante?: boolean | Prisma.Encaminhamento$prestadorExecutanteArgs<ExtArgs>
   localDeAtendimento?: boolean | Prisma.Encaminhamento$localDeAtendimentoArgs<ExtArgs>
+  consulta?: boolean | Prisma.Encaminhamento$consultaArgs<ExtArgs>
 }, ExtArgs["result"]["encaminhamento"]>
 
 export type EncaminhamentoSelectScalar = {
@@ -3450,6 +3778,7 @@ export type EncaminhamentoSelectScalar = {
   horarioDeAgendamento?: boolean
   prestadorExecutanteId?: boolean
   localDeAtendimentoId?: boolean
+  consultaId?: boolean
   cid?: boolean
   dadosClinicos?: boolean
   editadoUmaVez?: boolean
@@ -3457,7 +3786,7 @@ export type EncaminhamentoSelectScalar = {
   updatedAt?: boolean
 }
 
-export type EncaminhamentoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tipo" | "pacienteId" | "unidadeDeOrigemId" | "dataDeEntrada" | "statusDeAgendamento" | "medicoSolicitanteId" | "especialidadeDoPrestadorId" | "categoria" | "tipoDeConsulta" | "especialidadeEncaminhadaId" | "tipoDeCirurgia" | "procedimentoId" | "membroProcedimentoId" | "lado" | "situacao" | "encaminhamentoRemarcado" | "condicaoDeRetorno" | "dataDoRetorno" | "dataDeSaida" | "dataDeAgendamentoLocal" | "horarioDeAgendamento" | "prestadorExecutanteId" | "localDeAtendimentoId" | "cid" | "dadosClinicos" | "editadoUmaVez" | "createdAt" | "updatedAt", ExtArgs["result"]["encaminhamento"]>
+export type EncaminhamentoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tipo" | "pacienteId" | "unidadeDeOrigemId" | "dataDeEntrada" | "statusDeAgendamento" | "medicoSolicitanteId" | "especialidadeDoPrestadorId" | "categoria" | "tipoDeConsulta" | "especialidadeEncaminhadaId" | "tipoDeCirurgia" | "procedimentoId" | "membroProcedimentoId" | "lado" | "situacao" | "encaminhamentoRemarcado" | "condicaoDeRetorno" | "dataDoRetorno" | "dataDeSaida" | "dataDeAgendamentoLocal" | "horarioDeAgendamento" | "prestadorExecutanteId" | "localDeAtendimentoId" | "consultaId" | "cid" | "dadosClinicos" | "editadoUmaVez" | "createdAt" | "updatedAt", ExtArgs["result"]["encaminhamento"]>
 export type EncaminhamentoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   paciente?: boolean | Prisma.PacienteDefaultArgs<ExtArgs>
   unidadeDeOrigem?: boolean | Prisma.LocalDefaultArgs<ExtArgs>
@@ -3468,6 +3797,7 @@ export type EncaminhamentoInclude<ExtArgs extends runtime.Types.Extensions.Inter
   membroProcedimento?: boolean | Prisma.Encaminhamento$membroProcedimentoArgs<ExtArgs>
   prestadorExecutante?: boolean | Prisma.Encaminhamento$prestadorExecutanteArgs<ExtArgs>
   localDeAtendimento?: boolean | Prisma.Encaminhamento$localDeAtendimentoArgs<ExtArgs>
+  consulta?: boolean | Prisma.Encaminhamento$consultaArgs<ExtArgs>
 }
 export type EncaminhamentoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   paciente?: boolean | Prisma.PacienteDefaultArgs<ExtArgs>
@@ -3479,6 +3809,7 @@ export type EncaminhamentoIncludeCreateManyAndReturn<ExtArgs extends runtime.Typ
   membroProcedimento?: boolean | Prisma.Encaminhamento$membroProcedimentoArgs<ExtArgs>
   prestadorExecutante?: boolean | Prisma.Encaminhamento$prestadorExecutanteArgs<ExtArgs>
   localDeAtendimento?: boolean | Prisma.Encaminhamento$localDeAtendimentoArgs<ExtArgs>
+  consulta?: boolean | Prisma.Encaminhamento$consultaArgs<ExtArgs>
 }
 export type EncaminhamentoIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   paciente?: boolean | Prisma.PacienteDefaultArgs<ExtArgs>
@@ -3490,6 +3821,7 @@ export type EncaminhamentoIncludeUpdateManyAndReturn<ExtArgs extends runtime.Typ
   membroProcedimento?: boolean | Prisma.Encaminhamento$membroProcedimentoArgs<ExtArgs>
   prestadorExecutante?: boolean | Prisma.Encaminhamento$prestadorExecutanteArgs<ExtArgs>
   localDeAtendimento?: boolean | Prisma.Encaminhamento$localDeAtendimentoArgs<ExtArgs>
+  consulta?: boolean | Prisma.Encaminhamento$consultaArgs<ExtArgs>
 }
 
 export type $EncaminhamentoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3504,6 +3836,7 @@ export type $EncaminhamentoPayload<ExtArgs extends runtime.Types.Extensions.Inte
     membroProcedimento: Prisma.$MembroProcedimentoPayload<ExtArgs> | null
     prestadorExecutante: Prisma.$PrestadorPayload<ExtArgs> | null
     localDeAtendimento: Prisma.$LocalPayload<ExtArgs> | null
+    consulta: Prisma.$ConsultaPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -3530,6 +3863,7 @@ export type $EncaminhamentoPayload<ExtArgs extends runtime.Types.Extensions.Inte
     horarioDeAgendamento: string | null
     prestadorExecutanteId: number | null
     localDeAtendimentoId: number | null
+    consultaId: number | null
     cid: string | null
     dadosClinicos: string | null
     editadoUmaVez: boolean
@@ -3938,6 +4272,7 @@ export interface Prisma__EncaminhamentoClient<T, Null = never, ExtArgs extends r
   membroProcedimento<T extends Prisma.Encaminhamento$membroProcedimentoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encaminhamento$membroProcedimentoArgs<ExtArgs>>): Prisma.Prisma__MembroProcedimentoClient<runtime.Types.Result.GetResult<Prisma.$MembroProcedimentoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   prestadorExecutante<T extends Prisma.Encaminhamento$prestadorExecutanteArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encaminhamento$prestadorExecutanteArgs<ExtArgs>>): Prisma.Prisma__PrestadorClient<runtime.Types.Result.GetResult<Prisma.$PrestadorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   localDeAtendimento<T extends Prisma.Encaminhamento$localDeAtendimentoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encaminhamento$localDeAtendimentoArgs<ExtArgs>>): Prisma.Prisma__LocalClient<runtime.Types.Result.GetResult<Prisma.$LocalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  consulta<T extends Prisma.Encaminhamento$consultaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encaminhamento$consultaArgs<ExtArgs>>): Prisma.Prisma__ConsultaClient<runtime.Types.Result.GetResult<Prisma.$ConsultaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3991,6 +4326,7 @@ export interface EncaminhamentoFieldRefs {
   readonly horarioDeAgendamento: Prisma.FieldRef<"Encaminhamento", 'String'>
   readonly prestadorExecutanteId: Prisma.FieldRef<"Encaminhamento", 'Int'>
   readonly localDeAtendimentoId: Prisma.FieldRef<"Encaminhamento", 'Int'>
+  readonly consultaId: Prisma.FieldRef<"Encaminhamento", 'Int'>
   readonly cid: Prisma.FieldRef<"Encaminhamento", 'String'>
   readonly dadosClinicos: Prisma.FieldRef<"Encaminhamento", 'String'>
   readonly editadoUmaVez: Prisma.FieldRef<"Encaminhamento", 'Boolean'>
@@ -4527,6 +4863,25 @@ export type Encaminhamento$localDeAtendimentoArgs<ExtArgs extends runtime.Types.
    */
   include?: Prisma.LocalInclude<ExtArgs> | null
   where?: Prisma.LocalWhereInput
+}
+
+/**
+ * Encaminhamento.consulta
+ */
+export type Encaminhamento$consultaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Consulta
+   */
+  select?: Prisma.ConsultaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Consulta
+   */
+  omit?: Prisma.ConsultaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsultaInclude<ExtArgs> | null
+  where?: Prisma.ConsultaWhereInput
 }
 
 /**

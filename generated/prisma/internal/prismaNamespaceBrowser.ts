@@ -63,6 +63,8 @@ export const ModelName = {
   PrestadorProcedimento: 'PrestadorProcedimento',
   AgendamentoDePrestador: 'AgendamentoDePrestador',
   Paciente: 'Paciente',
+  Consulta: 'Consulta',
+  PreConsulta: 'PreConsulta',
   Encaminhamento: 'Encaminhamento',
   ProtocoloDeExame: 'ProtocoloDeExame',
   PacienteDoProtocoloDeExame: 'PacienteDoProtocoloDeExame',
@@ -313,6 +315,51 @@ export const PacienteScalarFieldEnum = {
 export type PacienteScalarFieldEnum = (typeof PacienteScalarFieldEnum)[keyof typeof PacienteScalarFieldEnum]
 
 
+export const ConsultaScalarFieldEnum = {
+  id: 'id',
+  pacienteId: 'pacienteId',
+  prestadorId: 'prestadorId',
+  localId: 'localId',
+  especialidadeId: 'especialidadeId',
+  tipoDeConsulta: 'tipoDeConsulta',
+  status: 'status',
+  queixas: 'queixas',
+  exameFisico: 'exameFisico',
+  diagnostico: 'diagnostico',
+  cid: 'cid',
+  conduta: 'conduta',
+  observacoes: 'observacoes',
+  dataHoraInicio: 'dataHoraInicio',
+  dataHoraFim: 'dataHoraFim',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type ConsultaScalarFieldEnum = (typeof ConsultaScalarFieldEnum)[keyof typeof ConsultaScalarFieldEnum]
+
+
+export const PreConsultaScalarFieldEnum = {
+  id: 'id',
+  consultaId: 'consultaId',
+  peso: 'peso',
+  altura: 'altura',
+  pressaoSistolica: 'pressaoSistolica',
+  pressaoDiastolica: 'pressaoDiastolica',
+  temperatura: 'temperatura',
+  frequenciaCardiaca: 'frequenciaCardiaca',
+  frequenciaRespiratoria: 'frequenciaRespiratoria',
+  saturacaoOxigenio: 'saturacaoOxigenio',
+  glicemia: 'glicemia',
+  observacoes: 'observacoes',
+  realizadoPorId: 'realizadoPorId',
+  realizadoEm: 'realizadoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type PreConsultaScalarFieldEnum = (typeof PreConsultaScalarFieldEnum)[keyof typeof PreConsultaScalarFieldEnum]
+
+
 export const EncaminhamentoScalarFieldEnum = {
   id: 'id',
   tipo: 'tipo',
@@ -338,6 +385,7 @@ export const EncaminhamentoScalarFieldEnum = {
   horarioDeAgendamento: 'horarioDeAgendamento',
   prestadorExecutanteId: 'prestadorExecutanteId',
   localDeAtendimentoId: 'localDeAtendimentoId',
+  consultaId: 'consultaId',
   cid: 'cid',
   dadosClinicos: 'dadosClinicos',
   editadoUmaVez: 'editadoUmaVez',

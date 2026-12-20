@@ -19,6 +19,7 @@ enum TipoDeConta {
   RECEPCAO
   ESTAGIARIO
   AGENTE_COMUNITARIO
+  MEDICO
 }
 
 enum TipoDeLocal {
@@ -207,6 +208,12 @@ enum Convenio{
   REDE_REFERENCIADA
 }
 
+enum StatusConsulta {
+  EM_ANDAMENTO
+  FINALIZADA
+  CANCELADA
+}
+
 model Usuario {
   id                String   @id @default(cuid())
   nome              String
@@ -224,6 +231,7 @@ model Usuario {
   
   liberacoesDeRaioX LiberacaoDeRaioX[]
   liberacoesDeRaioXInativadas LiberacaoDeRaioX[]@relation("UsuarioInativouLiberacaoRaioX")
+  preConsultasRealizadas PreConsulta[]
 
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
@@ -256,6 +264,7 @@ model Local {
   pacientes    Paciente[]
   protocolosDeExames ProtocoloDeExame[]
   agentesComunitarios AgenteComunitario[] @relation("AgentesComunitariosLocal")
+  consultas Consulta[]
 
   encaminhamentosDeOrigem Encaminhamento[] @relation("EncaminhamentoOrigem")
   encaminhamentosDeAtendimento Encaminhamento[] @relation("LocalDeAtendimentoEncaminhamento")
@@ -306,6 +315,7 @@ model Especialidade {
 
   encaminhamentosComoEspecialidadeDoMedico Encaminhamento[] @relation("EspecialidadeDoMedico")
   encaminhamentosComoDestino Encaminhamento[] @relation("EspecialidadeEncaminhada")
+  consultas Consulta[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -376,6 +386,7 @@ model Prestador {
   encaminhamentosExecutados Encaminhamento[] @relation("PrestadorExecutante")
   agendamentosDePrestadores AgendamentoDePrestador[]
   liberacoesDeRaioX LiberacaoDeRaioX[]
+  consultas Consulta[]
 
   ativo     Boolean   @default(true)
   createdAt DateTime  @default(now())
@@ -518,6 +529,7 @@ model Paciente {
 
   unidadeDeSaude Local @relation(fields: [unidadeDeSaudeId], references: [id], onDelete: Restrict)
   encaminhamentos Encaminhamento[]
+  consultas Consulta[]
 
   criadoEm DateTime @default(now())
   atualizadoEm DateTime @updatedAt
@@ -528,8 +540,92 @@ model Paciente {
   @@index([tipoDeCadastro])
 }
 
+model Consulta {
+  id Int @id @default(autoincrement())
+
+  // Paciente atendido
+  pacienteId Int
+  paciente Paciente @relation(fields: [pacienteId],references: [id],onDelete: Restrict)
+
+  // Profissional responsável
+  prestadorId Int
+  prestador Prestador @relation(fields: [prestadorId],references: [id])
+
+  // Local do atendimento
+  localId Int
+  local Local @relation(fields: [localId],references: [id])
+
+  // Especialidade do atendimento
+  especialidadeId Int?
+  especialidade Especialidade? @relation(fields: [especialidadeId],references: [id])
+
+  tipoDeConsulta TipoDeConsulta @default(PRIMEIRA_CONSULTA)
+  status StatusConsulta @default(EM_ANDAMENTO)
+
+  // Informações clínicas
+  queixas String?
+  exameFisico String?
+  diagnostico String?
+  cid String?
+  conduta String?
+  observacoes String?
+
+  // Datas
+  dataHoraInicio DateTime @default(now())
+  dataHoraFim DateTime?
+
+  // Pré-consulta
+  preConsulta PreConsulta?
+
+  // Encaminhamentos gerados durante o atendimento
+  encaminhamentos Encaminhamento[]
+
+  criadoEm DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([pacienteId])
+  @@index([prestadorId])
+  @@index([dataHoraInicio])
+  @@index([status])
+}
+
+model PreConsulta {
+  id Int @id @default(autoincrement())
+
+  consultaId Int @unique
+  consulta Consulta @relation(fields: [consultaId],references: [id],onDelete: Cascade)
+
+  // Sinais vitais
+  peso Float?
+  altura Float?
+
+  pressaoSistolica Int?
+  pressaoDiastolica Int?
+
+  temperatura Float?
+  frequenciaCardiaca Int?
+  frequenciaRespiratoria Int?
+  saturacaoOxigenio Int?
+  glicemia Float?
+
+  observacoes String?
+
+  // Responsável pela pré-consulta
+  realizadoPorId String?
+  realizadoPor Usuario? @relation(fields: [realizadoPorId],references: [id],onDelete: SetNull)
+
+  realizadoEm DateTime @default(now())
+
+  criadoEm DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([realizadoPorId])
+}
+
+
+
 model Encaminhamento {
-  id Int @id
+  id Int @id @default(autoincrement())
   tipo TipoDeEncaminhamento
 
   pacienteId Int
@@ -586,6 +682,9 @@ model Encaminhamento {
   // Local onde será realizado o atendimento
   localDeAtendimentoId Int?
   localDeAtendimento Local? @relation("LocalDeAtendimentoEncaminhamento", fields: [localDeAtendimentoId], references: [id])
+  
+  consultaId Int?
+  consulta Consulta? @relation(fields: [consultaId],references: [id],onDelete: SetNull)
 
   cid String?
   dadosClinicos String?

@@ -238,6 +238,7 @@ export default function ListaGeralDePacientes({
                                         <th className="p-3">Paciente</th>
                                         <th className="p-3">Nascimento</th>
                                         <th className="p-3">Prestador</th>
+                                        <th className="p-3">Tipo do Exame</th>
                                         <th className="p-3">Local</th>
                                         <th className="p-3">Realização</th>
                                         <th className="p-3 text-center">Ação</th>
@@ -263,6 +264,14 @@ export default function ListaGeralDePacientes({
 
                                             <td className="p-3">
                                                 {paciente.nomePrestador}
+                                            </td>
+
+                                            <td className="p-3">
+                                                {paciente.tiposDeExames.map(tipo => {
+                                                    return (
+                                                        <p>{tipo}</p>
+                                                    )
+                                                })}
                                             </td>
 
                                             <td className="p-3">

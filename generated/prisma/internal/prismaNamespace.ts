@@ -409,6 +409,8 @@ export const ModelName = {
   PrestadorProcedimento: 'PrestadorProcedimento',
   AgendamentoDePrestador: 'AgendamentoDePrestador',
   Paciente: 'Paciente',
+  Consulta: 'Consulta',
+  PreConsulta: 'PreConsulta',
   Encaminhamento: 'Encaminhamento',
   ProtocoloDeExame: 'ProtocoloDeExame',
   PacienteDoProtocoloDeExame: 'PacienteDoProtocoloDeExame',
@@ -429,7 +431,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "agendamentoProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario" | "liberacaoDeRaioX"
+    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "agendamentoProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "consulta" | "preConsulta" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario" | "liberacaoDeRaioX"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1321,6 +1323,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Consulta: {
+      payload: Prisma.$ConsultaPayload<ExtArgs>
+      fields: Prisma.ConsultaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ConsultaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ConsultaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload>
+        }
+        findFirst: {
+          args: Prisma.ConsultaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ConsultaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload>
+        }
+        findMany: {
+          args: Prisma.ConsultaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload>[]
+        }
+        create: {
+          args: Prisma.ConsultaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload>
+        }
+        createMany: {
+          args: Prisma.ConsultaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ConsultaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload>[]
+        }
+        delete: {
+          args: Prisma.ConsultaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload>
+        }
+        update: {
+          args: Prisma.ConsultaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload>
+        }
+        deleteMany: {
+          args: Prisma.ConsultaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ConsultaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ConsultaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload>[]
+        }
+        upsert: {
+          args: Prisma.ConsultaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConsultaPayload>
+        }
+        aggregate: {
+          args: Prisma.ConsultaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateConsulta>
+        }
+        groupBy: {
+          args: Prisma.ConsultaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConsultaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ConsultaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConsultaCountAggregateOutputType> | number
+        }
+      }
+    }
+    PreConsulta: {
+      payload: Prisma.$PreConsultaPayload<ExtArgs>
+      fields: Prisma.PreConsultaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PreConsultaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PreConsultaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload>
+        }
+        findFirst: {
+          args: Prisma.PreConsultaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PreConsultaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload>
+        }
+        findMany: {
+          args: Prisma.PreConsultaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload>[]
+        }
+        create: {
+          args: Prisma.PreConsultaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload>
+        }
+        createMany: {
+          args: Prisma.PreConsultaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PreConsultaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload>[]
+        }
+        delete: {
+          args: Prisma.PreConsultaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload>
+        }
+        update: {
+          args: Prisma.PreConsultaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload>
+        }
+        deleteMany: {
+          args: Prisma.PreConsultaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PreConsultaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PreConsultaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload>[]
+        }
+        upsert: {
+          args: Prisma.PreConsultaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreConsultaPayload>
+        }
+        aggregate: {
+          args: Prisma.PreConsultaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePreConsulta>
+        }
+        groupBy: {
+          args: Prisma.PreConsultaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PreConsultaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PreConsultaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PreConsultaCountAggregateOutputType> | number
+        }
+      }
+    }
     Encaminhamento: {
       payload: Prisma.$EncaminhamentoPayload<ExtArgs>
       fields: Prisma.EncaminhamentoFieldRefs
@@ -1957,6 +2107,51 @@ export const PacienteScalarFieldEnum = {
 export type PacienteScalarFieldEnum = (typeof PacienteScalarFieldEnum)[keyof typeof PacienteScalarFieldEnum]
 
 
+export const ConsultaScalarFieldEnum = {
+  id: 'id',
+  pacienteId: 'pacienteId',
+  prestadorId: 'prestadorId',
+  localId: 'localId',
+  especialidadeId: 'especialidadeId',
+  tipoDeConsulta: 'tipoDeConsulta',
+  status: 'status',
+  queixas: 'queixas',
+  exameFisico: 'exameFisico',
+  diagnostico: 'diagnostico',
+  cid: 'cid',
+  conduta: 'conduta',
+  observacoes: 'observacoes',
+  dataHoraInicio: 'dataHoraInicio',
+  dataHoraFim: 'dataHoraFim',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type ConsultaScalarFieldEnum = (typeof ConsultaScalarFieldEnum)[keyof typeof ConsultaScalarFieldEnum]
+
+
+export const PreConsultaScalarFieldEnum = {
+  id: 'id',
+  consultaId: 'consultaId',
+  peso: 'peso',
+  altura: 'altura',
+  pressaoSistolica: 'pressaoSistolica',
+  pressaoDiastolica: 'pressaoDiastolica',
+  temperatura: 'temperatura',
+  frequenciaCardiaca: 'frequenciaCardiaca',
+  frequenciaRespiratoria: 'frequenciaRespiratoria',
+  saturacaoOxigenio: 'saturacaoOxigenio',
+  glicemia: 'glicemia',
+  observacoes: 'observacoes',
+  realizadoPorId: 'realizadoPorId',
+  realizadoEm: 'realizadoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type PreConsultaScalarFieldEnum = (typeof PreConsultaScalarFieldEnum)[keyof typeof PreConsultaScalarFieldEnum]
+
+
 export const EncaminhamentoScalarFieldEnum = {
   id: 'id',
   tipo: 'tipo',
@@ -1982,6 +2177,7 @@ export const EncaminhamentoScalarFieldEnum = {
   horarioDeAgendamento: 'horarioDeAgendamento',
   prestadorExecutanteId: 'prestadorExecutanteId',
   localDeAtendimentoId: 'localDeAtendimentoId',
+  consultaId: 'consultaId',
   cid: 'cid',
   dadosClinicos: 'dadosClinicos',
   editadoUmaVez: 'editadoUmaVez',
@@ -2421,6 +2617,34 @@ export type EnumDeficienciaFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
 
 
 /**
+ * Reference to a field of type 'TipoDeConsulta'
+ */
+export type EnumTipoDeConsultaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDeConsulta'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoDeConsulta[]'
+ */
+export type ListEnumTipoDeConsultaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDeConsulta[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusConsulta'
+ */
+export type EnumStatusConsultaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusConsulta'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusConsulta[]'
+ */
+export type ListEnumStatusConsultaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusConsulta[]'>
+    
+
+
+/**
  * Reference to a field of type 'TipoDeEncaminhamento'
  */
 export type EnumTipoDeEncaminhamentoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDeEncaminhamento'>
@@ -2445,20 +2669,6 @@ export type EnumStatusDeAgendamentoFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'StatusDeAgendamento[]'
  */
 export type ListEnumStatusDeAgendamentoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusDeAgendamento[]'>
-    
-
-
-/**
- * Reference to a field of type 'TipoDeConsulta'
- */
-export type EnumTipoDeConsultaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDeConsulta'>
-    
-
-
-/**
- * Reference to a field of type 'TipoDeConsulta[]'
- */
-export type ListEnumTipoDeConsultaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDeConsulta[]'>
     
 
 
@@ -2638,6 +2848,8 @@ export type GlobalOmitConfig = {
   prestadorProcedimento?: Prisma.PrestadorProcedimentoOmit
   agendamentoDePrestador?: Prisma.AgendamentoDePrestadorOmit
   paciente?: Prisma.PacienteOmit
+  consulta?: Prisma.ConsultaOmit
+  preConsulta?: Prisma.PreConsultaOmit
   encaminhamento?: Prisma.EncaminhamentoOmit
   protocoloDeExame?: Prisma.ProtocoloDeExameOmit
   pacienteDoProtocoloDeExame?: Prisma.PacienteDoProtocoloDeExameOmit
