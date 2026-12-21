@@ -1,3 +1,4 @@
+
 import {
     StyleSheet,
     Text,
@@ -10,7 +11,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: "#000000",
         borderStyle: "solid",
-        padding: 8, 
+        padding: 8,
         marginTop: 10
     },
     titulo: {
@@ -20,7 +21,7 @@ const styles = StyleSheet.create({
         textAlign: "center",
         display: "flex",
         justifyContent: "center",
-        alignItems: 'center'
+        alignItems: "center"
     },
     linha: {
         borderBottomWidth: 1,
@@ -56,7 +57,20 @@ interface InformacoesDoSolicitanteProps {
 export default function InformacoesDoSolicitante({
     encaminhamento
 }: InformacoesDoSolicitanteProps) {
-    console.log(encaminhamento)
+
+    const unidade = encaminhamento?.unidadeDeOrigem
+    const medico = encaminhamento?.medicoSolicitante
+    const especialidade = encaminhamento?.especialidadeDoPrestador
+
+    const endereco = unidade
+        ? [
+            unidade.rua,
+            unidade.numero ? `Nº ${unidade.numero}` : null,
+            unidade.bairro,
+            unidade.complemento ? `(${unidade.complemento})` : null
+        ].filter(Boolean).join(", ")
+        : ""
+
     return (
         <View style={styles.container}>
             <Text style={styles.titulo}>
@@ -68,43 +82,47 @@ export default function InformacoesDoSolicitante({
             {/* Primeira linha de informações */}
             <View style={styles.linhaInformacoes}>
                 <View style={styles.campo}>
-                    <Text style={styles.label}>Medico Solicitante:</Text>
+                    <Text style={styles.label}>Médico Solicitante:</Text>
                     <Text style={styles.valor}>
-                        {encaminhamento?.medicoSolicitante?.nome || ""}
+                        {medico?.nome || ""}
                     </Text>
                 </View>
+
                 <View style={styles.campo}>
                     <Text style={styles.label}>Especialidade:</Text>
                     <Text style={styles.valor}>
-                        {encaminhamento?.especialidadeDoPrestador?.nome || ""}
+                        {especialidade?.nome || ""}
                     </Text>
                 </View>
+
                 <View style={styles.campo}>
                     <Text style={styles.label}>CNS:</Text>
                     <Text style={styles.valor}>
                         {"1234567"}
                     </Text>
                 </View>
+
                 <View style={styles.campo}>
                     <Text style={styles.label}>Telefone:</Text>
                     <Text style={styles.valor}>
-                        {encaminhamento?.unidadeDeOrigem?.telefone1 || ""}
+                        {unidade?.telefone1 || ""}
                     </Text>
                 </View>
             </View>
 
-            {/* Primeira linha de informações */}
+            {/* Segunda linha de informações */}
             <View style={styles.linhaInformacoes}>
                 <View style={styles.campo}>
                     <Text style={styles.label}>Nome da Unidade:</Text>
                     <Text style={styles.valor}>
-                        {encaminhamento?.unidadeDeOrigem?.nome || ""}
+                        {unidade?.nome || ""}
                     </Text>
                 </View>
+
                 <View style={styles.campo}>
                     <Text style={styles.label}>Endereço:</Text>
                     <Text style={styles.valor}>
-                        {`${encaminhamento?.unidadeDeOrigem.rua}, ${encaminhamento?.unidadeDeOrigem.numero} - ${encaminhamento?.unidadeDeOrigem.bairro} - ${encaminhamento?.unidadeDeOrigem.complemento ? `(${encaminhamento?.unidadeDeOrigem.rua})` : ""}` || ""}
+                        {endereco}
                     </Text>
                 </View>
             </View>

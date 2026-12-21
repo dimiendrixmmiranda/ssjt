@@ -39,6 +39,18 @@ export async function PUT(
             data: {
                 ...dados,
 
+                // Agente comunitário responsável
+                agenteComunitarioId:
+                    dados.agenteComunitarioId
+                        ? Number(dados.agenteComunitarioId)
+                        : null,
+
+                // Residência vinculada
+                residenciaId:
+                    dados.residenciaId
+                        ? Number(dados.residenciaId)
+                        : null,
+
                 dataDeNascimento: new Date(
                     `${dados.dataDeNascimento}T12:00:00.000Z`
                 ),
@@ -56,6 +68,7 @@ export async function PUT(
                     : null,
             },
         })
+
         return NextResponse.json(
             {
                 mensagem: "Paciente atualizado com sucesso.",

@@ -43,12 +43,16 @@ export async function GET(
                 prestador: true,
                 local: true,
                 especialidade: true,
-                preConsulta: {
+                preConsulta: true,
+                encaminhamentos: {
                     include: {
-                        realizadoPor: true
+                        paciente: true,
+                        medicoSolicitante: true,
+                        unidadeDeOrigem: true,
+                        especialidadeEncaminhada: true,
+                        procedimento: true
                     }
-                },
-                encaminhamentos: true
+                }
             }
         })
 
@@ -453,7 +457,20 @@ export async function PATCH(
                         local: true,
                         especialidade: true,
                         preConsulta: true,
-                        encaminhamentos: true
+
+                        encaminhamentos: {
+                            include: {
+                                paciente: true,
+                                unidadeDeOrigem: true,
+                                medicoSolicitante: true,
+                                especialidadeDoPrestador: true,
+                                especialidadeEncaminhada: true,
+                                procedimento: true,
+                                membroProcedimento: true,
+                                prestadorExecutante: true,
+                                localDeAtendimento: true
+                            }
+                        }
                     }
                 })
             }
@@ -468,7 +485,9 @@ export async function PATCH(
                             ? "Consulta cancelada com sucesso."
                             : "Consulta atualizada com sucesso.",
 
-                consulta: consultaAtualizada
+                consulta: consultaAtualizada,
+
+                encaminhamentos: consultaAtualizada?.encaminhamentos ?? []
             },
             { status: 200 }
         )

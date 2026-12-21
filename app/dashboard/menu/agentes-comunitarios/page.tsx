@@ -13,11 +13,15 @@ import { Dialog } from "primereact/dialog"
 import { AgenteComunitario } from "@/generated/prisma/client"
 import { opcoesDeLocais } from "@/constants/dados"
 import { useLocais } from "@/hooks/useListaDeLocais"
-import { MdOutlineLocationCity } from "react-icons/md"
+import { MdOutlineFilterList, MdOutlineFilterListOff, MdOutlineLocationCity, MdSearch } from "react-icons/md"
 import InputSelect from "@/components/inputs/InputSelect"
+import MapaAgentes from "@/components/mapa/MapaAgentes"
+import { HiOutlineCalendarDateRange } from "react-icons/hi2"
+import { usePacientes } from "@/hooks/usePacientes"
 
 export default function Page() {
     const { locais } = useLocais()
+    const { pacientes } = usePacientes()
 
     const [nome, setNome] = useState("")
     const [visibleDialogAlterarAgente, setVisibleDialogAlterarAgente] = useState(false)
@@ -28,6 +32,22 @@ export default function Page() {
         buscarAgentes,
         carregando: carregandoLista
     } = useAgentesComunitarios()
+
+    const pacientesNoMapa = pacientes.flatMap((paciente) => {
+        if (
+            paciente.latitude == null ||
+            paciente.longitude == null
+        ) {
+            return []
+        }
+
+        return [{
+            id: paciente.id,
+            nomeDoPaciente: paciente.nomeDoPaciente,
+            latitude: paciente.latitude,
+            longitude: paciente.longitude,
+        }]
+    })
 
     const [carregando, setCarregando] = useState(false)
 
@@ -42,6 +62,16 @@ export default function Page() {
     const locaisMunicipais = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio == 'DENTRO_DO_MUNICIPIO')
     const opcoesDeLocaisNoMunicipio = opcoesDeLocais(locaisMunicipais)
     const [unidadeDeOrigem, setUnidadeDeOrigem] = useState<number | null>(null)
+
+    // Valores digitados
+    const [filtroNome, setFiltroNome] = useState("")
+    const [filtroDataNascimento, setFiltroDataNascimento] = useState("")
+
+    // Valores aplicados
+    const [nomeAplicado, setNomeAplicado] = useState("")
+    const [dataNascimentoAplicada, setDataNascimentoAplicada] = useState("")
+    const [pesquisaRealizada, setPesquisaRealizada] = useState(false)
+
 
     // Limpar formulário
     function limparFormulario() {
@@ -156,6 +186,29 @@ export default function Page() {
             setCarregando(false)
             setDialogResultado(true)
         }
+    }
+
+    const handleFiltrar = () => {
+        if (!filtroNome.trim() && !filtroDataNascimento) {
+            alert("Informe o nome do paciente ou a data de nascimento.")
+            return
+        }
+
+        setNomeAplicado(filtroNome)
+        setDataNascimentoAplicada(filtroDataNascimento)
+        setPesquisaRealizada(true)
+        // setFirst(0)
+    }
+
+    const handleLimparFiltros = () => {
+        setFiltroNome("")
+        setFiltroDataNascimento("")
+
+        setNomeAplicado("")
+        setDataNascimentoAplicada("")
+
+        setPesquisaRealizada(false)
+        // setFirst(0)
     }
 
 
@@ -291,6 +344,79 @@ export default function Page() {
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <div className="p-4 flex flex-col gap-4">
+                <div>
+                    <h3 className="font-bold text-3xl text-verde-escuro">Buscar Paciente</h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
+                    {/* Nome */}
+                    <div className="flex flex-col gap-1">
+                        <label htmlFor="buscaPaciente" className="font-semibold">
+                            Nome do paciente:
+                        </label>
+
+                        <div className="flex items-center gap-2 border rounded-lg px-3 h-11">
+                            <MdSearch className="text-xl text-gray-500" />
+
+                            <input
+                                id="buscaPaciente"
+                                type="text"
+                                value={filtroNome}
+                                onChange={(e) => setFiltroNome(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") handleFiltrar()
+                                }}
+                                placeholder="Digite o nome do paciente..."
+                                className="w-full outline-none bg-transparent"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Data de nascimento */}
+                    <div className="flex flex-col gap-1">
+                        <label htmlFor="buscaDataNascimento" className="font-semibold">
+                            Data de nascimento:
+                        </label>
+
+                        <div className="flex items-center gap-2 border rounded-lg px-3 h-11">
+                            <HiOutlineCalendarDateRange className="text-xl text-gray-500" />
+
+                            <input
+                                id="buscaDataNascimento"
+                                type="date"
+                                value={filtroDataNascimento}
+                                onChange={(e) => setFiltroDataNascimento(e.target.value)}
+                                className="w-full outline-none bg-transparent"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Botões */}
+                    <div className="flex items-center gap-2">
+
+                        <button
+                            type="button"
+                            onClick={handleLimparFiltros}
+                            className="flex items-center gap-2 border border-red-600 text-red-600 p-2 rounded-lg hover:bg-red-600 hover:text-white transition-all"
+                        >
+                            <MdOutlineFilterListOff />
+                            Limpar
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={handleFiltrar}
+                            className="flex items-center gap-2 border border-verde p-2 rounded-lg hover:bg-verde hover:text-white transition-all"
+                        >
+                            <MdOutlineFilterList />
+                            Filtrar
+                        </button>
+
+                    </div>
+                </div>
+                <MapaAgentes pacientes={pacientesNoMapa} />
             </div>
 
             {/* Dialog de confirmação de cadastro */}

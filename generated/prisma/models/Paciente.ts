@@ -31,6 +31,8 @@ export type PacienteAvgAggregateOutputType = {
   unidadeDeSaudeId: number | null
   latitude: number | null
   longitude: number | null
+  agenteComunitarioId: number | null
+  residenciaId: number | null
 }
 
 export type PacienteSumAggregateOutputType = {
@@ -38,6 +40,8 @@ export type PacienteSumAggregateOutputType = {
   unidadeDeSaudeId: number | null
   latitude: number | null
   longitude: number | null
+  agenteComunitarioId: number | null
+  residenciaId: number | null
 }
 
 export type PacienteMinAggregateOutputType = {
@@ -106,6 +110,8 @@ export type PacienteMinAggregateOutputType = {
   latitude: number | null
   longitude: number | null
   zona: $Enums.Zona | null
+  agenteComunitarioId: number | null
+  residenciaId: number | null
   possuiDeficiencia: boolean | null
   observacoes: string | null
   ativo: boolean | null
@@ -179,6 +185,8 @@ export type PacienteMaxAggregateOutputType = {
   latitude: number | null
   longitude: number | null
   zona: $Enums.Zona | null
+  agenteComunitarioId: number | null
+  residenciaId: number | null
   possuiDeficiencia: boolean | null
   observacoes: string | null
   ativo: boolean | null
@@ -252,6 +260,8 @@ export type PacienteCountAggregateOutputType = {
   latitude: number
   longitude: number
   zona: number
+  agenteComunitarioId: number
+  residenciaId: number
   possuiDeficiencia: number
   tipoDeDeficiencia: number
   observacoes: number
@@ -267,6 +277,8 @@ export type PacienteAvgAggregateInputType = {
   unidadeDeSaudeId?: true
   latitude?: true
   longitude?: true
+  agenteComunitarioId?: true
+  residenciaId?: true
 }
 
 export type PacienteSumAggregateInputType = {
@@ -274,6 +286,8 @@ export type PacienteSumAggregateInputType = {
   unidadeDeSaudeId?: true
   latitude?: true
   longitude?: true
+  agenteComunitarioId?: true
+  residenciaId?: true
 }
 
 export type PacienteMinAggregateInputType = {
@@ -342,6 +356,8 @@ export type PacienteMinAggregateInputType = {
   latitude?: true
   longitude?: true
   zona?: true
+  agenteComunitarioId?: true
+  residenciaId?: true
   possuiDeficiencia?: true
   observacoes?: true
   ativo?: true
@@ -415,6 +431,8 @@ export type PacienteMaxAggregateInputType = {
   latitude?: true
   longitude?: true
   zona?: true
+  agenteComunitarioId?: true
+  residenciaId?: true
   possuiDeficiencia?: true
   observacoes?: true
   ativo?: true
@@ -488,6 +506,8 @@ export type PacienteCountAggregateInputType = {
   latitude?: true
   longitude?: true
   zona?: true
+  agenteComunitarioId?: true
+  residenciaId?: true
   possuiDeficiencia?: true
   tipoDeDeficiencia?: true
   observacoes?: true
@@ -649,6 +669,8 @@ export type PacienteGroupByOutputType = {
   latitude: number | null
   longitude: number | null
   zona: $Enums.Zona | null
+  agenteComunitarioId: number | null
+  residenciaId: number | null
   possuiDeficiencia: boolean
   tipoDeDeficiencia: $Enums.Deficiencia[]
   observacoes: string | null
@@ -746,12 +768,16 @@ export type PacienteWhereInput = {
   latitude?: Prisma.FloatNullableFilter<"Paciente"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Paciente"> | number | null
   zona?: Prisma.EnumZonaNullableFilter<"Paciente"> | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.IntNullableFilter<"Paciente"> | number | null
+  residenciaId?: Prisma.IntNullableFilter<"Paciente"> | number | null
   possuiDeficiencia?: Prisma.BoolFilter<"Paciente"> | boolean
   tipoDeDeficiencia?: Prisma.EnumDeficienciaNullableListFilter<"Paciente">
   observacoes?: Prisma.StringNullableFilter<"Paciente"> | string | null
   ativo?: Prisma.BoolFilter<"Paciente"> | boolean
   criadoEm?: Prisma.DateTimeFilter<"Paciente"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Paciente"> | Date | string
+  agenteComunitario?: Prisma.XOR<Prisma.AgenteComunitarioNullableScalarRelationFilter, Prisma.AgenteComunitarioWhereInput> | null
+  residencia?: Prisma.XOR<Prisma.ResidenciaNullableScalarRelationFilter, Prisma.ResidenciaWhereInput> | null
   unidadeDeSaude?: Prisma.XOR<Prisma.LocalScalarRelationFilter, Prisma.LocalWhereInput>
   encaminhamentos?: Prisma.EncaminhamentoListRelationFilter
   consultas?: Prisma.ConsultaListRelationFilter
@@ -823,12 +849,16 @@ export type PacienteOrderByWithRelationInput = {
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   zona?: Prisma.SortOrderInput | Prisma.SortOrder
+  agenteComunitarioId?: Prisma.SortOrderInput | Prisma.SortOrder
+  residenciaId?: Prisma.SortOrderInput | Prisma.SortOrder
   possuiDeficiencia?: Prisma.SortOrder
   tipoDeDeficiencia?: Prisma.SortOrder
   observacoes?: Prisma.SortOrderInput | Prisma.SortOrder
   ativo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
+  agenteComunitario?: Prisma.AgenteComunitarioOrderByWithRelationInput
+  residencia?: Prisma.ResidenciaOrderByWithRelationInput
   unidadeDeSaude?: Prisma.LocalOrderByWithRelationInput
   encaminhamentos?: Prisma.EncaminhamentoOrderByRelationAggregateInput
   consultas?: Prisma.ConsultaOrderByRelationAggregateInput
@@ -903,12 +933,16 @@ export type PacienteWhereUniqueInput = Prisma.AtLeast<{
   latitude?: Prisma.FloatNullableFilter<"Paciente"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Paciente"> | number | null
   zona?: Prisma.EnumZonaNullableFilter<"Paciente"> | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.IntNullableFilter<"Paciente"> | number | null
+  residenciaId?: Prisma.IntNullableFilter<"Paciente"> | number | null
   possuiDeficiencia?: Prisma.BoolFilter<"Paciente"> | boolean
   tipoDeDeficiencia?: Prisma.EnumDeficienciaNullableListFilter<"Paciente">
   observacoes?: Prisma.StringNullableFilter<"Paciente"> | string | null
   ativo?: Prisma.BoolFilter<"Paciente"> | boolean
   criadoEm?: Prisma.DateTimeFilter<"Paciente"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Paciente"> | Date | string
+  agenteComunitario?: Prisma.XOR<Prisma.AgenteComunitarioNullableScalarRelationFilter, Prisma.AgenteComunitarioWhereInput> | null
+  residencia?: Prisma.XOR<Prisma.ResidenciaNullableScalarRelationFilter, Prisma.ResidenciaWhereInput> | null
   unidadeDeSaude?: Prisma.XOR<Prisma.LocalScalarRelationFilter, Prisma.LocalWhereInput>
   encaminhamentos?: Prisma.EncaminhamentoListRelationFilter
   consultas?: Prisma.ConsultaListRelationFilter
@@ -980,6 +1014,8 @@ export type PacienteOrderByWithAggregationInput = {
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   zona?: Prisma.SortOrderInput | Prisma.SortOrder
+  agenteComunitarioId?: Prisma.SortOrderInput | Prisma.SortOrder
+  residenciaId?: Prisma.SortOrderInput | Prisma.SortOrder
   possuiDeficiencia?: Prisma.SortOrder
   tipoDeDeficiencia?: Prisma.SortOrder
   observacoes?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -1062,6 +1098,8 @@ export type PacienteScalarWhereWithAggregatesInput = {
   latitude?: Prisma.FloatNullableWithAggregatesFilter<"Paciente"> | number | null
   longitude?: Prisma.FloatNullableWithAggregatesFilter<"Paciente"> | number | null
   zona?: Prisma.EnumZonaNullableWithAggregatesFilter<"Paciente"> | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.IntNullableWithAggregatesFilter<"Paciente"> | number | null
+  residenciaId?: Prisma.IntNullableWithAggregatesFilter<"Paciente"> | number | null
   possuiDeficiencia?: Prisma.BoolWithAggregatesFilter<"Paciente"> | boolean
   tipoDeDeficiencia?: Prisma.EnumDeficienciaNullableListFilter<"Paciente">
   observacoes?: Prisma.StringNullableWithAggregatesFilter<"Paciente"> | string | null
@@ -1140,6 +1178,8 @@ export type PacienteCreateInput = {
   ativo?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  agenteComunitario?: Prisma.AgenteComunitarioCreateNestedOneWithoutPacientesInput
+  residencia?: Prisma.ResidenciaCreateNestedOneWithoutPacientesInput
   unidadeDeSaude: Prisma.LocalCreateNestedOneWithoutPacientesInput
   encaminhamentos?: Prisma.EncaminhamentoCreateNestedManyWithoutPacienteInput
   consultas?: Prisma.ConsultaCreateNestedManyWithoutPacienteInput
@@ -1211,6 +1251,8 @@ export type PacienteUncheckedCreateInput = {
   latitude?: number | null
   longitude?: number | null
   zona?: $Enums.Zona | null
+  agenteComunitarioId?: number | null
+  residenciaId?: number | null
   possuiDeficiencia?: boolean
   tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: string | null
@@ -1291,6 +1333,8 @@ export type PacienteUpdateInput = {
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agenteComunitario?: Prisma.AgenteComunitarioUpdateOneWithoutPacientesNestedInput
+  residencia?: Prisma.ResidenciaUpdateOneWithoutPacientesNestedInput
   unidadeDeSaude?: Prisma.LocalUpdateOneRequiredWithoutPacientesNestedInput
   encaminhamentos?: Prisma.EncaminhamentoUpdateManyWithoutPacienteNestedInput
   consultas?: Prisma.ConsultaUpdateManyWithoutPacienteNestedInput
@@ -1362,6 +1406,8 @@ export type PacienteUncheckedUpdateInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  residenciaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1438,6 +1484,8 @@ export type PacienteCreateManyInput = {
   latitude?: number | null
   longitude?: number | null
   zona?: $Enums.Zona | null
+  agenteComunitarioId?: number | null
+  residenciaId?: number | null
   possuiDeficiencia?: boolean
   tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: string | null
@@ -1584,6 +1632,8 @@ export type PacienteUncheckedUpdateManyInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  residenciaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1676,6 +1726,8 @@ export type PacienteCountOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
   zona?: Prisma.SortOrder
+  agenteComunitarioId?: Prisma.SortOrder
+  residenciaId?: Prisma.SortOrder
   possuiDeficiencia?: Prisma.SortOrder
   tipoDeDeficiencia?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
@@ -1689,6 +1741,8 @@ export type PacienteAvgOrderByAggregateInput = {
   unidadeDeSaudeId?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  agenteComunitarioId?: Prisma.SortOrder
+  residenciaId?: Prisma.SortOrder
 }
 
 export type PacienteMaxOrderByAggregateInput = {
@@ -1757,6 +1811,8 @@ export type PacienteMaxOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
   zona?: Prisma.SortOrder
+  agenteComunitarioId?: Prisma.SortOrder
+  residenciaId?: Prisma.SortOrder
   possuiDeficiencia?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
@@ -1830,6 +1886,8 @@ export type PacienteMinOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
   zona?: Prisma.SortOrder
+  agenteComunitarioId?: Prisma.SortOrder
+  residenciaId?: Prisma.SortOrder
   possuiDeficiencia?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
@@ -1842,6 +1900,8 @@ export type PacienteSumOrderByAggregateInput = {
   unidadeDeSaudeId?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  agenteComunitarioId?: Prisma.SortOrder
+  residenciaId?: Prisma.SortOrder
 }
 
 export type PacienteScalarRelationFilter = {
@@ -1891,6 +1951,48 @@ export type PacienteUncheckedUpdateManyWithoutUnidadeDeSaudeNestedInput = {
   deleteMany?: Prisma.PacienteScalarWhereInput | Prisma.PacienteScalarWhereInput[]
 }
 
+export type PacienteCreateNestedManyWithoutResidenciaInput = {
+  create?: Prisma.XOR<Prisma.PacienteCreateWithoutResidenciaInput, Prisma.PacienteUncheckedCreateWithoutResidenciaInput> | Prisma.PacienteCreateWithoutResidenciaInput[] | Prisma.PacienteUncheckedCreateWithoutResidenciaInput[]
+  connectOrCreate?: Prisma.PacienteCreateOrConnectWithoutResidenciaInput | Prisma.PacienteCreateOrConnectWithoutResidenciaInput[]
+  createMany?: Prisma.PacienteCreateManyResidenciaInputEnvelope
+  connect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+}
+
+export type PacienteUncheckedCreateNestedManyWithoutResidenciaInput = {
+  create?: Prisma.XOR<Prisma.PacienteCreateWithoutResidenciaInput, Prisma.PacienteUncheckedCreateWithoutResidenciaInput> | Prisma.PacienteCreateWithoutResidenciaInput[] | Prisma.PacienteUncheckedCreateWithoutResidenciaInput[]
+  connectOrCreate?: Prisma.PacienteCreateOrConnectWithoutResidenciaInput | Prisma.PacienteCreateOrConnectWithoutResidenciaInput[]
+  createMany?: Prisma.PacienteCreateManyResidenciaInputEnvelope
+  connect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+}
+
+export type PacienteUpdateManyWithoutResidenciaNestedInput = {
+  create?: Prisma.XOR<Prisma.PacienteCreateWithoutResidenciaInput, Prisma.PacienteUncheckedCreateWithoutResidenciaInput> | Prisma.PacienteCreateWithoutResidenciaInput[] | Prisma.PacienteUncheckedCreateWithoutResidenciaInput[]
+  connectOrCreate?: Prisma.PacienteCreateOrConnectWithoutResidenciaInput | Prisma.PacienteCreateOrConnectWithoutResidenciaInput[]
+  upsert?: Prisma.PacienteUpsertWithWhereUniqueWithoutResidenciaInput | Prisma.PacienteUpsertWithWhereUniqueWithoutResidenciaInput[]
+  createMany?: Prisma.PacienteCreateManyResidenciaInputEnvelope
+  set?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  disconnect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  delete?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  connect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  update?: Prisma.PacienteUpdateWithWhereUniqueWithoutResidenciaInput | Prisma.PacienteUpdateWithWhereUniqueWithoutResidenciaInput[]
+  updateMany?: Prisma.PacienteUpdateManyWithWhereWithoutResidenciaInput | Prisma.PacienteUpdateManyWithWhereWithoutResidenciaInput[]
+  deleteMany?: Prisma.PacienteScalarWhereInput | Prisma.PacienteScalarWhereInput[]
+}
+
+export type PacienteUncheckedUpdateManyWithoutResidenciaNestedInput = {
+  create?: Prisma.XOR<Prisma.PacienteCreateWithoutResidenciaInput, Prisma.PacienteUncheckedCreateWithoutResidenciaInput> | Prisma.PacienteCreateWithoutResidenciaInput[] | Prisma.PacienteUncheckedCreateWithoutResidenciaInput[]
+  connectOrCreate?: Prisma.PacienteCreateOrConnectWithoutResidenciaInput | Prisma.PacienteCreateOrConnectWithoutResidenciaInput[]
+  upsert?: Prisma.PacienteUpsertWithWhereUniqueWithoutResidenciaInput | Prisma.PacienteUpsertWithWhereUniqueWithoutResidenciaInput[]
+  createMany?: Prisma.PacienteCreateManyResidenciaInputEnvelope
+  set?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  disconnect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  delete?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  connect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  update?: Prisma.PacienteUpdateWithWhereUniqueWithoutResidenciaInput | Prisma.PacienteUpdateWithWhereUniqueWithoutResidenciaInput[]
+  updateMany?: Prisma.PacienteUpdateManyWithWhereWithoutResidenciaInput | Prisma.PacienteUpdateManyWithWhereWithoutResidenciaInput[]
+  deleteMany?: Prisma.PacienteScalarWhereInput | Prisma.PacienteScalarWhereInput[]
+}
+
 export type PacienteCreatetipoDeDeficienciaInput = {
   set: $Enums.Deficiencia[]
 }
@@ -1919,28 +2021,8 @@ export type NullableEnumFatorRHFieldUpdateOperationsInput = {
   set?: $Enums.FatorRH | null
 }
 
-export type NullableEnumUFFieldUpdateOperationsInput = {
-  set?: $Enums.UF | null
-}
-
 export type NullableEnumGrauDeEscolaridadeFieldUpdateOperationsInput = {
   set?: $Enums.GrauDeEscolaridade | null
-}
-
-export type NullableEnumTipoDeLogradouroFieldUpdateOperationsInput = {
-  set?: $Enums.TipoDeLogradouro | null
-}
-
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type NullableEnumZonaFieldUpdateOperationsInput = {
-  set?: $Enums.Zona | null
 }
 
 export type PacienteUpdatetipoDeDeficienciaInput = {
@@ -1974,6 +2056,48 @@ export type PacienteUpdateOneRequiredWithoutEncaminhamentosNestedInput = {
   upsert?: Prisma.PacienteUpsertWithoutEncaminhamentosInput
   connect?: Prisma.PacienteWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.PacienteUpdateToOneWithWhereWithoutEncaminhamentosInput, Prisma.PacienteUpdateWithoutEncaminhamentosInput>, Prisma.PacienteUncheckedUpdateWithoutEncaminhamentosInput>
+}
+
+export type PacienteCreateNestedManyWithoutAgenteComunitarioInput = {
+  create?: Prisma.XOR<Prisma.PacienteCreateWithoutAgenteComunitarioInput, Prisma.PacienteUncheckedCreateWithoutAgenteComunitarioInput> | Prisma.PacienteCreateWithoutAgenteComunitarioInput[] | Prisma.PacienteUncheckedCreateWithoutAgenteComunitarioInput[]
+  connectOrCreate?: Prisma.PacienteCreateOrConnectWithoutAgenteComunitarioInput | Prisma.PacienteCreateOrConnectWithoutAgenteComunitarioInput[]
+  createMany?: Prisma.PacienteCreateManyAgenteComunitarioInputEnvelope
+  connect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+}
+
+export type PacienteUncheckedCreateNestedManyWithoutAgenteComunitarioInput = {
+  create?: Prisma.XOR<Prisma.PacienteCreateWithoutAgenteComunitarioInput, Prisma.PacienteUncheckedCreateWithoutAgenteComunitarioInput> | Prisma.PacienteCreateWithoutAgenteComunitarioInput[] | Prisma.PacienteUncheckedCreateWithoutAgenteComunitarioInput[]
+  connectOrCreate?: Prisma.PacienteCreateOrConnectWithoutAgenteComunitarioInput | Prisma.PacienteCreateOrConnectWithoutAgenteComunitarioInput[]
+  createMany?: Prisma.PacienteCreateManyAgenteComunitarioInputEnvelope
+  connect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+}
+
+export type PacienteUpdateManyWithoutAgenteComunitarioNestedInput = {
+  create?: Prisma.XOR<Prisma.PacienteCreateWithoutAgenteComunitarioInput, Prisma.PacienteUncheckedCreateWithoutAgenteComunitarioInput> | Prisma.PacienteCreateWithoutAgenteComunitarioInput[] | Prisma.PacienteUncheckedCreateWithoutAgenteComunitarioInput[]
+  connectOrCreate?: Prisma.PacienteCreateOrConnectWithoutAgenteComunitarioInput | Prisma.PacienteCreateOrConnectWithoutAgenteComunitarioInput[]
+  upsert?: Prisma.PacienteUpsertWithWhereUniqueWithoutAgenteComunitarioInput | Prisma.PacienteUpsertWithWhereUniqueWithoutAgenteComunitarioInput[]
+  createMany?: Prisma.PacienteCreateManyAgenteComunitarioInputEnvelope
+  set?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  disconnect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  delete?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  connect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  update?: Prisma.PacienteUpdateWithWhereUniqueWithoutAgenteComunitarioInput | Prisma.PacienteUpdateWithWhereUniqueWithoutAgenteComunitarioInput[]
+  updateMany?: Prisma.PacienteUpdateManyWithWhereWithoutAgenteComunitarioInput | Prisma.PacienteUpdateManyWithWhereWithoutAgenteComunitarioInput[]
+  deleteMany?: Prisma.PacienteScalarWhereInput | Prisma.PacienteScalarWhereInput[]
+}
+
+export type PacienteUncheckedUpdateManyWithoutAgenteComunitarioNestedInput = {
+  create?: Prisma.XOR<Prisma.PacienteCreateWithoutAgenteComunitarioInput, Prisma.PacienteUncheckedCreateWithoutAgenteComunitarioInput> | Prisma.PacienteCreateWithoutAgenteComunitarioInput[] | Prisma.PacienteUncheckedCreateWithoutAgenteComunitarioInput[]
+  connectOrCreate?: Prisma.PacienteCreateOrConnectWithoutAgenteComunitarioInput | Prisma.PacienteCreateOrConnectWithoutAgenteComunitarioInput[]
+  upsert?: Prisma.PacienteUpsertWithWhereUniqueWithoutAgenteComunitarioInput | Prisma.PacienteUpsertWithWhereUniqueWithoutAgenteComunitarioInput[]
+  createMany?: Prisma.PacienteCreateManyAgenteComunitarioInputEnvelope
+  set?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  disconnect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  delete?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  connect?: Prisma.PacienteWhereUniqueInput | Prisma.PacienteWhereUniqueInput[]
+  update?: Prisma.PacienteUpdateWithWhereUniqueWithoutAgenteComunitarioInput | Prisma.PacienteUpdateWithWhereUniqueWithoutAgenteComunitarioInput[]
+  updateMany?: Prisma.PacienteUpdateManyWithWhereWithoutAgenteComunitarioInput | Prisma.PacienteUpdateManyWithWhereWithoutAgenteComunitarioInput[]
+  deleteMany?: Prisma.PacienteScalarWhereInput | Prisma.PacienteScalarWhereInput[]
 }
 
 export type PacienteCreateWithoutUnidadeDeSaudeInput = {
@@ -2046,6 +2170,8 @@ export type PacienteCreateWithoutUnidadeDeSaudeInput = {
   ativo?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  agenteComunitario?: Prisma.AgenteComunitarioCreateNestedOneWithoutPacientesInput
+  residencia?: Prisma.ResidenciaCreateNestedOneWithoutPacientesInput
   encaminhamentos?: Prisma.EncaminhamentoCreateNestedManyWithoutPacienteInput
   consultas?: Prisma.ConsultaCreateNestedManyWithoutPacienteInput
 }
@@ -2115,6 +2241,8 @@ export type PacienteUncheckedCreateWithoutUnidadeDeSaudeInput = {
   latitude?: number | null
   longitude?: number | null
   zona?: $Enums.Zona | null
+  agenteComunitarioId?: number | null
+  residenciaId?: number | null
   possuiDeficiencia?: boolean
   tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: string | null
@@ -2220,12 +2348,193 @@ export type PacienteScalarWhereInput = {
   latitude?: Prisma.FloatNullableFilter<"Paciente"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Paciente"> | number | null
   zona?: Prisma.EnumZonaNullableFilter<"Paciente"> | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.IntNullableFilter<"Paciente"> | number | null
+  residenciaId?: Prisma.IntNullableFilter<"Paciente"> | number | null
   possuiDeficiencia?: Prisma.BoolFilter<"Paciente"> | boolean
   tipoDeDeficiencia?: Prisma.EnumDeficienciaNullableListFilter<"Paciente">
   observacoes?: Prisma.StringNullableFilter<"Paciente"> | string | null
   ativo?: Prisma.BoolFilter<"Paciente"> | boolean
   criadoEm?: Prisma.DateTimeFilter<"Paciente"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Paciente"> | Date | string
+}
+
+export type PacienteCreateWithoutResidenciaInput = {
+  tipoDeCadastro?: $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente: string
+  nomeSocial?: string | null
+  nomeDaMae?: string | null
+  nomeDoPai?: string | null
+  dataDeNascimento: Date | string
+  sexo: $Enums.Sexo
+  estadoCivil?: $Enums.EstadoCivil | null
+  corERaca?: $Enums.Raca | null
+  codigoGSUS?: string | null
+  codigoIDS?: string | null
+  tipoSanguineo?: $Enums.TipoSanguineo | null
+  fatorRH?: $Enums.FatorRH | null
+  nacionalidade?: string | null
+  municipioDeNascimento?: string | null
+  ufDeNascimento?: $Enums.UF | null
+  CPF?: string | null
+  cartaoDoSus?: string | null
+  NIS?: string | null
+  RG?: string | null
+  orgaoEmissorDoRG?: string | null
+  ufDoRG?: $Enums.UF | null
+  dataDaEmissaoDoRG?: Date | string | null
+  cnsMae?: string | null
+  orientacaoRegCpf?: string | null
+  tituloDeEleitor?: string | null
+  zonaEleitoral?: string | null
+  secaoEleitoral?: string | null
+  CTPSNumero?: string | null
+  CTPSSerie?: string | null
+  cTPSUf?: $Enums.UF | null
+  CTPSDataEmissao?: Date | string | null
+  PISPASEP?: string | null
+  frequentaEscola?: string | null
+  escola?: string | null
+  serieEscolar?: string | null
+  grauEscolaridade?: $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: string | null
+  paisDeOrigem?: string | null
+  entradaNoBrasil?: Date | string | null
+  email?: string | null
+  telefone?: string | null
+  telefoneWhatsApp?: string | null
+  nomeContatoEmergencia?: string | null
+  parentescoContatoEmergencia?: string | null
+  telefoneDeEmergencia?: string | null
+  nomeDoResponsavel?: string | null
+  CPFDoResponsavel?: string | null
+  parentescoDoResponsavel?: string | null
+  telefoneDoResponsavel?: string | null
+  pais?: string | null
+  UF?: $Enums.UF | null
+  municipio?: string | null
+  bairro?: string | null
+  rua?: string | null
+  numero?: string | null
+  complemento?: string | null
+  CEP?: string | null
+  tipoLogradouro?: $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  zona?: $Enums.Zona | null
+  possuiDeficiencia?: boolean
+  tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: string | null
+  ativo?: boolean
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+  agenteComunitario?: Prisma.AgenteComunitarioCreateNestedOneWithoutPacientesInput
+  unidadeDeSaude: Prisma.LocalCreateNestedOneWithoutPacientesInput
+  encaminhamentos?: Prisma.EncaminhamentoCreateNestedManyWithoutPacienteInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPacienteInput
+}
+
+export type PacienteUncheckedCreateWithoutResidenciaInput = {
+  id?: number
+  tipoDeCadastro?: $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente: string
+  nomeSocial?: string | null
+  nomeDaMae?: string | null
+  nomeDoPai?: string | null
+  dataDeNascimento: Date | string
+  sexo: $Enums.Sexo
+  estadoCivil?: $Enums.EstadoCivil | null
+  corERaca?: $Enums.Raca | null
+  unidadeDeSaudeId: number
+  codigoGSUS?: string | null
+  codigoIDS?: string | null
+  tipoSanguineo?: $Enums.TipoSanguineo | null
+  fatorRH?: $Enums.FatorRH | null
+  nacionalidade?: string | null
+  municipioDeNascimento?: string | null
+  ufDeNascimento?: $Enums.UF | null
+  CPF?: string | null
+  cartaoDoSus?: string | null
+  NIS?: string | null
+  RG?: string | null
+  orgaoEmissorDoRG?: string | null
+  ufDoRG?: $Enums.UF | null
+  dataDaEmissaoDoRG?: Date | string | null
+  cnsMae?: string | null
+  orientacaoRegCpf?: string | null
+  tituloDeEleitor?: string | null
+  zonaEleitoral?: string | null
+  secaoEleitoral?: string | null
+  CTPSNumero?: string | null
+  CTPSSerie?: string | null
+  cTPSUf?: $Enums.UF | null
+  CTPSDataEmissao?: Date | string | null
+  PISPASEP?: string | null
+  frequentaEscola?: string | null
+  escola?: string | null
+  serieEscolar?: string | null
+  grauEscolaridade?: $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: string | null
+  paisDeOrigem?: string | null
+  entradaNoBrasil?: Date | string | null
+  email?: string | null
+  telefone?: string | null
+  telefoneWhatsApp?: string | null
+  nomeContatoEmergencia?: string | null
+  parentescoContatoEmergencia?: string | null
+  telefoneDeEmergencia?: string | null
+  nomeDoResponsavel?: string | null
+  CPFDoResponsavel?: string | null
+  parentescoDoResponsavel?: string | null
+  telefoneDoResponsavel?: string | null
+  pais?: string | null
+  UF?: $Enums.UF | null
+  municipio?: string | null
+  bairro?: string | null
+  rua?: string | null
+  numero?: string | null
+  complemento?: string | null
+  CEP?: string | null
+  tipoLogradouro?: $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  zona?: $Enums.Zona | null
+  agenteComunitarioId?: number | null
+  possuiDeficiencia?: boolean
+  tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: string | null
+  ativo?: boolean
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+  encaminhamentos?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPacienteInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPacienteInput
+}
+
+export type PacienteCreateOrConnectWithoutResidenciaInput = {
+  where: Prisma.PacienteWhereUniqueInput
+  create: Prisma.XOR<Prisma.PacienteCreateWithoutResidenciaInput, Prisma.PacienteUncheckedCreateWithoutResidenciaInput>
+}
+
+export type PacienteCreateManyResidenciaInputEnvelope = {
+  data: Prisma.PacienteCreateManyResidenciaInput | Prisma.PacienteCreateManyResidenciaInput[]
+  skipDuplicates?: boolean
+}
+
+export type PacienteUpsertWithWhereUniqueWithoutResidenciaInput = {
+  where: Prisma.PacienteWhereUniqueInput
+  update: Prisma.XOR<Prisma.PacienteUpdateWithoutResidenciaInput, Prisma.PacienteUncheckedUpdateWithoutResidenciaInput>
+  create: Prisma.XOR<Prisma.PacienteCreateWithoutResidenciaInput, Prisma.PacienteUncheckedCreateWithoutResidenciaInput>
+}
+
+export type PacienteUpdateWithWhereUniqueWithoutResidenciaInput = {
+  where: Prisma.PacienteWhereUniqueInput
+  data: Prisma.XOR<Prisma.PacienteUpdateWithoutResidenciaInput, Prisma.PacienteUncheckedUpdateWithoutResidenciaInput>
+}
+
+export type PacienteUpdateManyWithWhereWithoutResidenciaInput = {
+  where: Prisma.PacienteScalarWhereInput
+  data: Prisma.XOR<Prisma.PacienteUpdateManyMutationInput, Prisma.PacienteUncheckedUpdateManyWithoutResidenciaInput>
 }
 
 export type PacienteCreateWithoutConsultasInput = {
@@ -2298,6 +2607,8 @@ export type PacienteCreateWithoutConsultasInput = {
   ativo?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  agenteComunitario?: Prisma.AgenteComunitarioCreateNestedOneWithoutPacientesInput
+  residencia?: Prisma.ResidenciaCreateNestedOneWithoutPacientesInput
   unidadeDeSaude: Prisma.LocalCreateNestedOneWithoutPacientesInput
   encaminhamentos?: Prisma.EncaminhamentoCreateNestedManyWithoutPacienteInput
 }
@@ -2368,6 +2679,8 @@ export type PacienteUncheckedCreateWithoutConsultasInput = {
   latitude?: number | null
   longitude?: number | null
   zona?: $Enums.Zona | null
+  agenteComunitarioId?: number | null
+  residenciaId?: number | null
   possuiDeficiencia?: boolean
   tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: string | null
@@ -2463,6 +2776,8 @@ export type PacienteUpdateWithoutConsultasInput = {
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agenteComunitario?: Prisma.AgenteComunitarioUpdateOneWithoutPacientesNestedInput
+  residencia?: Prisma.ResidenciaUpdateOneWithoutPacientesNestedInput
   unidadeDeSaude?: Prisma.LocalUpdateOneRequiredWithoutPacientesNestedInput
   encaminhamentos?: Prisma.EncaminhamentoUpdateManyWithoutPacienteNestedInput
 }
@@ -2533,6 +2848,8 @@ export type PacienteUncheckedUpdateWithoutConsultasInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  residenciaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2612,6 +2929,8 @@ export type PacienteCreateWithoutEncaminhamentosInput = {
   ativo?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
+  agenteComunitario?: Prisma.AgenteComunitarioCreateNestedOneWithoutPacientesInput
+  residencia?: Prisma.ResidenciaCreateNestedOneWithoutPacientesInput
   unidadeDeSaude: Prisma.LocalCreateNestedOneWithoutPacientesInput
   consultas?: Prisma.ConsultaCreateNestedManyWithoutPacienteInput
 }
@@ -2682,6 +3001,8 @@ export type PacienteUncheckedCreateWithoutEncaminhamentosInput = {
   latitude?: number | null
   longitude?: number | null
   zona?: $Enums.Zona | null
+  agenteComunitarioId?: number | null
+  residenciaId?: number | null
   possuiDeficiencia?: boolean
   tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: string | null
@@ -2777,6 +3098,8 @@ export type PacienteUpdateWithoutEncaminhamentosInput = {
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agenteComunitario?: Prisma.AgenteComunitarioUpdateOneWithoutPacientesNestedInput
+  residencia?: Prisma.ResidenciaUpdateOneWithoutPacientesNestedInput
   unidadeDeSaude?: Prisma.LocalUpdateOneRequiredWithoutPacientesNestedInput
   consultas?: Prisma.ConsultaUpdateManyWithoutPacienteNestedInput
 }
@@ -2847,6 +3170,8 @@ export type PacienteUncheckedUpdateWithoutEncaminhamentosInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  residenciaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2854,6 +3179,185 @@ export type PacienteUncheckedUpdateWithoutEncaminhamentosInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPacienteNestedInput
+}
+
+export type PacienteCreateWithoutAgenteComunitarioInput = {
+  tipoDeCadastro?: $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente: string
+  nomeSocial?: string | null
+  nomeDaMae?: string | null
+  nomeDoPai?: string | null
+  dataDeNascimento: Date | string
+  sexo: $Enums.Sexo
+  estadoCivil?: $Enums.EstadoCivil | null
+  corERaca?: $Enums.Raca | null
+  codigoGSUS?: string | null
+  codigoIDS?: string | null
+  tipoSanguineo?: $Enums.TipoSanguineo | null
+  fatorRH?: $Enums.FatorRH | null
+  nacionalidade?: string | null
+  municipioDeNascimento?: string | null
+  ufDeNascimento?: $Enums.UF | null
+  CPF?: string | null
+  cartaoDoSus?: string | null
+  NIS?: string | null
+  RG?: string | null
+  orgaoEmissorDoRG?: string | null
+  ufDoRG?: $Enums.UF | null
+  dataDaEmissaoDoRG?: Date | string | null
+  cnsMae?: string | null
+  orientacaoRegCpf?: string | null
+  tituloDeEleitor?: string | null
+  zonaEleitoral?: string | null
+  secaoEleitoral?: string | null
+  CTPSNumero?: string | null
+  CTPSSerie?: string | null
+  cTPSUf?: $Enums.UF | null
+  CTPSDataEmissao?: Date | string | null
+  PISPASEP?: string | null
+  frequentaEscola?: string | null
+  escola?: string | null
+  serieEscolar?: string | null
+  grauEscolaridade?: $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: string | null
+  paisDeOrigem?: string | null
+  entradaNoBrasil?: Date | string | null
+  email?: string | null
+  telefone?: string | null
+  telefoneWhatsApp?: string | null
+  nomeContatoEmergencia?: string | null
+  parentescoContatoEmergencia?: string | null
+  telefoneDeEmergencia?: string | null
+  nomeDoResponsavel?: string | null
+  CPFDoResponsavel?: string | null
+  parentescoDoResponsavel?: string | null
+  telefoneDoResponsavel?: string | null
+  pais?: string | null
+  UF?: $Enums.UF | null
+  municipio?: string | null
+  bairro?: string | null
+  rua?: string | null
+  numero?: string | null
+  complemento?: string | null
+  CEP?: string | null
+  tipoLogradouro?: $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  zona?: $Enums.Zona | null
+  possuiDeficiencia?: boolean
+  tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: string | null
+  ativo?: boolean
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+  residencia?: Prisma.ResidenciaCreateNestedOneWithoutPacientesInput
+  unidadeDeSaude: Prisma.LocalCreateNestedOneWithoutPacientesInput
+  encaminhamentos?: Prisma.EncaminhamentoCreateNestedManyWithoutPacienteInput
+  consultas?: Prisma.ConsultaCreateNestedManyWithoutPacienteInput
+}
+
+export type PacienteUncheckedCreateWithoutAgenteComunitarioInput = {
+  id?: number
+  tipoDeCadastro?: $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente: string
+  nomeSocial?: string | null
+  nomeDaMae?: string | null
+  nomeDoPai?: string | null
+  dataDeNascimento: Date | string
+  sexo: $Enums.Sexo
+  estadoCivil?: $Enums.EstadoCivil | null
+  corERaca?: $Enums.Raca | null
+  unidadeDeSaudeId: number
+  codigoGSUS?: string | null
+  codigoIDS?: string | null
+  tipoSanguineo?: $Enums.TipoSanguineo | null
+  fatorRH?: $Enums.FatorRH | null
+  nacionalidade?: string | null
+  municipioDeNascimento?: string | null
+  ufDeNascimento?: $Enums.UF | null
+  CPF?: string | null
+  cartaoDoSus?: string | null
+  NIS?: string | null
+  RG?: string | null
+  orgaoEmissorDoRG?: string | null
+  ufDoRG?: $Enums.UF | null
+  dataDaEmissaoDoRG?: Date | string | null
+  cnsMae?: string | null
+  orientacaoRegCpf?: string | null
+  tituloDeEleitor?: string | null
+  zonaEleitoral?: string | null
+  secaoEleitoral?: string | null
+  CTPSNumero?: string | null
+  CTPSSerie?: string | null
+  cTPSUf?: $Enums.UF | null
+  CTPSDataEmissao?: Date | string | null
+  PISPASEP?: string | null
+  frequentaEscola?: string | null
+  escola?: string | null
+  serieEscolar?: string | null
+  grauEscolaridade?: $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: string | null
+  paisDeOrigem?: string | null
+  entradaNoBrasil?: Date | string | null
+  email?: string | null
+  telefone?: string | null
+  telefoneWhatsApp?: string | null
+  nomeContatoEmergencia?: string | null
+  parentescoContatoEmergencia?: string | null
+  telefoneDeEmergencia?: string | null
+  nomeDoResponsavel?: string | null
+  CPFDoResponsavel?: string | null
+  parentescoDoResponsavel?: string | null
+  telefoneDoResponsavel?: string | null
+  pais?: string | null
+  UF?: $Enums.UF | null
+  municipio?: string | null
+  bairro?: string | null
+  rua?: string | null
+  numero?: string | null
+  complemento?: string | null
+  CEP?: string | null
+  tipoLogradouro?: $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  zona?: $Enums.Zona | null
+  residenciaId?: number | null
+  possuiDeficiencia?: boolean
+  tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: string | null
+  ativo?: boolean
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+  encaminhamentos?: Prisma.EncaminhamentoUncheckedCreateNestedManyWithoutPacienteInput
+  consultas?: Prisma.ConsultaUncheckedCreateNestedManyWithoutPacienteInput
+}
+
+export type PacienteCreateOrConnectWithoutAgenteComunitarioInput = {
+  where: Prisma.PacienteWhereUniqueInput
+  create: Prisma.XOR<Prisma.PacienteCreateWithoutAgenteComunitarioInput, Prisma.PacienteUncheckedCreateWithoutAgenteComunitarioInput>
+}
+
+export type PacienteCreateManyAgenteComunitarioInputEnvelope = {
+  data: Prisma.PacienteCreateManyAgenteComunitarioInput | Prisma.PacienteCreateManyAgenteComunitarioInput[]
+  skipDuplicates?: boolean
+}
+
+export type PacienteUpsertWithWhereUniqueWithoutAgenteComunitarioInput = {
+  where: Prisma.PacienteWhereUniqueInput
+  update: Prisma.XOR<Prisma.PacienteUpdateWithoutAgenteComunitarioInput, Prisma.PacienteUncheckedUpdateWithoutAgenteComunitarioInput>
+  create: Prisma.XOR<Prisma.PacienteCreateWithoutAgenteComunitarioInput, Prisma.PacienteUncheckedCreateWithoutAgenteComunitarioInput>
+}
+
+export type PacienteUpdateWithWhereUniqueWithoutAgenteComunitarioInput = {
+  where: Prisma.PacienteWhereUniqueInput
+  data: Prisma.XOR<Prisma.PacienteUpdateWithoutAgenteComunitarioInput, Prisma.PacienteUncheckedUpdateWithoutAgenteComunitarioInput>
+}
+
+export type PacienteUpdateManyWithWhereWithoutAgenteComunitarioInput = {
+  where: Prisma.PacienteScalarWhereInput
+  data: Prisma.XOR<Prisma.PacienteUpdateManyMutationInput, Prisma.PacienteUncheckedUpdateManyWithoutAgenteComunitarioInput>
 }
 
 export type PacienteCreateManyUnidadeDeSaudeInput = {
@@ -2921,6 +3425,8 @@ export type PacienteCreateManyUnidadeDeSaudeInput = {
   latitude?: number | null
   longitude?: number | null
   zona?: $Enums.Zona | null
+  agenteComunitarioId?: number | null
+  residenciaId?: number | null
   possuiDeficiencia?: boolean
   tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: string | null
@@ -2999,6 +3505,8 @@ export type PacienteUpdateWithoutUnidadeDeSaudeInput = {
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agenteComunitario?: Prisma.AgenteComunitarioUpdateOneWithoutPacientesNestedInput
+  residencia?: Prisma.ResidenciaUpdateOneWithoutPacientesNestedInput
   encaminhamentos?: Prisma.EncaminhamentoUpdateManyWithoutPacienteNestedInput
   consultas?: Prisma.ConsultaUpdateManyWithoutPacienteNestedInput
 }
@@ -3068,6 +3576,8 @@ export type PacienteUncheckedUpdateWithoutUnidadeDeSaudeInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  residenciaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3143,6 +3653,614 @@ export type PacienteUncheckedUpdateManyWithoutUnidadeDeSaudeInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  residenciaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PacienteCreateManyResidenciaInput = {
+  id?: number
+  tipoDeCadastro?: $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente: string
+  nomeSocial?: string | null
+  nomeDaMae?: string | null
+  nomeDoPai?: string | null
+  dataDeNascimento: Date | string
+  sexo: $Enums.Sexo
+  estadoCivil?: $Enums.EstadoCivil | null
+  corERaca?: $Enums.Raca | null
+  unidadeDeSaudeId: number
+  codigoGSUS?: string | null
+  codigoIDS?: string | null
+  tipoSanguineo?: $Enums.TipoSanguineo | null
+  fatorRH?: $Enums.FatorRH | null
+  nacionalidade?: string | null
+  municipioDeNascimento?: string | null
+  ufDeNascimento?: $Enums.UF | null
+  CPF?: string | null
+  cartaoDoSus?: string | null
+  NIS?: string | null
+  RG?: string | null
+  orgaoEmissorDoRG?: string | null
+  ufDoRG?: $Enums.UF | null
+  dataDaEmissaoDoRG?: Date | string | null
+  cnsMae?: string | null
+  orientacaoRegCpf?: string | null
+  tituloDeEleitor?: string | null
+  zonaEleitoral?: string | null
+  secaoEleitoral?: string | null
+  CTPSNumero?: string | null
+  CTPSSerie?: string | null
+  cTPSUf?: $Enums.UF | null
+  CTPSDataEmissao?: Date | string | null
+  PISPASEP?: string | null
+  frequentaEscola?: string | null
+  escola?: string | null
+  serieEscolar?: string | null
+  grauEscolaridade?: $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: string | null
+  paisDeOrigem?: string | null
+  entradaNoBrasil?: Date | string | null
+  email?: string | null
+  telefone?: string | null
+  telefoneWhatsApp?: string | null
+  nomeContatoEmergencia?: string | null
+  parentescoContatoEmergencia?: string | null
+  telefoneDeEmergencia?: string | null
+  nomeDoResponsavel?: string | null
+  CPFDoResponsavel?: string | null
+  parentescoDoResponsavel?: string | null
+  telefoneDoResponsavel?: string | null
+  pais?: string | null
+  UF?: $Enums.UF | null
+  municipio?: string | null
+  bairro?: string | null
+  rua?: string | null
+  numero?: string | null
+  complemento?: string | null
+  CEP?: string | null
+  tipoLogradouro?: $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  zona?: $Enums.Zona | null
+  agenteComunitarioId?: number | null
+  possuiDeficiencia?: boolean
+  tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: string | null
+  ativo?: boolean
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+}
+
+export type PacienteUpdateWithoutResidenciaInput = {
+  tipoDeCadastro?: Prisma.EnumTipoDeCadastroPacienteFieldUpdateOperationsInput | $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
+  nomeSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDaMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoPai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sexo?: Prisma.EnumSexoFieldUpdateOperationsInput | $Enums.Sexo
+  estadoCivil?: Prisma.NullableEnumEstadoCivilFieldUpdateOperationsInput | $Enums.EstadoCivil | null
+  corERaca?: Prisma.NullableEnumRacaFieldUpdateOperationsInput | $Enums.Raca | null
+  codigoGSUS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codigoIDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoSanguineo?: Prisma.NullableEnumTipoSanguineoFieldUpdateOperationsInput | $Enums.TipoSanguineo | null
+  fatorRH?: Prisma.NullableEnumFatorRHFieldUpdateOperationsInput | $Enums.FatorRH | null
+  nacionalidade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  municipioDeNascimento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDeNascimento?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CPF?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cartaoDoSus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  NIS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  RG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orgaoEmissorDoRG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDoRG?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  dataDaEmissaoDoRG?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cnsMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orientacaoRegCpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tituloDeEleitor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zonaEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secaoEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSNumero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSSerie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cTPSUf?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CTPSDataEmissao?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  PISPASEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  frequentaEscola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  escola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serieEscolar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grauEscolaridade?: Prisma.NullableEnumGrauDeEscolaridadeFieldUpdateOperationsInput | $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paisDeOrigem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entradaNoBrasil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneWhatsApp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDeEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CPFDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pais?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  UF?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  municipio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bairro?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rua?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  complemento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoLogradouro?: Prisma.NullableEnumTipoDeLogradouroFieldUpdateOperationsInput | $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agenteComunitario?: Prisma.AgenteComunitarioUpdateOneWithoutPacientesNestedInput
+  unidadeDeSaude?: Prisma.LocalUpdateOneRequiredWithoutPacientesNestedInput
+  encaminhamentos?: Prisma.EncaminhamentoUpdateManyWithoutPacienteNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPacienteNestedInput
+}
+
+export type PacienteUncheckedUpdateWithoutResidenciaInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  tipoDeCadastro?: Prisma.EnumTipoDeCadastroPacienteFieldUpdateOperationsInput | $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
+  nomeSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDaMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoPai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sexo?: Prisma.EnumSexoFieldUpdateOperationsInput | $Enums.Sexo
+  estadoCivil?: Prisma.NullableEnumEstadoCivilFieldUpdateOperationsInput | $Enums.EstadoCivil | null
+  corERaca?: Prisma.NullableEnumRacaFieldUpdateOperationsInput | $Enums.Raca | null
+  unidadeDeSaudeId?: Prisma.IntFieldUpdateOperationsInput | number
+  codigoGSUS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codigoIDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoSanguineo?: Prisma.NullableEnumTipoSanguineoFieldUpdateOperationsInput | $Enums.TipoSanguineo | null
+  fatorRH?: Prisma.NullableEnumFatorRHFieldUpdateOperationsInput | $Enums.FatorRH | null
+  nacionalidade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  municipioDeNascimento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDeNascimento?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CPF?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cartaoDoSus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  NIS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  RG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orgaoEmissorDoRG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDoRG?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  dataDaEmissaoDoRG?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cnsMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orientacaoRegCpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tituloDeEleitor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zonaEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secaoEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSNumero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSSerie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cTPSUf?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CTPSDataEmissao?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  PISPASEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  frequentaEscola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  escola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serieEscolar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grauEscolaridade?: Prisma.NullableEnumGrauDeEscolaridadeFieldUpdateOperationsInput | $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paisDeOrigem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entradaNoBrasil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneWhatsApp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDeEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CPFDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pais?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  UF?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  municipio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bairro?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rua?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  complemento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoLogradouro?: Prisma.NullableEnumTipoDeLogradouroFieldUpdateOperationsInput | $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encaminhamentos?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPacienteNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPacienteNestedInput
+}
+
+export type PacienteUncheckedUpdateManyWithoutResidenciaInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  tipoDeCadastro?: Prisma.EnumTipoDeCadastroPacienteFieldUpdateOperationsInput | $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
+  nomeSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDaMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoPai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sexo?: Prisma.EnumSexoFieldUpdateOperationsInput | $Enums.Sexo
+  estadoCivil?: Prisma.NullableEnumEstadoCivilFieldUpdateOperationsInput | $Enums.EstadoCivil | null
+  corERaca?: Prisma.NullableEnumRacaFieldUpdateOperationsInput | $Enums.Raca | null
+  unidadeDeSaudeId?: Prisma.IntFieldUpdateOperationsInput | number
+  codigoGSUS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codigoIDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoSanguineo?: Prisma.NullableEnumTipoSanguineoFieldUpdateOperationsInput | $Enums.TipoSanguineo | null
+  fatorRH?: Prisma.NullableEnumFatorRHFieldUpdateOperationsInput | $Enums.FatorRH | null
+  nacionalidade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  municipioDeNascimento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDeNascimento?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CPF?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cartaoDoSus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  NIS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  RG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orgaoEmissorDoRG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDoRG?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  dataDaEmissaoDoRG?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cnsMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orientacaoRegCpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tituloDeEleitor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zonaEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secaoEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSNumero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSSerie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cTPSUf?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CTPSDataEmissao?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  PISPASEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  frequentaEscola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  escola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serieEscolar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grauEscolaridade?: Prisma.NullableEnumGrauDeEscolaridadeFieldUpdateOperationsInput | $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paisDeOrigem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entradaNoBrasil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneWhatsApp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDeEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CPFDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pais?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  UF?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  municipio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bairro?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rua?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  complemento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoLogradouro?: Prisma.NullableEnumTipoDeLogradouroFieldUpdateOperationsInput | $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  agenteComunitarioId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PacienteCreateManyAgenteComunitarioInput = {
+  id?: number
+  tipoDeCadastro?: $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente: string
+  nomeSocial?: string | null
+  nomeDaMae?: string | null
+  nomeDoPai?: string | null
+  dataDeNascimento: Date | string
+  sexo: $Enums.Sexo
+  estadoCivil?: $Enums.EstadoCivil | null
+  corERaca?: $Enums.Raca | null
+  unidadeDeSaudeId: number
+  codigoGSUS?: string | null
+  codigoIDS?: string | null
+  tipoSanguineo?: $Enums.TipoSanguineo | null
+  fatorRH?: $Enums.FatorRH | null
+  nacionalidade?: string | null
+  municipioDeNascimento?: string | null
+  ufDeNascimento?: $Enums.UF | null
+  CPF?: string | null
+  cartaoDoSus?: string | null
+  NIS?: string | null
+  RG?: string | null
+  orgaoEmissorDoRG?: string | null
+  ufDoRG?: $Enums.UF | null
+  dataDaEmissaoDoRG?: Date | string | null
+  cnsMae?: string | null
+  orientacaoRegCpf?: string | null
+  tituloDeEleitor?: string | null
+  zonaEleitoral?: string | null
+  secaoEleitoral?: string | null
+  CTPSNumero?: string | null
+  CTPSSerie?: string | null
+  cTPSUf?: $Enums.UF | null
+  CTPSDataEmissao?: Date | string | null
+  PISPASEP?: string | null
+  frequentaEscola?: string | null
+  escola?: string | null
+  serieEscolar?: string | null
+  grauEscolaridade?: $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: string | null
+  paisDeOrigem?: string | null
+  entradaNoBrasil?: Date | string | null
+  email?: string | null
+  telefone?: string | null
+  telefoneWhatsApp?: string | null
+  nomeContatoEmergencia?: string | null
+  parentescoContatoEmergencia?: string | null
+  telefoneDeEmergencia?: string | null
+  nomeDoResponsavel?: string | null
+  CPFDoResponsavel?: string | null
+  parentescoDoResponsavel?: string | null
+  telefoneDoResponsavel?: string | null
+  pais?: string | null
+  UF?: $Enums.UF | null
+  municipio?: string | null
+  bairro?: string | null
+  rua?: string | null
+  numero?: string | null
+  complemento?: string | null
+  CEP?: string | null
+  tipoLogradouro?: $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  zona?: $Enums.Zona | null
+  residenciaId?: number | null
+  possuiDeficiencia?: boolean
+  tipoDeDeficiencia?: Prisma.PacienteCreatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: string | null
+  ativo?: boolean
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+}
+
+export type PacienteUpdateWithoutAgenteComunitarioInput = {
+  tipoDeCadastro?: Prisma.EnumTipoDeCadastroPacienteFieldUpdateOperationsInput | $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
+  nomeSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDaMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoPai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sexo?: Prisma.EnumSexoFieldUpdateOperationsInput | $Enums.Sexo
+  estadoCivil?: Prisma.NullableEnumEstadoCivilFieldUpdateOperationsInput | $Enums.EstadoCivil | null
+  corERaca?: Prisma.NullableEnumRacaFieldUpdateOperationsInput | $Enums.Raca | null
+  codigoGSUS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codigoIDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoSanguineo?: Prisma.NullableEnumTipoSanguineoFieldUpdateOperationsInput | $Enums.TipoSanguineo | null
+  fatorRH?: Prisma.NullableEnumFatorRHFieldUpdateOperationsInput | $Enums.FatorRH | null
+  nacionalidade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  municipioDeNascimento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDeNascimento?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CPF?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cartaoDoSus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  NIS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  RG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orgaoEmissorDoRG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDoRG?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  dataDaEmissaoDoRG?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cnsMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orientacaoRegCpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tituloDeEleitor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zonaEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secaoEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSNumero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSSerie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cTPSUf?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CTPSDataEmissao?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  PISPASEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  frequentaEscola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  escola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serieEscolar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grauEscolaridade?: Prisma.NullableEnumGrauDeEscolaridadeFieldUpdateOperationsInput | $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paisDeOrigem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entradaNoBrasil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneWhatsApp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDeEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CPFDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pais?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  UF?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  municipio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bairro?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rua?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  complemento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoLogradouro?: Prisma.NullableEnumTipoDeLogradouroFieldUpdateOperationsInput | $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residencia?: Prisma.ResidenciaUpdateOneWithoutPacientesNestedInput
+  unidadeDeSaude?: Prisma.LocalUpdateOneRequiredWithoutPacientesNestedInput
+  encaminhamentos?: Prisma.EncaminhamentoUpdateManyWithoutPacienteNestedInput
+  consultas?: Prisma.ConsultaUpdateManyWithoutPacienteNestedInput
+}
+
+export type PacienteUncheckedUpdateWithoutAgenteComunitarioInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  tipoDeCadastro?: Prisma.EnumTipoDeCadastroPacienteFieldUpdateOperationsInput | $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
+  nomeSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDaMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoPai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sexo?: Prisma.EnumSexoFieldUpdateOperationsInput | $Enums.Sexo
+  estadoCivil?: Prisma.NullableEnumEstadoCivilFieldUpdateOperationsInput | $Enums.EstadoCivil | null
+  corERaca?: Prisma.NullableEnumRacaFieldUpdateOperationsInput | $Enums.Raca | null
+  unidadeDeSaudeId?: Prisma.IntFieldUpdateOperationsInput | number
+  codigoGSUS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codigoIDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoSanguineo?: Prisma.NullableEnumTipoSanguineoFieldUpdateOperationsInput | $Enums.TipoSanguineo | null
+  fatorRH?: Prisma.NullableEnumFatorRHFieldUpdateOperationsInput | $Enums.FatorRH | null
+  nacionalidade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  municipioDeNascimento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDeNascimento?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CPF?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cartaoDoSus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  NIS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  RG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orgaoEmissorDoRG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDoRG?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  dataDaEmissaoDoRG?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cnsMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orientacaoRegCpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tituloDeEleitor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zonaEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secaoEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSNumero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSSerie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cTPSUf?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CTPSDataEmissao?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  PISPASEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  frequentaEscola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  escola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serieEscolar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grauEscolaridade?: Prisma.NullableEnumGrauDeEscolaridadeFieldUpdateOperationsInput | $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paisDeOrigem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entradaNoBrasil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneWhatsApp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDeEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CPFDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pais?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  UF?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  municipio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bairro?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rua?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  complemento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoLogradouro?: Prisma.NullableEnumTipoDeLogradouroFieldUpdateOperationsInput | $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  residenciaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
+  observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encaminhamentos?: Prisma.EncaminhamentoUncheckedUpdateManyWithoutPacienteNestedInput
+  consultas?: Prisma.ConsultaUncheckedUpdateManyWithoutPacienteNestedInput
+}
+
+export type PacienteUncheckedUpdateManyWithoutAgenteComunitarioInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  tipoDeCadastro?: Prisma.EnumTipoDeCadastroPacienteFieldUpdateOperationsInput | $Enums.TipoDeCadastroPaciente
+  nomeDoPaciente?: Prisma.StringFieldUpdateOperationsInput | string
+  nomeSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDaMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoPai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataDeNascimento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sexo?: Prisma.EnumSexoFieldUpdateOperationsInput | $Enums.Sexo
+  estadoCivil?: Prisma.NullableEnumEstadoCivilFieldUpdateOperationsInput | $Enums.EstadoCivil | null
+  corERaca?: Prisma.NullableEnumRacaFieldUpdateOperationsInput | $Enums.Raca | null
+  unidadeDeSaudeId?: Prisma.IntFieldUpdateOperationsInput | number
+  codigoGSUS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codigoIDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoSanguineo?: Prisma.NullableEnumTipoSanguineoFieldUpdateOperationsInput | $Enums.TipoSanguineo | null
+  fatorRH?: Prisma.NullableEnumFatorRHFieldUpdateOperationsInput | $Enums.FatorRH | null
+  nacionalidade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  municipioDeNascimento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDeNascimento?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CPF?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cartaoDoSus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  NIS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  RG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orgaoEmissorDoRG?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ufDoRG?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  dataDaEmissaoDoRG?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cnsMae?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orientacaoRegCpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tituloDeEleitor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zonaEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secaoEleitoral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSNumero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CTPSSerie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cTPSUf?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  CTPSDataEmissao?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  PISPASEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  frequentaEscola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  escola?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serieEscolar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grauEscolaridade?: Prisma.NullableEnumGrauDeEscolaridadeFieldUpdateOperationsInput | $Enums.GrauDeEscolaridade | null
+  cursoProfissionalizante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paisDeOrigem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entradaNoBrasil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneWhatsApp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoContatoEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDeEmergencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nomeDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CPFDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentescoDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefoneDoResponsavel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pais?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  UF?: Prisma.NullableEnumUFFieldUpdateOperationsInput | $Enums.UF | null
+  municipio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bairro?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rua?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numero?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  complemento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  CEP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipoLogradouro?: Prisma.NullableEnumTipoDeLogradouroFieldUpdateOperationsInput | $Enums.TipoDeLogradouro | null
+  pontoDeReferencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  zona?: Prisma.NullableEnumZonaFieldUpdateOperationsInput | $Enums.Zona | null
+  residenciaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   possuiDeficiencia?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tipoDeDeficiencia?: Prisma.PacienteUpdatetipoDeDeficienciaInput | $Enums.Deficiencia[]
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3257,12 +4375,16 @@ export type PacienteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   latitude?: boolean
   longitude?: boolean
   zona?: boolean
+  agenteComunitarioId?: boolean
+  residenciaId?: boolean
   possuiDeficiencia?: boolean
   tipoDeDeficiencia?: boolean
   observacoes?: boolean
   ativo?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  agenteComunitario?: boolean | Prisma.Paciente$agenteComunitarioArgs<ExtArgs>
+  residencia?: boolean | Prisma.Paciente$residenciaArgs<ExtArgs>
   unidadeDeSaude?: boolean | Prisma.LocalDefaultArgs<ExtArgs>
   encaminhamentos?: boolean | Prisma.Paciente$encaminhamentosArgs<ExtArgs>
   consultas?: boolean | Prisma.Paciente$consultasArgs<ExtArgs>
@@ -3335,12 +4457,16 @@ export type PacienteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   latitude?: boolean
   longitude?: boolean
   zona?: boolean
+  agenteComunitarioId?: boolean
+  residenciaId?: boolean
   possuiDeficiencia?: boolean
   tipoDeDeficiencia?: boolean
   observacoes?: boolean
   ativo?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  agenteComunitario?: boolean | Prisma.Paciente$agenteComunitarioArgs<ExtArgs>
+  residencia?: boolean | Prisma.Paciente$residenciaArgs<ExtArgs>
   unidadeDeSaude?: boolean | Prisma.LocalDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["paciente"]>
 
@@ -3410,12 +4536,16 @@ export type PacienteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   latitude?: boolean
   longitude?: boolean
   zona?: boolean
+  agenteComunitarioId?: boolean
+  residenciaId?: boolean
   possuiDeficiencia?: boolean
   tipoDeDeficiencia?: boolean
   observacoes?: boolean
   ativo?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
+  agenteComunitario?: boolean | Prisma.Paciente$agenteComunitarioArgs<ExtArgs>
+  residencia?: boolean | Prisma.Paciente$residenciaArgs<ExtArgs>
   unidadeDeSaude?: boolean | Prisma.LocalDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["paciente"]>
 
@@ -3485,6 +4615,8 @@ export type PacienteSelectScalar = {
   latitude?: boolean
   longitude?: boolean
   zona?: boolean
+  agenteComunitarioId?: boolean
+  residenciaId?: boolean
   possuiDeficiencia?: boolean
   tipoDeDeficiencia?: boolean
   observacoes?: boolean
@@ -3493,23 +4625,31 @@ export type PacienteSelectScalar = {
   atualizadoEm?: boolean
 }
 
-export type PacienteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tipoDeCadastro" | "nomeDoPaciente" | "nomeSocial" | "nomeDaMae" | "nomeDoPai" | "dataDeNascimento" | "sexo" | "estadoCivil" | "corERaca" | "unidadeDeSaudeId" | "codigoGSUS" | "codigoIDS" | "tipoSanguineo" | "fatorRH" | "nacionalidade" | "municipioDeNascimento" | "ufDeNascimento" | "CPF" | "cartaoDoSus" | "NIS" | "RG" | "orgaoEmissorDoRG" | "ufDoRG" | "dataDaEmissaoDoRG" | "cnsMae" | "orientacaoRegCpf" | "tituloDeEleitor" | "zonaEleitoral" | "secaoEleitoral" | "CTPSNumero" | "CTPSSerie" | "cTPSUf" | "CTPSDataEmissao" | "PISPASEP" | "frequentaEscola" | "escola" | "serieEscolar" | "grauEscolaridade" | "cursoProfissionalizante" | "paisDeOrigem" | "entradaNoBrasil" | "email" | "telefone" | "telefoneWhatsApp" | "nomeContatoEmergencia" | "parentescoContatoEmergencia" | "telefoneDeEmergencia" | "nomeDoResponsavel" | "CPFDoResponsavel" | "parentescoDoResponsavel" | "telefoneDoResponsavel" | "pais" | "UF" | "municipio" | "bairro" | "rua" | "numero" | "complemento" | "CEP" | "tipoLogradouro" | "pontoDeReferencia" | "latitude" | "longitude" | "zona" | "possuiDeficiencia" | "tipoDeDeficiencia" | "observacoes" | "ativo" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["paciente"]>
+export type PacienteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tipoDeCadastro" | "nomeDoPaciente" | "nomeSocial" | "nomeDaMae" | "nomeDoPai" | "dataDeNascimento" | "sexo" | "estadoCivil" | "corERaca" | "unidadeDeSaudeId" | "codigoGSUS" | "codigoIDS" | "tipoSanguineo" | "fatorRH" | "nacionalidade" | "municipioDeNascimento" | "ufDeNascimento" | "CPF" | "cartaoDoSus" | "NIS" | "RG" | "orgaoEmissorDoRG" | "ufDoRG" | "dataDaEmissaoDoRG" | "cnsMae" | "orientacaoRegCpf" | "tituloDeEleitor" | "zonaEleitoral" | "secaoEleitoral" | "CTPSNumero" | "CTPSSerie" | "cTPSUf" | "CTPSDataEmissao" | "PISPASEP" | "frequentaEscola" | "escola" | "serieEscolar" | "grauEscolaridade" | "cursoProfissionalizante" | "paisDeOrigem" | "entradaNoBrasil" | "email" | "telefone" | "telefoneWhatsApp" | "nomeContatoEmergencia" | "parentescoContatoEmergencia" | "telefoneDeEmergencia" | "nomeDoResponsavel" | "CPFDoResponsavel" | "parentescoDoResponsavel" | "telefoneDoResponsavel" | "pais" | "UF" | "municipio" | "bairro" | "rua" | "numero" | "complemento" | "CEP" | "tipoLogradouro" | "pontoDeReferencia" | "latitude" | "longitude" | "zona" | "agenteComunitarioId" | "residenciaId" | "possuiDeficiencia" | "tipoDeDeficiencia" | "observacoes" | "ativo" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["paciente"]>
 export type PacienteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  agenteComunitario?: boolean | Prisma.Paciente$agenteComunitarioArgs<ExtArgs>
+  residencia?: boolean | Prisma.Paciente$residenciaArgs<ExtArgs>
   unidadeDeSaude?: boolean | Prisma.LocalDefaultArgs<ExtArgs>
   encaminhamentos?: boolean | Prisma.Paciente$encaminhamentosArgs<ExtArgs>
   consultas?: boolean | Prisma.Paciente$consultasArgs<ExtArgs>
   _count?: boolean | Prisma.PacienteCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PacienteIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  agenteComunitario?: boolean | Prisma.Paciente$agenteComunitarioArgs<ExtArgs>
+  residencia?: boolean | Prisma.Paciente$residenciaArgs<ExtArgs>
   unidadeDeSaude?: boolean | Prisma.LocalDefaultArgs<ExtArgs>
 }
 export type PacienteIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  agenteComunitario?: boolean | Prisma.Paciente$agenteComunitarioArgs<ExtArgs>
+  residencia?: boolean | Prisma.Paciente$residenciaArgs<ExtArgs>
   unidadeDeSaude?: boolean | Prisma.LocalDefaultArgs<ExtArgs>
 }
 
 export type $PacientePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Paciente"
   objects: {
+    agenteComunitario: Prisma.$AgenteComunitarioPayload<ExtArgs> | null
+    residencia: Prisma.$ResidenciaPayload<ExtArgs> | null
     unidadeDeSaude: Prisma.$LocalPayload<ExtArgs>
     encaminhamentos: Prisma.$EncaminhamentoPayload<ExtArgs>[]
     consultas: Prisma.$ConsultaPayload<ExtArgs>[]
@@ -3580,6 +4720,8 @@ export type $PacientePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     latitude: number | null
     longitude: number | null
     zona: $Enums.Zona | null
+    agenteComunitarioId: number | null
+    residenciaId: number | null
     possuiDeficiencia: boolean
     tipoDeDeficiencia: $Enums.Deficiencia[]
     observacoes: string | null
@@ -3980,6 +5122,8 @@ readonly fields: PacienteFieldRefs;
  */
 export interface Prisma__PacienteClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  agenteComunitario<T extends Prisma.Paciente$agenteComunitarioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Paciente$agenteComunitarioArgs<ExtArgs>>): Prisma.Prisma__AgenteComunitarioClient<runtime.Types.Result.GetResult<Prisma.$AgenteComunitarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  residencia<T extends Prisma.Paciente$residenciaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Paciente$residenciaArgs<ExtArgs>>): Prisma.Prisma__ResidenciaClient<runtime.Types.Result.GetResult<Prisma.$ResidenciaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   unidadeDeSaude<T extends Prisma.LocalDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LocalDefaultArgs<ExtArgs>>): Prisma.Prisma__LocalClient<runtime.Types.Result.GetResult<Prisma.$LocalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   encaminhamentos<T extends Prisma.Paciente$encaminhamentosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Paciente$encaminhamentosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncaminhamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   consultas<T extends Prisma.Paciente$consultasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Paciente$consultasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsultaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4077,6 +5221,8 @@ export interface PacienteFieldRefs {
   readonly latitude: Prisma.FieldRef<"Paciente", 'Float'>
   readonly longitude: Prisma.FieldRef<"Paciente", 'Float'>
   readonly zona: Prisma.FieldRef<"Paciente", 'Zona'>
+  readonly agenteComunitarioId: Prisma.FieldRef<"Paciente", 'Int'>
+  readonly residenciaId: Prisma.FieldRef<"Paciente", 'Int'>
   readonly possuiDeficiencia: Prisma.FieldRef<"Paciente", 'Boolean'>
   readonly tipoDeDeficiencia: Prisma.FieldRef<"Paciente", 'Deficiencia[]'>
   readonly observacoes: Prisma.FieldRef<"Paciente", 'String'>
@@ -4481,6 +5627,44 @@ export type PacienteDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Pacientes to delete.
    */
   limit?: number
+}
+
+/**
+ * Paciente.agenteComunitario
+ */
+export type Paciente$agenteComunitarioArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AgenteComunitario
+   */
+  select?: Prisma.AgenteComunitarioSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AgenteComunitario
+   */
+  omit?: Prisma.AgenteComunitarioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AgenteComunitarioInclude<ExtArgs> | null
+  where?: Prisma.AgenteComunitarioWhereInput
+}
+
+/**
+ * Paciente.residencia
+ */
+export type Paciente$residenciaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Residencia
+   */
+  select?: Prisma.ResidenciaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Residencia
+   */
+  omit?: Prisma.ResidenciaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResidenciaInclude<ExtArgs> | null
+  where?: Prisma.ResidenciaWhereInput
 }
 
 /**

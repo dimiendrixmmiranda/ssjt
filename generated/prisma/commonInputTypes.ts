@@ -338,6 +338,84 @@ export type EnumPeriodoDeAtendimentoWithAggregatesFilter<$PrismaModel = never> =
   _max?: Prisma.NestedEnumPeriodoDeAtendimentoFilter<$PrismaModel>
 }
 
+export type EnumUFNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.UF | Prisma.EnumUFFieldRefInput<$PrismaModel> | null
+  in?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumUFNullableFilter<$PrismaModel> | $Enums.UF | null
+}
+
+export type EnumTipoDeLogradouroNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoDeLogradouro | Prisma.EnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel> | $Enums.TipoDeLogradouro | null
+}
+
+export type EnumZonaNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.Zona | Prisma.EnumZonaFieldRefInput<$PrismaModel> | null
+  in?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel> | $Enums.Zona | null
+}
+
+export type FloatNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type EnumUFNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.UF | Prisma.EnumUFFieldRefInput<$PrismaModel> | null
+  in?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumUFNullableWithAggregatesFilter<$PrismaModel> | $Enums.UF | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumUFNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumUFNullableFilter<$PrismaModel>
+}
+
+export type EnumTipoDeLogradouroNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoDeLogradouro | Prisma.EnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTipoDeLogradouroNullableWithAggregatesFilter<$PrismaModel> | $Enums.TipoDeLogradouro | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel>
+}
+
+export type EnumZonaNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Zona | Prisma.EnumZonaFieldRefInput<$PrismaModel> | null
+  in?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumZonaNullableWithAggregatesFilter<$PrismaModel> | $Enums.Zona | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel>
+}
+
+export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+}
+
 export type EnumTipoDeCadastroPacienteFilter<$PrismaModel = never> = {
   equals?: $Enums.TipoDeCadastroPaciente | Prisma.EnumTipoDeCadastroPacienteFieldRefInput<$PrismaModel>
   in?: $Enums.TipoDeCadastroPaciente[] | Prisma.ListEnumTipoDeCadastroPacienteFieldRefInput<$PrismaModel>
@@ -380,43 +458,11 @@ export type EnumFatorRHNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumFatorRHNullableFilter<$PrismaModel> | $Enums.FatorRH | null
 }
 
-export type EnumUFNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.UF | Prisma.EnumUFFieldRefInput<$PrismaModel> | null
-  in?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumUFNullableFilter<$PrismaModel> | $Enums.UF | null
-}
-
 export type EnumGrauDeEscolaridadeNullableFilter<$PrismaModel = never> = {
   equals?: $Enums.GrauDeEscolaridade | Prisma.EnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> | null
   in?: $Enums.GrauDeEscolaridade[] | Prisma.ListEnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> | null
   notIn?: $Enums.GrauDeEscolaridade[] | Prisma.ListEnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> | null
   not?: Prisma.NestedEnumGrauDeEscolaridadeNullableFilter<$PrismaModel> | $Enums.GrauDeEscolaridade | null
-}
-
-export type EnumTipoDeLogradouroNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.TipoDeLogradouro | Prisma.EnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  in?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel> | $Enums.TipoDeLogradouro | null
-}
-
-export type FloatNullableFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
-  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
-  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
-  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
-}
-
-export type EnumZonaNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.Zona | Prisma.EnumZonaFieldRefInput<$PrismaModel> | null
-  in?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel> | $Enums.Zona | null
 }
 
 export type EnumTipoDeCadastroPacienteWithAggregatesFilter<$PrismaModel = never> = {
@@ -479,16 +525,6 @@ export type EnumFatorRHNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumFatorRHNullableFilter<$PrismaModel>
 }
 
-export type EnumUFNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.UF | Prisma.EnumUFFieldRefInput<$PrismaModel> | null
-  in?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumUFNullableWithAggregatesFilter<$PrismaModel> | $Enums.UF | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumUFNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumUFNullableFilter<$PrismaModel>
-}
-
 export type EnumGrauDeEscolaridadeNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.GrauDeEscolaridade | Prisma.EnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> | null
   in?: $Enums.GrauDeEscolaridade[] | Prisma.ListEnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> | null
@@ -497,42 +533,6 @@ export type EnumGrauDeEscolaridadeNullableWithAggregatesFilter<$PrismaModel = ne
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumGrauDeEscolaridadeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumGrauDeEscolaridadeNullableFilter<$PrismaModel>
-}
-
-export type EnumTipoDeLogradouroNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TipoDeLogradouro | Prisma.EnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  in?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumTipoDeLogradouroNullableWithAggregatesFilter<$PrismaModel> | $Enums.TipoDeLogradouro | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel>
-}
-
-export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
-  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
-  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
-  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
-  _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
-}
-
-export type EnumZonaNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.Zona | Prisma.EnumZonaFieldRefInput<$PrismaModel> | null
-  in?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumZonaNullableWithAggregatesFilter<$PrismaModel> | $Enums.Zona | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel>
 }
 
 export type EnumTipoDeConsultaFilter<$PrismaModel = never> = {
@@ -991,6 +991,73 @@ export type NestedEnumPeriodoDeAtendimentoWithAggregatesFilter<$PrismaModel = ne
   _max?: Prisma.NestedEnumPeriodoDeAtendimentoFilter<$PrismaModel>
 }
 
+export type NestedEnumUFNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.UF | Prisma.EnumUFFieldRefInput<$PrismaModel> | null
+  in?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumUFNullableFilter<$PrismaModel> | $Enums.UF | null
+}
+
+export type NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoDeLogradouro | Prisma.EnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel> | $Enums.TipoDeLogradouro | null
+}
+
+export type NestedEnumZonaNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.Zona | Prisma.EnumZonaFieldRefInput<$PrismaModel> | null
+  in?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel> | $Enums.Zona | null
+}
+
+export type NestedEnumUFNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.UF | Prisma.EnumUFFieldRefInput<$PrismaModel> | null
+  in?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumUFNullableWithAggregatesFilter<$PrismaModel> | $Enums.UF | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumUFNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumUFNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumTipoDeLogradouroNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoDeLogradouro | Prisma.EnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTipoDeLogradouroNullableWithAggregatesFilter<$PrismaModel> | $Enums.TipoDeLogradouro | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumZonaNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Zona | Prisma.EnumZonaFieldRefInput<$PrismaModel> | null
+  in?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumZonaNullableWithAggregatesFilter<$PrismaModel> | $Enums.Zona | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel>
+}
+
+export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+}
+
 export type NestedEnumTipoDeCadastroPacienteFilter<$PrismaModel = never> = {
   equals?: $Enums.TipoDeCadastroPaciente | Prisma.EnumTipoDeCadastroPacienteFieldRefInput<$PrismaModel>
   in?: $Enums.TipoDeCadastroPaciente[] | Prisma.ListEnumTipoDeCadastroPacienteFieldRefInput<$PrismaModel>
@@ -1033,32 +1100,11 @@ export type NestedEnumFatorRHNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumFatorRHNullableFilter<$PrismaModel> | $Enums.FatorRH | null
 }
 
-export type NestedEnumUFNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.UF | Prisma.EnumUFFieldRefInput<$PrismaModel> | null
-  in?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumUFNullableFilter<$PrismaModel> | $Enums.UF | null
-}
-
 export type NestedEnumGrauDeEscolaridadeNullableFilter<$PrismaModel = never> = {
   equals?: $Enums.GrauDeEscolaridade | Prisma.EnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> | null
   in?: $Enums.GrauDeEscolaridade[] | Prisma.ListEnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> | null
   notIn?: $Enums.GrauDeEscolaridade[] | Prisma.ListEnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> | null
   not?: Prisma.NestedEnumGrauDeEscolaridadeNullableFilter<$PrismaModel> | $Enums.GrauDeEscolaridade | null
-}
-
-export type NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.TipoDeLogradouro | Prisma.EnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  in?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel> | $Enums.TipoDeLogradouro | null
-}
-
-export type NestedEnumZonaNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.Zona | Prisma.EnumZonaFieldRefInput<$PrismaModel> | null
-  in?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel> | $Enums.Zona | null
 }
 
 export type NestedEnumTipoDeCadastroPacienteWithAggregatesFilter<$PrismaModel = never> = {
@@ -1121,16 +1167,6 @@ export type NestedEnumFatorRHNullableWithAggregatesFilter<$PrismaModel = never> 
   _max?: Prisma.NestedEnumFatorRHNullableFilter<$PrismaModel>
 }
 
-export type NestedEnumUFNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.UF | Prisma.EnumUFFieldRefInput<$PrismaModel> | null
-  in?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.UF[] | Prisma.ListEnumUFFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumUFNullableWithAggregatesFilter<$PrismaModel> | $Enums.UF | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumUFNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumUFNullableFilter<$PrismaModel>
-}
-
 export type NestedEnumGrauDeEscolaridadeNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.GrauDeEscolaridade | Prisma.EnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> | null
   in?: $Enums.GrauDeEscolaridade[] | Prisma.ListEnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> | null
@@ -1139,42 +1175,6 @@ export type NestedEnumGrauDeEscolaridadeNullableWithAggregatesFilter<$PrismaMode
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumGrauDeEscolaridadeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumGrauDeEscolaridadeNullableFilter<$PrismaModel>
-}
-
-export type NestedEnumTipoDeLogradouroNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TipoDeLogradouro | Prisma.EnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  in?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.TipoDeLogradouro[] | Prisma.ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumTipoDeLogradouroNullableWithAggregatesFilter<$PrismaModel> | $Enums.TipoDeLogradouro | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTipoDeLogradouroNullableFilter<$PrismaModel>
-}
-
-export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
-  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
-  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
-  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
-  _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
-}
-
-export type NestedEnumZonaNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.Zona | Prisma.EnumZonaFieldRefInput<$PrismaModel> | null
-  in?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.Zona[] | Prisma.ListEnumZonaFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumZonaNullableWithAggregatesFilter<$PrismaModel> | $Enums.Zona | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumZonaNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumTipoDeConsultaFilter<$PrismaModel = never> = {

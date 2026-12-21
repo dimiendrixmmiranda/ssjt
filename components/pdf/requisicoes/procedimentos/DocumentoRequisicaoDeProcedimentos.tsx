@@ -319,20 +319,24 @@ export default function DocumentoRequisicaoProcedimentos({
     codigoDeBarras,
 }: DocumentoRequisicaoProcedimentosProps) {
 
-    const ehRessonancia =
-        encaminhamento?.procedimento?.codigo === "228"
-    const ehCintilografia =
-        encaminhamento?.procedimento?.codigo === "825" ||
-        encaminhamento?.procedimento?.codigo === "032"
+    const procedimento = encaminhamento?.procedimento
 
-    console.log(encaminhamento.procedimento.codigo)
+    const codigoProcedimento = procedimento?.codigo
+    const nomeProcedimento = procedimento?.nome
+
+    const ehRessonancia = codigoProcedimento === "228"
+
+    const ehCintilografia =
+        codigoProcedimento === "825" ||
+        codigoProcedimento === "032"
+
+    console.log("Procedimento recebido:", procedimento)
 
     const procedimentoCintilografia = codigoDaCintilografia.find((item) =>
-        item.codigoDoSus === encaminhamento?.procedimento?.codigo ||
-        item.nome === encaminhamento?.procedimento?.nome ||
-        (item.codigo !== "000" && item.codigo === encaminhamento?.procedimento?.codigo)
-    );
-
+        item.codigoDoSus === codigoProcedimento ||
+        item.nome === nomeProcedimento ||
+        (item.codigo !== "000" && item.codigo === codigoProcedimento)
+    )
     return (
         <Document>
             {/* PÁGINA 1 - REQUISIÇÃO ORIGINAL */}
@@ -361,7 +365,7 @@ export default function DocumentoRequisicaoProcedimentos({
                                 Exame/Procedimento:
                             </Text>
                             <Text style={styles.valor}>
-                                {encaminhamento.procedimento.nome}
+                                {nomeProcedimento || ""}
                             </Text>
                         </View>
 
@@ -420,36 +424,35 @@ export default function DocumentoRequisicaoProcedimentos({
                     </View>
                 </View>
 
-                {(encaminhamento?.procedimento?.codigo === "483" ||
-                    ehRessonancia) && (
-                        <View style={styles.avisoDocumentos}>
-                            <Text style={styles.tituloAviso}>
-                                ATENÇÃO — DOCUMENTOS NECESSÁRIOS PARA ANEXAR AO PEDIDO
-                            </Text>
+                {(codigoProcedimento === "483" || ehRessonancia) && (ehRessonancia) && (
+                    <View style={styles.avisoDocumentos}>
+                        <Text style={styles.tituloAviso}>
+                            ATENÇÃO — DOCUMENTOS NECESSÁRIOS PARA ANEXAR AO PEDIDO
+                        </Text>
 
-                            <View style={styles.documentosLinha}>
-                                <View style={styles.secaoDocumentos}>
-                                    <Text style={styles.subtituloAviso}>
-                                        Documentos do paciente
-                                    </Text>
-                                    <Text style={styles.listaDocumentos}>• RG</Text>
-                                    <Text style={styles.listaDocumentos}>• CPF</Text>
-                                    <Text style={styles.listaDocumentos}>• Cartão do SUS</Text>
-                                    <Text style={styles.listaDocumentos}>
-                                        • Comprovante de residência, quando solicitado
-                                    </Text>
-                                </View>
+                        <View style={styles.documentosLinha}>
+                            <View style={styles.secaoDocumentos}>
+                                <Text style={styles.subtituloAviso}>
+                                    Documentos do paciente
+                                </Text>
+                                <Text style={styles.listaDocumentos}>• RG</Text>
+                                <Text style={styles.listaDocumentos}>• CPF</Text>
+                                <Text style={styles.listaDocumentos}>• Cartão do SUS</Text>
+                                <Text style={styles.listaDocumentos}>
+                                    • Comprovante de residência, quando solicitado
+                                </Text>
+                            </View>
 
-                                <View style={styles.secaoDocumentos}>
-                                    <Text style={styles.subtituloAviso}>
-                                        Paciente menor de idade
-                                    </Text>
-                                    <Text style={styles.listaDocumentos}>• RG do responsável</Text>
-                                    <Text style={styles.listaDocumentos}>• CPF do responsável</Text>
-                                </View>
+                            <View style={styles.secaoDocumentos}>
+                                <Text style={styles.subtituloAviso}>
+                                    Paciente menor de idade
+                                </Text>
+                                <Text style={styles.listaDocumentos}>• RG do responsável</Text>
+                                <Text style={styles.listaDocumentos}>• CPF do responsável</Text>
                             </View>
                         </View>
-                    )}
+                    </View>
+                )}
 
             </Page>
 
@@ -576,7 +579,7 @@ export default function DocumentoRequisicaoProcedimentos({
                                 <Campo label="Código do procedimento:" width="32%" />
                                 <Campo label="Nome do procedimento:" />
                                 <Campo label="Quantidade:" width="15%" />
-                                
+
                                 {ehCintilografia && procedimentoCintilografia && (
                                     <View style={{
                                         position: "absolute",

@@ -443,6 +443,32 @@ model AgendamentoDePrestador {
   @@unique([data, unidadeDeAtendimentoId, salaNumero, periodo])
 }
 
+model Residencia {
+  id Int @id @default(autoincrement())
+
+  pais String?
+  UF UF?
+  municipio String?
+  bairro String?
+  rua String?
+  numero String?
+  complemento String?
+  CEP String?
+  tipoLogradouro TipoDeLogradouro?
+  pontoDeReferencia String?
+  zona Zona?
+
+  latitude Float?
+  longitude Float?
+
+  pacientes Paciente[]
+
+  criadoEm DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([municipio, bairro])
+}
+
 model Paciente {
   id Int @id @default(autoincrement())
 
@@ -465,7 +491,7 @@ model Paciente {
 
   nacionalidade String?
   municipioDeNascimento String?
-  ufDeNascimento  UF?
+  ufDeNascimento UF?
 
   CPF String? @unique
   cartaoDoSus String? @unique
@@ -507,6 +533,7 @@ model Paciente {
   parentescoDoResponsavel String?
   telefoneDoResponsavel String?
 
+  // Endereço antigo (manter durante a migração)
   pais String?
   UF UF?
   municipio String?
@@ -521,13 +548,22 @@ model Paciente {
   longitude Float?
   zona Zona?
 
+  // Agente comunitário responsável
+  agenteComunitarioId Int?
+  agenteComunitario AgenteComunitario? @relation(fields: [agenteComunitarioId],references: [id],onDelete: SetNull)
+
+  // Residência vinculada
+  residenciaId Int?
+  residencia Residencia? @relation(fields: [residenciaId],references: [id],onDelete: SetNull)
+
   possuiDeficiencia Boolean @default(false)
   tipoDeDeficiencia Deficiencia[] @default([])
   observacoes String?
 
   ativo Boolean @default(true)
 
-  unidadeDeSaude Local @relation(fields: [unidadeDeSaudeId], references: [id], onDelete: Restrict)
+  unidadeDeSaude Local @relation(fields: [unidadeDeSaudeId],references: [id],onDelete: Restrict)
+
   encaminhamentos Encaminhamento[]
   consultas Consulta[]
 
@@ -538,6 +574,8 @@ model Paciente {
   @@index([dataDeNascimento])
   @@index([unidadeDeSaudeId])
   @@index([tipoDeCadastro])
+  @@index([agenteComunitarioId])
+  @@index([residenciaId])
 }
 
 model Consulta {
@@ -621,8 +659,6 @@ model PreConsulta {
 
   @@index([realizadoPorId])
 }
-
-
 
 model Encaminhamento {
   id Int @id @default(autoincrement())
@@ -743,6 +779,7 @@ model AgenteComunitario {
 
   nome String
 
+  pacientes Paciente[]
   pacientesDoProtocolo PacienteDoProtocoloDeExame[]
   
   unidadeDeOrigemId Int?

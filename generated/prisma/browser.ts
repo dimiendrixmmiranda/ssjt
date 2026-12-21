@@ -73,6 +73,11 @@ export type PrestadorProcedimento = Prisma.PrestadorProcedimentoModel
  */
 export type AgendamentoDePrestador = Prisma.AgendamentoDePrestadorModel
 /**
+ * Model Residencia
+ * 
+ */
+export type Residencia = Prisma.ResidenciaModel
+/**
  * Model Paciente
  * 
  */

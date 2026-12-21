@@ -508,7 +508,7 @@ export default function Page() {
                             <FaList />
                             <h2>Locais já cadastrados</h2>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto] gap-4 items-end">
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1fr_1fr_auto] gap-4 items-end">
                             <div className="flex flex-col gap-1">
                                 <label htmlFor="filtroPorNome">
                                     Buscar por nome:

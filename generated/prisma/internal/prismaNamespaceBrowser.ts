@@ -62,6 +62,7 @@ export const ModelName = {
   PrestadorEspecialidade: 'PrestadorEspecialidade',
   PrestadorProcedimento: 'PrestadorProcedimento',
   AgendamentoDePrestador: 'AgendamentoDePrestador',
+  Residencia: 'Residencia',
   Paciente: 'Paciente',
   Consulta: 'Consulta',
   PreConsulta: 'PreConsulta',
@@ -238,6 +239,28 @@ export const AgendamentoDePrestadorScalarFieldEnum = {
 export type AgendamentoDePrestadorScalarFieldEnum = (typeof AgendamentoDePrestadorScalarFieldEnum)[keyof typeof AgendamentoDePrestadorScalarFieldEnum]
 
 
+export const ResidenciaScalarFieldEnum = {
+  id: 'id',
+  pais: 'pais',
+  UF: 'UF',
+  municipio: 'municipio',
+  bairro: 'bairro',
+  rua: 'rua',
+  numero: 'numero',
+  complemento: 'complemento',
+  CEP: 'CEP',
+  tipoLogradouro: 'tipoLogradouro',
+  pontoDeReferencia: 'pontoDeReferencia',
+  zona: 'zona',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type ResidenciaScalarFieldEnum = (typeof ResidenciaScalarFieldEnum)[keyof typeof ResidenciaScalarFieldEnum]
+
+
 export const PacienteScalarFieldEnum = {
   id: 'id',
   tipoDeCadastro: 'tipoDeCadastro',
@@ -304,6 +327,8 @@ export const PacienteScalarFieldEnum = {
   latitude: 'latitude',
   longitude: 'longitude',
   zona: 'zona',
+  agenteComunitarioId: 'agenteComunitarioId',
+  residenciaId: 'residenciaId',
   possuiDeficiencia: 'possuiDeficiencia',
   tipoDeDeficiencia: 'tipoDeDeficiencia',
   observacoes: 'observacoes',

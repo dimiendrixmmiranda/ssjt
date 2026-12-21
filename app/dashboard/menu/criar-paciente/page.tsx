@@ -12,7 +12,7 @@ import { BsBook, BsBriefcase, BsBuilding, BsCalendarDate, BsCardChecklist, BsCar
 import { opcoesDeCorERaca, opcoesDeDeficiencia, opcoesDeEstadoCivil, opcoesDeGrauEscolaridade, opcoesDeLocais, opcoesDeSexo, opcoesDeTipoLogradouro, opcoesDeTipoSanguineo, opcoesDeUF, opcoesDeZona, opcoesFatorRH, opcoesSimNao } from "@/constants/dados";
 import InputCheckbox from "@/components/inputs/InputCheckbox";
 import { useLocais } from "@/hooks/useListaDeLocais";
-import { AiOutlineClear } from "react-icons/ai";
+import { AiOutlineClear, AiOutlineSelect } from "react-icons/ai";
 import { HiSaveAs } from "react-icons/hi";
 import DialogPersonalizado from "@/components/dialog/DialogPersonalizado";
 import { FaMagnifyingGlass } from "react-icons/fa6";
@@ -20,10 +20,12 @@ import Image from "next/image";
 import { GiMagnifyingGlass } from "react-icons/gi";
 import { usePacientes } from "@/hooks/usePacientes";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { useAgentesComunitarios } from "@/hooks/useAgentesComunitarios";
 
 export default function Page() {
     const { locais } = useLocais()
     const { pacientes, buscarPaciente } = usePacientes()
+    const { agentes } = useAgentesComunitarios()
     const [dialogCriarPaciente, setDialogCriarPaciente] = useState(false);
 
     // Identificação pessoal
@@ -118,10 +120,23 @@ export default function Page() {
     const [possuiDeficiencia, setPossuiDeficiencia] = useState(false)
     const [tipoDeDeficiencia, setTipoDeDeficiencia] = useState<string[]>([])
     const [pacienteAtivo, setPacienteAtivo] = useState(true)
+    const [agenteComunitarioSelecionado, setAgenteComunitarioSelecionado] = useState("")
+    const [agenteComunitarioId, setAgenteComunitarioId] = useState<number | null>(null)
+    const [residenciaId, setResidenciaId] = useState<number | null>(null)
+
+    const opcoesAgentesComunitarios = [
+        { valor: "", label: "Selecione o agente comunitário" },
+        { valor: "TODOS", label: "Todos" },
+        ...agentes.map((agente) => ({
+            valor: String(agente.id),
+            label: agente.nome
+        }))
+    ]
 
     const [tipoDeCadastro, setTipoDeCadastro] = useState<TipoDeCadastroPaciente>(TipoDeCadastroPaciente.COMPLETO)
 
-    const opcoesDeUnidadeDeSaude = opcoesDeLocais(locais)
+    const locaisMunicipais = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio == 'DENTRO_DO_MUNICIPIO')
+    const opcoesDeUnidadeDeSaude = opcoesDeLocais(locaisMunicipais)
 
     const [dialogConfirmacao, setDialogConfirmacao] = useState(false)
 
@@ -137,6 +152,8 @@ export default function Page() {
     const [pacienteSelecionado, setPacienteSelecionado] = useState<typeof pacientes[number] | null>(null)
 
     const [termoPesquisa, setTermoPesquisa] = useState("")
+
+
 
     function buscarPacientesFiltrados() {
         setTermoPesquisa(pesquisarPaciente.trim())
@@ -162,6 +179,9 @@ export default function Page() {
         setcodigoIDS(paciente.codigoIDS ?? "")
 
         setTipoDeCadastro(paciente.tipoDeCadastro)
+
+        setLatitude(paciente.latitude != null ? String(paciente.latitude) : "")
+        setLongitude(paciente.longitude != null ? String(paciente.longitude) : "")
 
         setDialogAlterarPaciente(true)
     }
@@ -339,6 +359,14 @@ export default function Page() {
             longitude: longitude ? Number(longitude) : null,
             zona: limparTexto(zona),
 
+            agenteComunitarioId: agenteComunitarioSelecionado
+                ? Number(agenteComunitarioSelecionado)
+                : null,
+
+            residenciaId: residenciaId
+                ? Number(residenciaId)
+                : null,
+
             // Informações adicionais
             possuiDeficiencia,
             tipoDeDeficiencia: possuiDeficiencia ? tipoDeDeficiencia : [],
@@ -474,6 +502,15 @@ export default function Page() {
             longitude: longitude ? Number(longitude) : null,
             zona: limparTexto(zona),
 
+            // Agente comunitário e residência
+            agenteComunitarioId: agenteComunitarioSelecionado
+                ? Number(agenteComunitarioSelecionado)
+                : null,
+
+            residenciaId: residenciaId
+                ? Number(residenciaId)
+                : null,
+
             // Informações adicionais
             possuiDeficiencia,
             tipoDeDeficiencia: possuiDeficiencia ? tipoDeDeficiencia : [],
@@ -523,6 +560,8 @@ export default function Page() {
             setDialogResultado(true)
         }
     }
+
+    console.log(pacienteSelecionado)
 
     return (
         <Template>
@@ -1625,6 +1664,15 @@ export default function Page() {
                                     opcoes={opcoesDeZona}
                                     disabled={tipoDeCadastro === TipoDeCadastroPaciente.PROVISORIO ? true : false}
                                     estiloPersonalizado={`${tipoDeCadastro == TipoDeCadastroPaciente.PROVISORIO ? 'opacity-40' : 'opacity-100'} ${tipoDeCadastro == TipoDeCadastroPaciente.COMPLETO ? 'opacity-100' : ''}`}
+                                />
+                                <InputSelect
+                                    icone={<AiOutlineSelect />}
+                                    id="agenteComunitario"
+                                    label="Agente Comunitário de Saúde"
+                                    nome="agenteComunitario"
+                                    setValor={setAgenteComunitarioSelecionado}
+                                    valor={agenteComunitarioSelecionado}
+                                    opcoes={opcoesAgentesComunitarios}
                                 />
                             </div>
                         </section>

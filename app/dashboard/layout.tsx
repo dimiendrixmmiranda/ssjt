@@ -3,6 +3,7 @@ import { UsuarioLogadoProvider } from "@/context/UsuarioLogadoContext";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import "leaflet/dist/leaflet.css"
 
 async function VerificarAutenticacao({
     children,

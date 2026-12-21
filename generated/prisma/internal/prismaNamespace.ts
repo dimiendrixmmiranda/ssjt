@@ -408,6 +408,7 @@ export const ModelName = {
   PrestadorEspecialidade: 'PrestadorEspecialidade',
   PrestadorProcedimento: 'PrestadorProcedimento',
   AgendamentoDePrestador: 'AgendamentoDePrestador',
+  Residencia: 'Residencia',
   Paciente: 'Paciente',
   Consulta: 'Consulta',
   PreConsulta: 'PreConsulta',
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "agendamentoProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "paciente" | "consulta" | "preConsulta" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario" | "liberacaoDeRaioX"
+    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "agendamentoProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "residencia" | "paciente" | "consulta" | "preConsulta" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario" | "liberacaoDeRaioX"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1249,6 +1250,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Residencia: {
+      payload: Prisma.$ResidenciaPayload<ExtArgs>
+      fields: Prisma.ResidenciaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResidenciaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResidenciaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload>
+        }
+        findFirst: {
+          args: Prisma.ResidenciaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResidenciaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload>
+        }
+        findMany: {
+          args: Prisma.ResidenciaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload>[]
+        }
+        create: {
+          args: Prisma.ResidenciaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload>
+        }
+        createMany: {
+          args: Prisma.ResidenciaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResidenciaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload>[]
+        }
+        delete: {
+          args: Prisma.ResidenciaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload>
+        }
+        update: {
+          args: Prisma.ResidenciaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResidenciaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResidenciaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResidenciaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResidenciaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidenciaPayload>
+        }
+        aggregate: {
+          args: Prisma.ResidenciaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResidencia>
+        }
+        groupBy: {
+          args: Prisma.ResidenciaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResidenciaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResidenciaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResidenciaCountAggregateOutputType> | number
+        }
+      }
+    }
     Paciente: {
       payload: Prisma.$PacientePayload<ExtArgs>
       fields: Prisma.PacienteFieldRefs
@@ -2030,6 +2105,28 @@ export const AgendamentoDePrestadorScalarFieldEnum = {
 export type AgendamentoDePrestadorScalarFieldEnum = (typeof AgendamentoDePrestadorScalarFieldEnum)[keyof typeof AgendamentoDePrestadorScalarFieldEnum]
 
 
+export const ResidenciaScalarFieldEnum = {
+  id: 'id',
+  pais: 'pais',
+  UF: 'UF',
+  municipio: 'municipio',
+  bairro: 'bairro',
+  rua: 'rua',
+  numero: 'numero',
+  complemento: 'complemento',
+  CEP: 'CEP',
+  tipoLogradouro: 'tipoLogradouro',
+  pontoDeReferencia: 'pontoDeReferencia',
+  zona: 'zona',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type ResidenciaScalarFieldEnum = (typeof ResidenciaScalarFieldEnum)[keyof typeof ResidenciaScalarFieldEnum]
+
+
 export const PacienteScalarFieldEnum = {
   id: 'id',
   tipoDeCadastro: 'tipoDeCadastro',
@@ -2096,6 +2193,8 @@ export const PacienteScalarFieldEnum = {
   latitude: 'latitude',
   longitude: 'longitude',
   zona: 'zona',
+  agenteComunitarioId: 'agenteComunitarioId',
+  residenciaId: 'residenciaId',
   possuiDeficiencia: 'possuiDeficiencia',
   tipoDeDeficiencia: 'tipoDeDeficiencia',
   observacoes: 'observacoes',
@@ -2449,6 +2548,62 @@ export type ListEnumPeriodoDeAtendimentoFieldRefInput<$PrismaModel> = FieldRefIn
 
 
 /**
+ * Reference to a field of type 'UF'
+ */
+export type EnumUFFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UF'>
+    
+
+
+/**
+ * Reference to a field of type 'UF[]'
+ */
+export type ListEnumUFFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UF[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoDeLogradouro'
+ */
+export type EnumTipoDeLogradouroFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDeLogradouro'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoDeLogradouro[]'
+ */
+export type ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDeLogradouro[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Zona'
+ */
+export type EnumZonaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Zona'>
+    
+
+
+/**
+ * Reference to a field of type 'Zona[]'
+ */
+export type ListEnumZonaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Zona[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
  * Reference to a field of type 'TipoDeCadastroPaciente'
  */
 export type EnumTipoDeCadastroPacienteFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDeCadastroPaciente'>
@@ -2533,20 +2688,6 @@ export type ListEnumFatorRHFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
 
 
 /**
- * Reference to a field of type 'UF'
- */
-export type EnumUFFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UF'>
-    
-
-
-/**
- * Reference to a field of type 'UF[]'
- */
-export type ListEnumUFFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UF[]'>
-    
-
-
-/**
  * Reference to a field of type 'GrauDeEscolaridade'
  */
 export type EnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GrauDeEscolaridade'>
@@ -2557,48 +2698,6 @@ export type EnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> = FieldRefInputTyp
  * Reference to a field of type 'GrauDeEscolaridade[]'
  */
 export type ListEnumGrauDeEscolaridadeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GrauDeEscolaridade[]'>
-    
-
-
-/**
- * Reference to a field of type 'TipoDeLogradouro'
- */
-export type EnumTipoDeLogradouroFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDeLogradouro'>
-    
-
-
-/**
- * Reference to a field of type 'TipoDeLogradouro[]'
- */
-export type ListEnumTipoDeLogradouroFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDeLogradouro[]'>
-    
-
-
-/**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-/**
- * Reference to a field of type 'Zona'
- */
-export type EnumZonaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Zona'>
-    
-
-
-/**
- * Reference to a field of type 'Zona[]'
- */
-export type ListEnumZonaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Zona[]'>
     
 
 
@@ -2847,6 +2946,7 @@ export type GlobalOmitConfig = {
   prestadorEspecialidade?: Prisma.PrestadorEspecialidadeOmit
   prestadorProcedimento?: Prisma.PrestadorProcedimentoOmit
   agendamentoDePrestador?: Prisma.AgendamentoDePrestadorOmit
+  residencia?: Prisma.ResidenciaOmit
   paciente?: Prisma.PacienteOmit
   consulta?: Prisma.ConsultaOmit
   preConsulta?: Prisma.PreConsultaOmit

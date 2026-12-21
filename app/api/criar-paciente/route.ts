@@ -121,6 +121,8 @@ export async function POST(request: NextRequest) {
             latitude,
             longitude,
             zona,
+            agenteComunitarioId,
+            residenciaId,
             possuiDeficiencia,
             tipoDeDeficiencia,
             observacoes,
@@ -321,6 +323,14 @@ export async function POST(request: NextRequest) {
 
                 zona: zona || null,
 
+                agenteComunitarioId: agenteComunitarioId
+                    ? Number(agenteComunitarioId)
+                    : null,
+
+                residenciaId: residenciaId
+                    ? Number(residenciaId)
+                    : null,
+
                 possuiDeficiencia: Boolean(possuiDeficiencia),
                 tipoDeDeficiencia: possuiDeficiencia
                     ? tipoDeDeficiencia || []
@@ -331,7 +341,7 @@ export async function POST(request: NextRequest) {
                 ativo: ativo ?? true,
             },
         })
-        
+
         console.log("Dados recebidos:", {
             nomeDoPaciente,
             dataDeNascimento,
