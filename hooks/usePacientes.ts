@@ -1,10 +1,23 @@
+
 "use client"
 
-import { Paciente } from "@/generated/prisma/client"
+import { Prisma } from "@/generated/prisma/client"
 import { useEffect, useState } from "react"
 
+export type PacienteComRelacoes = Prisma.PacienteGetPayload<{
+    include: {
+        unidadeDeSaude: {
+            select: {
+                id: true
+                nome: true
+            }
+        }
+        agenteComunitario: true
+    }
+}>
+
 export function usePacientes() {
-    const [pacientes, setPacientes] = useState<Paciente[]>([])
+    const [pacientes, setPacientes] = useState<PacienteComRelacoes[]>([])
     const [carregando, setCarregando] = useState(true)
     const [erro, setErro] = useState("")
 
@@ -19,7 +32,7 @@ export function usePacientes() {
                 throw new Error("Não foi possível buscar os pacientes.")
             }
 
-            const dados: Paciente[] = await resposta.json()
+            const dados: PacienteComRelacoes[] = await resposta.json()
 
             setPacientes(dados)
 

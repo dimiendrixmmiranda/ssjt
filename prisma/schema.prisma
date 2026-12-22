@@ -784,6 +784,7 @@ model AgenteComunitario {
   
   unidadeDeOrigemId Int?
   unidadeDeOrigem Local? @relation("AgentesComunitariosLocal",fields: [unidadeDeOrigemId],references: [id])
+  cor String? @unique @db.VarChar(7)
 
   criadoEm DateTime @default(now())
   atualizadoEm DateTime @updatedAt

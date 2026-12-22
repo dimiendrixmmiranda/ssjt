@@ -19,7 +19,7 @@ export async function PATCH(
 
         const body = await request.json()
 
-        const { nome, unidadeDeOrigemId } = body
+        const { nome, unidadeDeOrigemId, cor } = body
 
         if (!nome?.trim()) {
             return NextResponse.json(
@@ -34,6 +34,18 @@ export async function PATCH(
         ) {
             return NextResponse.json(
                 { erro: "Selecione uma unidade de origem válida." },
+                { status: 400 }
+            )
+        }
+
+        // Validar cor
+        if (
+            cor !== null &&
+            (typeof cor !== "string" ||
+                !/^#[0-9A-Fa-f]{6}$/.test(cor))
+        ) {
+            return NextResponse.json(
+                { erro: "Selecione uma cor válida." },
                 { status: 400 }
             )
         }
@@ -59,22 +71,55 @@ export async function PATCH(
                 { status: 404 }
             )
         }
+
+        // Verificar se a cor já pertence a outro agente
+        const corEmUso = await prisma.agenteComunitario.findFirst({
+            where: {
+                cor,
+                id: { not: agenteId }
+            }
+        })
+
+        if (corEmUso) {
+            return NextResponse.json(
+                { erro: "Essa cor já está sendo utilizada por outro agente comunitário." },
+                { status: 409 }
+            )
+        }
+
         const agenteAtualizado = await prisma.agenteComunitario.update({
             where: { id: agenteId },
             data: {
                 nome: nome.trim(),
-                unidadeDeOrigemId
+                unidadeDeOrigemId,
+                cor
             },
             include: {
                 unidadeDeOrigem: true
             }
         })
+
         return NextResponse.json({
             mensagem: "Agente comunitário atualizado com sucesso!",
             agente: agenteAtualizado
         })
+
     } catch (erro) {
         console.error("Erro ao atualizar agente comunitário:", erro)
+
+        // Proteção adicional para conflitos de unicidade
+        if (
+            typeof erro === "object" &&
+            erro !== null &&
+            "code" in erro &&
+            erro.code === "P2002"
+        ) {
+            return NextResponse.json(
+                { erro: "Essa cor já está sendo utilizada por outro agente comunitário." },
+                { status: 409 }
+            )
+        }
+
         return NextResponse.json(
             { erro: "Não foi possível atualizar o agente comunitário." },
             { status: 500 }

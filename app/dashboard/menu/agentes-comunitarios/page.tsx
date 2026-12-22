@@ -11,21 +11,33 @@ import { useAgentesComunitarios } from "@/hooks/useAgentesComunitarios"
 import DialogPersonalizado from "@/components/dialog/DialogPersonalizado"
 import { Dialog } from "primereact/dialog"
 import { AgenteComunitario } from "@/generated/prisma/client"
-import { opcoesDeLocais } from "@/constants/dados"
+import { CORES_PRESTADORES, opcoesDeLocais } from "@/constants/dados"
 import { useLocais } from "@/hooks/useListaDeLocais"
 import { MdOutlineFilterList, MdOutlineFilterListOff, MdOutlineLocationCity, MdSearch } from "react-icons/md"
 import InputSelect from "@/components/inputs/InputSelect"
 import MapaAgentes from "@/components/mapa/MapaAgentes"
 import { HiOutlineCalendarDateRange } from "react-icons/hi2"
-import { usePacientes } from "@/hooks/usePacientes"
+import { PacienteComRelacoes, usePacientes } from "@/hooks/usePacientes"
+import { Paginator } from 'primereact/paginator';
 
 export default function Page() {
     const { locais } = useLocais()
     const { pacientes } = usePacientes()
 
     const [nome, setNome] = useState("")
+    const [inputCor, setInputCor] = useState("")
     const [visibleDialogAlterarAgente, setVisibleDialogAlterarAgente] = useState(false)
     const [agenteAtual, setAgenteAtual] = useState<AgenteComunitario | null>(null)
+
+    const [first, setFirst] = useState(0)
+    const [rows, setRows] = useState(6)
+    const onPageChange = (event: {
+        first: number
+        rows: number
+    }) => {
+        setFirst(event.first)
+        setRows(event.rows)
+    }
 
     const {
         agentes,
@@ -33,21 +45,11 @@ export default function Page() {
         carregando: carregandoLista
     } = useAgentesComunitarios()
 
-    const pacientesNoMapa = pacientes.flatMap((paciente) => {
-        if (
-            paciente.latitude == null ||
-            paciente.longitude == null
-        ) {
-            return []
-        }
-
-        return [{
-            id: paciente.id,
-            nomeDoPaciente: paciente.nomeDoPaciente,
-            latitude: paciente.latitude,
-            longitude: paciente.longitude,
-        }]
-    })
+    const pacientesNoMapa = pacientes.filter(
+        (paciente) =>
+            paciente.latitude != null &&
+            paciente.longitude != null
+    )
 
     const [carregando, setCarregando] = useState(false)
 
@@ -58,6 +60,7 @@ export default function Page() {
     const [mensagemResultado, setMensagemResultado] = useState("")
 
     const [inputAlterarNome, setInputAlterarNome] = useState("")
+    const [inputAlterarCor, setInputAlterarCor] = useState("")
 
     const locaisMunicipais = locais.filter(local => local.atendimentoDentroOuForaDoMunicipio == 'DENTRO_DO_MUNICIPIO')
     const opcoesDeLocaisNoMunicipio = opcoesDeLocais(locaisMunicipais)
@@ -72,6 +75,50 @@ export default function Page() {
     const [dataNascimentoAplicada, setDataNascimentoAplicada] = useState("")
     const [pesquisaRealizada, setPesquisaRealizada] = useState(false)
 
+    const [pacienteEncontrado, setPacienteEncontrado] = useState<PacienteComRelacoes | null>(null)
+
+
+    const handleFiltrar = () => {
+        if (!filtroNome.trim() && !filtroDataNascimento) {
+            alert("Informe o nome do paciente ou a data de nascimento.")
+            return
+        }
+
+        const resultado = pacientesNoMapa.find((paciente) => {
+            const nomeCorresponde = filtroNome.trim()
+                ? paciente.nomeDoPaciente
+                    .toLowerCase()
+                    .includes(filtroNome.trim().toLowerCase())
+                : true
+
+            const dataCorresponde = filtroDataNascimento
+                ? new Date(paciente.dataDeNascimento)
+                    .toISOString()
+                    .slice(0, 10) === filtroDataNascimento
+                : true
+
+            return nomeCorresponde && dataCorresponde
+        })
+
+        setNomeAplicado(filtroNome)
+        setDataNascimentoAplicada(filtroDataNascimento)
+        setPesquisaRealizada(true)
+
+        setPacienteEncontrado(resultado ?? null)
+
+        if (!resultado) {
+            alert("Nenhum paciente com esses dados foi encontrado no mapa.")
+        }
+    }
+
+    const handleLimparFiltros = () => {
+        setFiltroNome("")
+        setFiltroDataNascimento("")
+        setNomeAplicado("")
+        setDataNascimentoAplicada("")
+        setPesquisaRealizada(false)
+        setPacienteEncontrado(null)
+    }
 
     // Limpar formulário
     function limparFormulario() {
@@ -157,7 +204,8 @@ export default function Page() {
                     },
                     body: JSON.stringify({
                         nome: inputAlterarNome.trim(),
-                        unidadeDeOrigemId: unidadeDeOrigem
+                        unidadeDeOrigemId: unidadeDeOrigem,
+                        cor: inputAlterarCor
                     })
                 }
             )
@@ -188,29 +236,21 @@ export default function Page() {
         }
     }
 
-    const handleFiltrar = () => {
-        if (!filtroNome.trim() && !filtroDataNascimento) {
-            alert("Informe o nome do paciente ou a data de nascimento.")
-            return
-        }
-
-        setNomeAplicado(filtroNome)
-        setDataNascimentoAplicada(filtroDataNascimento)
-        setPesquisaRealizada(true)
-        // setFirst(0)
+    const corEstaEmUso = (
+        cor: string,
+        agenteIdIgnorado?: number
+    ) => {
+        return agentes.some(
+            (agente) =>
+                agente.cor === cor &&
+                agente.id !== agenteIdIgnorado
+        )
     }
 
-    const handleLimparFiltros = () => {
-        setFiltroNome("")
-        setFiltroDataNascimento("")
-
-        setNomeAplicado("")
-        setDataNascimentoAplicada("")
-
-        setPesquisaRealizada(false)
-        // setFirst(0)
-    }
-
+    const agentesPaginados = agentes.slice(
+        first,
+        first + rows
+    )
 
     return (
         <Template>
@@ -285,12 +325,15 @@ export default function Page() {
                         <div className="w-full min-w-0 max-w-full overflow-x-auto">
                             <table className="w-full table-fixed border-collapse text-left">
                                 <thead>
-                                    <tr className="border-b-2 border-verde-escuro grid grid-cols-[1fr_1fr_50px]">
+                                    <tr className="border-b-2 border-verde-escuro grid grid-cols-[1fr_1fr_100px_50px]">
                                         <th className="p-2">
                                             Nome do Agente
                                         </th>
                                         <th className="p-2">
                                             Unidade de Origem
+                                        </th>
+                                        <th className="p-2">
+                                            Cor
                                         </th>
                                         <th className="p-2">
                                             Ações
@@ -305,19 +348,19 @@ export default function Page() {
                                                 Carregando agentes...
                                             </td>
                                         </tr>
-                                    ) : agentes.length === 0 ? (
+                                    ) : agentesPaginados.length === 0 ? (
                                         <tr>
                                             <td className="p-4 text-center">
                                                 Nenhum agente comunitário cadastrado.
                                             </td>
                                         </tr>
                                     ) : (
-                                        agentes.map((agente) => {
+                                        agentesPaginados.map((agente) => {
                                             const local = locais.find(local => local.id == agente.unidadeDeOrigemId)
                                             return (
                                                 <tr
                                                     key={agente.id}
-                                                    className="border-b border-gray-300 hover:bg-gray-100 transition-colors grid grid-cols-[1fr_1fr_50px]"
+                                                    className="border-b border-gray-300 hover:bg-gray-100 transition-colors grid grid-cols-[1fr_1fr_100px_50px]"
                                                 >
                                                     <td className="p-2">
                                                         {agente.nome}
@@ -326,9 +369,13 @@ export default function Page() {
                                                         {local?.nome || 'Não Informado'}
                                                     </td>
                                                     <td className="p-2">
+                                                        <div className="w-8 h-8 rounded-lg" style={{ backgroundColor: `${agente.cor}` }} />
+                                                    </td>
+                                                    <td className="p-2">
                                                         <button onClick={() => {
                                                             setAgenteAtual(agente)
                                                             setInputAlterarNome(agente.nome)
+                                                            setInputAlterarCor(agente.cor ?? "")
                                                             setUnidadeDeOrigem(agente.unidadeDeOrigemId)
                                                             setVisibleDialogAlterarAgente(true)
                                                         }}>
@@ -341,6 +388,10 @@ export default function Page() {
                                     )}
                                 </tbody>
                             </table>
+                        </div>
+
+                        <div className="card">
+                            <Paginator first={first} rows={rows} totalRecords={120} onPageChange={onPageChange} />
                         </div>
                     </div>
                 </div>
@@ -416,7 +467,7 @@ export default function Page() {
 
                     </div>
                 </div>
-                <MapaAgentes pacientes={pacientesNoMapa} />
+                <MapaAgentes pacientes={pacientesNoMapa} pacienteEncontrado={pacienteEncontrado} />
             </div>
 
             {/* Dialog de confirmação de cadastro */}
@@ -467,6 +518,45 @@ export default function Page() {
                             valor={unidadeDeOrigem === null ? "" : String(unidadeDeOrigem)}
                             opcoes={opcoesDeLocaisNoMunicipio}
                         />
+
+                        <div className="flex flex-col gap-3">
+                            <div>
+                                <p className="font-bold text-xl">Cor do prestador</p>
+                                <p className="text-sm text-gray-500">
+                                    Selecione uma cor para identificar este prestador no sistema.
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-3 2xl:grid-cols-16 3xl:grid-cols-20">
+                                {CORES_PRESTADORES.map((cor) => {
+                                    const indisponivel = corEstaEmUso(cor, agenteAtual?.id)
+                                    return (
+                                        <button
+                                            key={cor}
+                                            type="button"
+                                            disabled={indisponivel}
+                                            onClick={() => setInputAlterarCor(cor)}
+                                            title={indisponivel ? `${cor} - Indisponível` : cor}
+                                            aria-label={`Selecionar cor ${cor}`}
+                                            className={`h-10 w-10 mx-auto rounded-full border-2 transition-all ${indisponivel
+                                                ? "opacity-20 cursor-not-allowed"
+                                                : inputAlterarCor === cor
+                                                    ? "border-verde-escuro scale-110 ring-2 ring-verde-escuro ring-offset-2"
+                                                    : "border-transparent hover:scale-110"
+                                                }`}
+                                            style={{ backgroundColor: cor }}
+                                        />
+                                    )
+                                })}
+                            </div>
+
+                            {inputAlterarCor && (
+                                <div className="flex items-center gap-2 mt-1">
+                                    <div className="w-6 h-6 rounded-full" style={{ backgroundColor: inputAlterarCor }} />
+                                    <p className="text-sm">Cor selecionada: <strong>{inputAlterarCor}</strong></p>
+                                </div>
+                            )}
+                        </div>
                     </div>
 
                     <div className="flex items-center gap-3 ml-auto">

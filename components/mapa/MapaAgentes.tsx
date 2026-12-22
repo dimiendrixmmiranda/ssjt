@@ -1,35 +1,34 @@
 
 'use client'
 
+import { Paciente } from "@/generated/prisma/client"
+import { PacienteComRelacoes } from "@/hooks/usePacientes"
 import dynamic from "next/dynamic"
 
-interface PacienteMapa {
-    id: number
-    nomeDoPaciente: string
-    latitude: number
-    longitude: number
-}
-
 interface MapaAgentesProps {
-    pacientes: PacienteMapa[]
+    pacientes: PacienteComRelacoes[]
+    pacienteEncontrado: PacienteComRelacoes | null
 }
 
 const MapaLeaflet = dynamic(
-    () => import("./MapaLeaflet"),
+    () => import("@/components/mapa/MapaLeaflet"),
     {
         ssr: false,
         loading: () => (
-            <div className="h-[500px] w-full flex items-center justify-center bg-gray-100 rounded-lg">
+            <div className="w-full h-full flex items-center justify-center">
                 Carregando mapa...
             </div>
         )
     }
 )
 
-export default function MapaAgentes({ pacientes }: MapaAgentesProps) {
+export default function MapaAgentes({ pacientes, pacienteEncontrado }: MapaAgentesProps) {
     return (
         <div className="w-full h-[500px] rounded-lg overflow-hidden border border-gray-300">
-            <MapaLeaflet pacientes={pacientes} />
+            <MapaLeaflet
+                pacientes={pacientes}
+                pacienteEncontrado={pacienteEncontrado}
+            />
         </div>
     )
 }

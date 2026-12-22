@@ -252,7 +252,7 @@ export default function Template({ children }: TemplateProps) {
     }
 
     return (
-        <section className="h-[100vh] lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:grid-rows-[1fr_30px]">
+        <section className="h-[100vh] lg:grid lg:grid-cols-[350px_minmax(0,1fr)] lg:grid-rows-[1fr_30px]">
             <div className="w-full flex flex-col font-oswald font-bold bg-white border-r-2 border-verde-escuro overflow-hidden row-start-1 row-end-2 col-start-1 col-end-1">
                 <div className="py-4">
                     <div className="relative w-full h-[180px]">
@@ -336,7 +336,13 @@ export default function Template({ children }: TemplateProps) {
                         <li>
                             <Link href={'/dashboard/menu/protocolo-de-exames'} className={`flex items-center gap-2 font-bold text-[1.1em] p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/protocolo-de-exames' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <SiModelcontextprotocol />
-                                <p>Protocolo de Exames</p>
+                                <p>Protocolo de Laudos de Exames</p>
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href={'/dashboard/menu/protocolo-de-consultas-e-exames'} className={`flex items-center gap-2 font-bold text-[1.1em] p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/protocolo-de-consultas-e-exames' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
+                                <SiModelcontextprotocol />
+                                <p>Protocolo de Consultas e Exames</p>
                             </Link>
                         </li>
                         <li className={`${usuarioLogado?.tipoDeConta === 'ENFERMEIRO' || usuarioLogado?.tipoDeConta === 'ESTAGIARIO' ? 'hidden' : 'block'}`}>

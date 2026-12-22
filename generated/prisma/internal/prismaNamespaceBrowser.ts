@@ -453,6 +453,7 @@ export const AgenteComunitarioScalarFieldEnum = {
   id: 'id',
   nome: 'nome',
   unidadeDeOrigemId: 'unidadeDeOrigemId',
+  cor: 'cor',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm'
 } as const

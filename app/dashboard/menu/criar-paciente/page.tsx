@@ -121,7 +121,6 @@ export default function Page() {
     const [tipoDeDeficiencia, setTipoDeDeficiencia] = useState<string[]>([])
     const [pacienteAtivo, setPacienteAtivo] = useState(true)
     const [agenteComunitarioSelecionado, setAgenteComunitarioSelecionado] = useState("")
-    const [agenteComunitarioId, setAgenteComunitarioId] = useState<number | null>(null)
     const [residenciaId, setResidenciaId] = useState<number | null>(null)
 
     const opcoesAgentesComunitarios = [
@@ -2706,6 +2705,15 @@ export default function Page() {
                                     opcoes={opcoesDeZona}
                                     disabled={tipoDeCadastro === TipoDeCadastroPaciente.PROVISORIO ? true : false}
                                     estiloPersonalizado={`${tipoDeCadastro == TipoDeCadastroPaciente.PROVISORIO ? 'opacity-40' : 'opacity-100'} ${tipoDeCadastro == TipoDeCadastroPaciente.COMPLETO ? 'opacity-100' : ''}`}
+                                />
+                                 <InputSelect
+                                    icone={<AiOutlineSelect />}
+                                    id="agenteComunitario"
+                                    label="Agente Comunitário de Saúde"
+                                    nome="agenteComunitario"
+                                    setValor={setAgenteComunitarioSelecionado}
+                                    valor={agenteComunitarioSelecionado}
+                                    opcoes={opcoesAgentesComunitarios}
                                 />
                             </div>
                         </section>
