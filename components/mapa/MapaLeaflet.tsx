@@ -8,7 +8,8 @@ import {
     TileLayer,
     Marker,
     Popup,
-    useMap
+    useMap,
+    GeoJSON
 } from "react-leaflet"
 
 import "leaflet/dist/leaflet.css"
@@ -17,10 +18,12 @@ import { PacienteComRelacoes } from "@/hooks/usePacientes"
 import Link from "next/link"
 import { FaWhatsapp } from "react-icons/fa"
 import { BiSolidAmbulance } from "react-icons/bi"
+import { AgenteComunitarioComAreas } from "@/hooks/useAgentesComunitarios"
 
 interface MapaLeafletProps {
     pacientes: PacienteComRelacoes[]
     pacienteEncontrado: PacienteComRelacoes | null
+    agentes: AgenteComunitarioComAreas[]
 }
 
 
@@ -84,10 +87,10 @@ const gerarIconePaciente = (cor: string | null) => {
     })
 }
 
-
 export default function MapaLeaflet({
     pacientes,
-    pacienteEncontrado
+    pacienteEncontrado,
+    agentes
 }: MapaLeafletProps) {
     const centroInicial: [number, number] = [-23.499, -49.91]
     console.log(pacientes.map(paciente => paciente))
@@ -138,12 +141,40 @@ export default function MapaLeaflet({
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            
+
             <FocarPaciente paciente={pacienteEncontrado} />
 
             <AjustarVisualizacao
                 pacientes={pacientesComCoordenadas}
             />
+
+            {/* Áreas de atuação dos agentes comunitários */}
+            {agentes.map((agente) =>
+                agente.areasDeAtuacao.map((area) => (
+                    <GeoJSON
+                        key={`${agente.id}-${area.id}`}
+                        data={
+                            area.geometria as unknown as GeoJSON.GeoJsonObject
+                        }
+                        style={{
+                            color: agente.cor ?? "#3388ff",
+                            fillColor: agente.cor ?? "#3388ff",
+                            fillOpacity: 0.25,
+                            weight: 2,
+                            opacity: 0.9
+                        }}
+                    >
+                        <Popup>
+                            <div className="flex flex-col gap-1">
+                                <strong>{area.nome}</strong>
+                                <span>
+                                    Agente: {agente.nome}
+                                </span>
+                            </div>
+                        </Popup>
+                    </GeoJSON>
+                ))
+            )}
 
             {pacientesComCoordenadas.map((paciente) => (
                 <Marker

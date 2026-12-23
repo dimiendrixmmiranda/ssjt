@@ -15,6 +15,9 @@ export async function GET() {
         }
 
         const agentes = await prisma.agenteComunitario.findMany({
+            include: {
+                areasDeAtuacao: true
+            },
             orderBy: {
                 nome: "asc"
             }

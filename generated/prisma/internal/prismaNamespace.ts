@@ -416,7 +416,8 @@ export const ModelName = {
   ProtocoloDeExame: 'ProtocoloDeExame',
   PacienteDoProtocoloDeExame: 'PacienteDoProtocoloDeExame',
   AgenteComunitario: 'AgenteComunitario',
-  LiberacaoDeRaioX: 'LiberacaoDeRaioX'
+  LiberacaoDeRaioX: 'LiberacaoDeRaioX',
+  AreaDeAtuacao: 'AreaDeAtuacao'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -432,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "agendamentoProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "residencia" | "paciente" | "consulta" | "preConsulta" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario" | "liberacaoDeRaioX"
+    modelProps: "usuario" | "local" | "tipoDeCirurgia" | "especialidade" | "procedimento" | "membroProcedimento" | "agendamentoProcedimento" | "prestador" | "prestadorEspecialidade" | "prestadorProcedimento" | "agendamentoDePrestador" | "residencia" | "paciente" | "consulta" | "preConsulta" | "encaminhamento" | "protocoloDeExame" | "pacienteDoProtocoloDeExame" | "agenteComunitario" | "liberacaoDeRaioX" | "areaDeAtuacao"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1916,6 +1917,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AreaDeAtuacao: {
+      payload: Prisma.$AreaDeAtuacaoPayload<ExtArgs>
+      fields: Prisma.AreaDeAtuacaoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AreaDeAtuacaoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AreaDeAtuacaoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload>
+        }
+        findFirst: {
+          args: Prisma.AreaDeAtuacaoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AreaDeAtuacaoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload>
+        }
+        findMany: {
+          args: Prisma.AreaDeAtuacaoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload>[]
+        }
+        create: {
+          args: Prisma.AreaDeAtuacaoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload>
+        }
+        createMany: {
+          args: Prisma.AreaDeAtuacaoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AreaDeAtuacaoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload>[]
+        }
+        delete: {
+          args: Prisma.AreaDeAtuacaoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload>
+        }
+        update: {
+          args: Prisma.AreaDeAtuacaoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload>
+        }
+        deleteMany: {
+          args: Prisma.AreaDeAtuacaoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AreaDeAtuacaoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AreaDeAtuacaoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload>[]
+        }
+        upsert: {
+          args: Prisma.AreaDeAtuacaoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaDeAtuacaoPayload>
+        }
+        aggregate: {
+          args: Prisma.AreaDeAtuacaoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAreaDeAtuacao>
+        }
+        groupBy: {
+          args: Prisma.AreaDeAtuacaoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AreaDeAtuacaoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AreaDeAtuacaoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AreaDeAtuacaoCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2343,12 +2418,31 @@ export const LiberacaoDeRaioXScalarFieldEnum = {
 export type LiberacaoDeRaioXScalarFieldEnum = (typeof LiberacaoDeRaioXScalarFieldEnum)[keyof typeof LiberacaoDeRaioXScalarFieldEnum]
 
 
+export const AreaDeAtuacaoScalarFieldEnum = {
+  id: 'id',
+  nome: 'nome',
+  geometria: 'geometria',
+  agenteComunitarioId: 'agenteComunitarioId',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+} as const
+
+export type AreaDeAtuacaoScalarFieldEnum = (typeof AreaDeAtuacaoScalarFieldEnum)[keyof typeof AreaDeAtuacaoScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -2365,6 +2459,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -2785,6 +2888,20 @@ export type EnumLadoDoCorpoFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
 export type ListEnumLadoDoCorpoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LadoDoCorpo[]'>
     
 
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -2956,6 +3073,7 @@ export type GlobalOmitConfig = {
   pacienteDoProtocoloDeExame?: Prisma.PacienteDoProtocoloDeExameOmit
   agenteComunitario?: Prisma.AgenteComunitarioOmit
   liberacaoDeRaioX?: Prisma.LiberacaoDeRaioXOmit
+  areaDeAtuacao?: Prisma.AreaDeAtuacaoOmit
 }
 
 /* Types for Logging */

@@ -1,7 +1,7 @@
 
 'use client'
 
-import { FaEdit, FaList, FaRegBuilding } from "react-icons/fa"
+import { FaEdit, FaList, FaRegBuilding, FaTrash } from "react-icons/fa"
 import Template from "../Template"
 import { FormEvent, useState } from "react"
 import { HiOutlinePencilAlt, HiSaveAs } from "react-icons/hi"
@@ -19,6 +19,21 @@ import MapaAgentes from "@/components/mapa/MapaAgentes"
 import { HiOutlineCalendarDateRange } from "react-icons/hi2"
 import { PacienteComRelacoes, usePacientes } from "@/hooks/usePacientes"
 import { Paginator } from 'primereact/paginator';
+import dynamic from "next/dynamic"
+import type { AreaParaMapa } from "@/components/mapa/MapaAreasDeAtuacao"
+import { AgenteComunitarioComAreas } from "@/hooks/useAgentesComunitarios"
+
+const EditorMapaAreas = dynamic(
+    () => import("@/components/mapa/EditorMapaAreas"),
+    {
+        ssr: false,
+        loading: () => (
+            <div className="w-full h-[450px] flex items-center justify-center bg-gray-100 rounded-xl">
+                Carregando mapa...
+            </div>
+        )
+    }
+)
 
 export default function Page() {
     const { locais } = useLocais()
@@ -44,6 +59,8 @@ export default function Page() {
         buscarAgentes,
         carregando: carregandoLista
     } = useAgentesComunitarios()
+
+    console.log(agentes)
 
     const pacientesNoMapa = pacientes.filter(
         (paciente) =>
@@ -77,6 +94,7 @@ export default function Page() {
 
     const [pacienteEncontrado, setPacienteEncontrado] = useState<PacienteComRelacoes | null>(null)
 
+    const [areasSelecionadas, setAreasSelecionadas] = useState<AreaParaMapa[]>([])
 
     const handleFiltrar = () => {
         if (!filtroNome.trim() && !filtroDataNascimento) {
@@ -205,7 +223,8 @@ export default function Page() {
                     body: JSON.stringify({
                         nome: inputAlterarNome.trim(),
                         unidadeDeOrigemId: unidadeDeOrigem,
-                        cor: inputAlterarCor
+                        cor: inputAlterarCor,
+                        areas: areasSelecionadas
                     })
                 }
             )
@@ -224,6 +243,8 @@ export default function Page() {
             setMensagemResultado(resultado.mensagem)
 
         } catch (erro) {
+            console.error("Erro ao alterar agente:", erro)
+
             setTituloResultado("Erro ao alterar agente")
             setMensagemResultado(
                 erro instanceof Error
@@ -251,6 +272,12 @@ export default function Page() {
         first,
         first + rows
     )
+
+    function excluirArea(id: number | string) {
+        setAreasSelecionadas((areasAtuais) =>
+            areasAtuais.filter((area) => area.id !== id)
+        )
+    }
 
     return (
         <Template>
@@ -377,8 +404,17 @@ export default function Page() {
                                                             setInputAlterarNome(agente.nome)
                                                             setInputAlterarCor(agente.cor ?? "")
                                                             setUnidadeDeOrigem(agente.unidadeDeOrigemId)
+
+                                                            setAreasSelecionadas(
+                                                                agente.areasDeAtuacao.map((area) => ({
+                                                                    id: area.id,
+                                                                    nome: area.nome,
+                                                                    geometria: area.geometria as unknown as GeoJSON.Polygon
+                                                                }))
+                                                            )
                                                             setVisibleDialogAlterarAgente(true)
-                                                        }}>
+                                                        }}
+                                                        >
                                                             <FaEdit />
                                                         </button>
                                                     </td>
@@ -467,7 +503,11 @@ export default function Page() {
 
                     </div>
                 </div>
-                <MapaAgentes pacientes={pacientesNoMapa} pacienteEncontrado={pacienteEncontrado} />
+                <MapaAgentes
+                    pacientes={pacientesNoMapa}
+                    pacienteEncontrado={pacienteEncontrado}
+                    agentes={agentes}
+                />
             </div>
 
             {/* Dialog de confirmação de cadastro */}
@@ -556,6 +596,83 @@ export default function Page() {
                                     <p className="text-sm">Cor selecionada: <strong>{inputAlterarCor}</strong></p>
                                 </div>
                             )}
+
+                            <div className="flex flex-col gap-3">
+                                <div>
+                                    <p className="font-bold text-xl">
+                                        Áreas de atuação
+                                    </p>
+
+                                    <p className="text-sm text-gray-500">
+                                        Delimite as regiões atendidas por este agente.
+                                    </p>
+                                </div>
+
+                                <EditorMapaAreas
+                                    cor={inputAlterarCor || "#3388ff"}
+                                    areas={areasSelecionadas}
+                                    onChange={setAreasSelecionadas}
+                                />
+
+                                <div className="flex flex-col gap-3">
+                                    <div className="flex items-center justify-between">
+                                        <p className="font-bold text-lg">
+                                            Áreas cadastradas
+                                        </p>
+
+                                        <span className="text-sm text-gray-500">
+                                            {areasSelecionadas.length} área(s)
+                                        </span>
+                                    </div>
+
+                                    {areasSelecionadas.length === 0 ? (
+                                        <div className="p-4 text-center text-gray-500 bg-gray-50 rounded-lg border">
+                                            Nenhuma área cadastrada para este agente.
+                                        </div>
+                                    ) : (
+                                        <div className="flex flex-col gap-2">
+                                            {areasSelecionadas.map((area, index) => (
+                                                <div
+                                                    key={area.id}
+                                                    className="flex items-center justify-between gap-3 p-3 border rounded-lg bg-white"
+                                                >
+                                                    <div className="flex items-center gap-3 min-w-0">
+                                                        <div
+                                                            className="w-4 h-4 rounded-sm shrink-0"
+                                                            style={{
+                                                                backgroundColor: inputAlterarCor || "#3388ff"
+                                                            }}
+                                                        />
+
+                                                        <div className="flex flex-col min-w-0">
+                                                            <span className="font-semibold truncate">
+                                                                {area.nome}
+                                                            </span>
+
+                                                            <span className="text-xs text-gray-500">
+                                                                Área {index + 1}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => excluirArea(area.id)}
+                                                        disabled={carregando}
+                                                        title={`Excluir área ${area.nome}`}
+                                                        className="flex items-center gap-2 p-2 rounded-lg text-red-600 border border-red-600 hover:bg-red-600 hover:text-white transition-all disabled:opacity-50 shrink-0"
+                                                    >
+                                                        <FaTrash />
+                                                        <span className="hidden sm:inline">
+                                                            Excluir
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
                         </div>
                     </div>
 

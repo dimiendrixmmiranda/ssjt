@@ -117,3 +117,8 @@ export type AgenteComunitario = Prisma.AgenteComunitarioModel
  * 
  */
 export type LiberacaoDeRaioX = Prisma.LiberacaoDeRaioXModel
+/**
+ * Model AreaDeAtuacao
+ * 
+ */
+export type AreaDeAtuacao = Prisma.AreaDeAtuacaoModel

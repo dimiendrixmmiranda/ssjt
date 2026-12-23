@@ -22,6 +22,19 @@ import { usePacientes } from "@/hooks/usePacientes";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useAgentesComunitarios } from "@/hooks/useAgentesComunitarios";
 
+import dynamic from "next/dynamic"
+
+const MapaSelecionarLocal = dynamic(
+    () => import("@/components/mapa/MapaSelecionarLocal"),
+    {
+        ssr: false,
+        loading: () => (
+            <div className="w-full h-[400px] flex items-center justify-center bg-gray-100 rounded-xl">
+                Carregando mapa...
+            </div>
+        )
+    }
+)
 export default function Page() {
     const { locais } = useLocais()
     const { pacientes, buscarPaciente } = usePacientes()
@@ -178,7 +191,11 @@ export default function Page() {
         setcodigoIDS(paciente.codigoIDS ?? "")
 
         setTipoDeCadastro(paciente.tipoDeCadastro)
-
+        setAgenteComunitarioSelecionado(
+            paciente.agenteComunitarioId != null
+                ? String(paciente.agenteComunitarioId)
+                : ""
+        )
         setLatitude(paciente.latitude != null ? String(paciente.latitude) : "")
         setLongitude(paciente.longitude != null ? String(paciente.longitude) : "")
 
@@ -354,8 +371,8 @@ export default function Page() {
             CEP: limparTexto(CEP),
             tipoLogradouro: limparTexto(tipoLogradouro),
             pontoDeReferencia: limparTexto(pontoDeReferencia),
-            latitude: latitude ? Number(latitude) : null,
-            longitude: longitude ? Number(longitude) : null,
+            latitude: latitude === '' ? null : Number(latitude),
+            longitude: longitude === '' ? null : Number(longitude),
             zona: limparTexto(zona),
 
             agenteComunitarioId: agenteComunitarioSelecionado
@@ -1673,6 +1690,17 @@ export default function Page() {
                                     valor={agenteComunitarioSelecionado}
                                     opcoes={opcoesAgentesComunitarios}
                                 />
+
+                                <div className="col-span-3">
+                                    <MapaSelecionarLocal
+                                        latitude={latitude === '' ? null : Number(latitude)}
+                                        longitude={longitude === '' ? null : Number(longitude)}
+                                        onChange={(lat, lng) => {
+                                            setLatitude(String(lat))
+                                            setLongitude(String(lng))
+                                        }}
+                                    />
+                                </div>
                             </div>
                         </section>
 
@@ -2706,7 +2734,7 @@ export default function Page() {
                                     disabled={tipoDeCadastro === TipoDeCadastroPaciente.PROVISORIO ? true : false}
                                     estiloPersonalizado={`${tipoDeCadastro == TipoDeCadastroPaciente.PROVISORIO ? 'opacity-40' : 'opacity-100'} ${tipoDeCadastro == TipoDeCadastroPaciente.COMPLETO ? 'opacity-100' : ''}`}
                                 />
-                                 <InputSelect
+                                <InputSelect
                                     icone={<AiOutlineSelect />}
                                     id="agenteComunitario"
                                     label="Agente Comunitário de Saúde"
@@ -2715,6 +2743,16 @@ export default function Page() {
                                     valor={agenteComunitarioSelecionado}
                                     opcoes={opcoesAgentesComunitarios}
                                 />
+                                <div className="col-span-3">
+                                    <MapaSelecionarLocal
+                                        latitude={latitude === '' ? null : Number(latitude)}
+                                        longitude={longitude === '' ? null : Number(longitude)}
+                                        onChange={(lat, lng) => {
+                                            setLatitude(String(lat))
+                                            setLongitude(String(lng))
+                                        }}
+                                    />
+                                </div>
                             </div>
                         </section>
 

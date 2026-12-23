@@ -23,6 +23,7 @@ import { FiEdit } from "react-icons/fi";
 import { Dialog } from "primereact/dialog";
 import { Paginator, PaginatorPageChangeEvent } from "primereact/paginator";
 
+
 export default function Page() {
     const { locais } = useLocais()
     const { usuarios, buscarUsuarios } = useUsuarios()

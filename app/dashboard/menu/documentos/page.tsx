@@ -35,6 +35,9 @@ import { Paginator, PaginatorPageChangeEvent } from "primereact/paginator"
 import { MdOutlineFilterList, MdOutlineFilterListOff } from "react-icons/md"
 import EtiquetaEdaRLXAndira from "@/components/pdf/documentosPDF/PreparoEndoscopiaRLXAndira"
 import PreparoUltrassomRibeiro from "@/components/pdf/documentosPDF/PreparoUltrassomRibeiro"
+import EtiquetaProteseDentaria from "@/components/pdf/documentosPDF/EtiquetaProteseDentaria"
+import EtiquetaRessonancia from "@/components/pdf/documentosPDF/PreparoRessonancia"
+import EtiquetaTesteDeEsteira from "@/components/pdf/documentosPDF/PreparoTesteDeEsteira"
 
 type TipoDocumento =
     | "SOLICITACAO_DE_RETORNO"
@@ -49,6 +52,9 @@ type TipoDocumento =
     | "ETIQUETA_DR_MARIANA_DERMATO"
     | "PREPARO_ENDOSCOPIA_RLX_ANDIRA"
     | "PREPARO_ULTRASSOM_RIBEIRO"
+    | "ETIQUETA_PROTESE_DENTARIA"
+    | "ETIQUETA_RESSONANCIA"
+    | "ETIQUETA_TESTE_DE_ESTEIRA"
 
 export default function Page() {
     const { locais } = useLocais()
@@ -187,6 +193,21 @@ export default function Page() {
                 titulo: "Preparo Ultrassom Ribeiro",
                 descricao: "Orientações para a realização do ultrassom do Doutor Henrique Ribeiro Serviços Médicos",
             },
+            {
+                tipo: "ETIQUETA_PROTESE_DENTARIA",
+                titulo: "Etiqueta Protese Dentaria",
+                descricao: "Orientações para a realização da protese dentaria",
+            },
+            {
+                tipo: "ETIQUETA_RESSONANCIA",
+                titulo: "Preparo para Ressonância",
+                descricao: "Orientações para a realização de uma Ressonância",
+            },
+            {
+                tipo: "ETIQUETA_TESTE_DE_ESTEIRA",
+                titulo: "Preparo Teste de Esteira",
+                descricao: "Orientações para a realização do Teste de Esteira",
+            },
         ]
 
     const [first, setFirst] = useState(0)
@@ -272,7 +293,8 @@ export default function Page() {
         "ETIQUETA_DR_ADRIANA_GINECO",
         "ETIQUETA_DR_EDSON_GINECO",
         "ETIQUETA_DR_MARIO_VASCULAR",
-        "ETIQUETA_DR_MARIANA_DERMATO"
+        "ETIQUETA_DR_MARIANA_DERMATO",
+        "ETIQUETA_PROTESE_DENTARIA",
     ]
 
     const limparFormularioDocumento = () => {
@@ -307,7 +329,7 @@ export default function Page() {
         // Retorno
         setOpcaoDeRetorno("")
         setRetornarEm("")
-        
+
         setProcedimentoSelecionado("")
     }
 
@@ -503,6 +525,36 @@ export default function Page() {
 
                     nomeArquivo = `preparo-ultrassom-ribeiro-${quantidade}-etiquetas.pdf`
                     break
+                case "ETIQUETA_PROTESE_DENTARIA":
+                    documento = pdf(
+                        <EtiquetaProteseDentaria
+                            local={nomeLocalSelecionado}
+                            quantidade={quantidade}
+                            data={dataDaConsulta}
+                            hora={horarioDaConsulta}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-protese-dentaria-${quantidade}-etiquetas.pdf`
+                    break
+                case "ETIQUETA_RESSONANCIA":
+                    documento = pdf(
+                        <EtiquetaRessonancia
+                            quantidade={quantidade}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-ressonancia-${quantidade}-etiquetas.pdf`
+                    break
+                case "ETIQUETA_TESTE_DE_ESTEIRA":
+                    documento = pdf(
+                        <EtiquetaTesteDeEsteira
+                            quantidade={quantidade}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-ressonancia-${quantidade}-etiquetas.pdf`
+                    break
 
                 default:
                     alert("Selecione um documento válido.")
@@ -649,6 +701,27 @@ export default function Page() {
                         tipoUltrassom={
                             procedimentoSelecionadoObjeto?.procedimento.nome ?? ""
                         }
+                        quantidade={quantidade}
+                    />
+                )
+            case "ETIQUETA_PROTESE_DENTARIA":
+                return (
+                    <EtiquetaProteseDentaria
+                        local={nomeLocalSelecionado || "SELECIONE A UNIDADE"}
+                        quantidade={quantidade}
+                        data={dataDaConsulta || "DD/MM/AAAA"}
+                        hora={horarioDaConsulta || "00:00"}
+                    />
+                )
+            case "ETIQUETA_RESSONANCIA":
+                return (
+                    <EtiquetaRessonancia
+                        quantidade={quantidade}
+                    />
+                )
+            case "ETIQUETA_TESTE_DE_ESTEIRA":
+                return (
+                    <EtiquetaTesteDeEsteira
                         quantidade={quantidade}
                     />
                 )

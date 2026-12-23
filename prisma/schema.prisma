@@ -214,6 +214,22 @@ enum StatusConsulta {
   CANCELADA
 }
 
+enum SituacaoDeEncaminhamento{
+  URGENTE
+  POUCO_URGENTE
+  PRIORIDADE
+  NORMAL
+}
+
+enum PossibilidadeDeRetorno {
+  COM_EXAMES_REALIZADOS
+  SE_NECESSARIO
+  REAVALIACAO_MEDICA
+  SEM_NECESSIDADE
+  COM_DETERMINADO_PERIODO
+  EXAMES_PRONTOS
+}
+
 model Usuario {
   id                String   @id @default(cuid())
   nome              String
@@ -284,22 +300,6 @@ model TipoDeCirurgia {
   especialidade   Especialidade @relation(fields: [especialidadeId],references: [id])
 
   @@unique([nome, especialidadeId])
-}
-
-enum SituacaoDeEncaminhamento{
-  URGENTE
-  POUCO_URGENTE
-  PRIORIDADE
-  NORMAL
-}
-
-enum PossibilidadeDeRetorno {
-  COM_EXAMES_REALIZADOS
-  SE_NECESSARIO
-  REAVALIACAO_MEDICA
-  SEM_NECESSIDADE
-  COM_DETERMINADO_PERIODO
-  EXAMES_PRONTOS
 }
 
 model Especialidade {
@@ -781,9 +781,12 @@ model AgenteComunitario {
 
   pacientes Paciente[]
   pacientesDoProtocolo PacienteDoProtocoloDeExame[]
-  
+
+  areasDeAtuacao AreaDeAtuacao[]
+
   unidadeDeOrigemId Int?
   unidadeDeOrigem Local? @relation("AgentesComunitariosLocal",fields: [unidadeDeOrigemId],references: [id])
+
   cor String? @unique @db.VarChar(7)
 
   criadoEm DateTime @default(now())
@@ -815,4 +818,18 @@ model LiberacaoDeRaioX {
   @@index([nomePaciente])
   @@index([dataHora])
   @@index([ativo])
+}
+
+model AreaDeAtuacao {
+  id Int @id @default(autoincrement())
+
+  nome String
+  // Coordenadas do polígono em formato GeoJSON
+  geometria Json
+
+  agenteComunitarioId Int
+  agenteComunitario AgenteComunitario @relation(fields: [agenteComunitarioId],references: [id],onDelete: Cascade)
+
+  criadoEm DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
 }

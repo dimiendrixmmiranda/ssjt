@@ -1,13 +1,14 @@
 
 'use client'
 
-import { Paciente } from "@/generated/prisma/client"
+import { AgenteComunitarioComAreas } from "@/hooks/useAgentesComunitarios"
 import { PacienteComRelacoes } from "@/hooks/usePacientes"
 import dynamic from "next/dynamic"
 
 interface MapaAgentesProps {
     pacientes: PacienteComRelacoes[]
     pacienteEncontrado: PacienteComRelacoes | null
+    agentes: AgenteComunitarioComAreas[]
 }
 
 const MapaLeaflet = dynamic(
@@ -22,12 +23,17 @@ const MapaLeaflet = dynamic(
     }
 )
 
-export default function MapaAgentes({ pacientes, pacienteEncontrado }: MapaAgentesProps) {
+export default function MapaAgentes({
+    pacientes,
+    pacienteEncontrado,
+    agentes
+}: MapaAgentesProps) {
     return (
         <div className="w-full h-[500px] rounded-lg overflow-hidden border border-gray-300">
             <MapaLeaflet
                 pacientes={pacientes}
                 pacienteEncontrado={pacienteEncontrado}
+                agentes={agentes}
             />
         </div>
     )

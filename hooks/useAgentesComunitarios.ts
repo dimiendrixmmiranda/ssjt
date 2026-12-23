@@ -1,9 +1,13 @@
 
-import { AgenteComunitario } from "@/generated/prisma/client"
+import { AgenteComunitario, AreaDeAtuacao } from "@/generated/prisma/client"
 import { useCallback, useEffect, useState } from "react"
 
+export type AgenteComunitarioComAreas = AgenteComunitario & {
+    areasDeAtuacao: AreaDeAtuacao[]
+}
+
 export function useAgentesComunitarios() {
-    const [agentes, setAgentes] = useState<AgenteComunitario[]>([])
+    const [agentes, setAgentes] = useState<AgenteComunitarioComAreas[]>([])
     const [carregando, setCarregando] = useState(true)
     const [erro, setErro] = useState<string | null>(null)
 
