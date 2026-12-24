@@ -38,6 +38,9 @@ import PreparoUltrassomRibeiro from "@/components/pdf/documentosPDF/PreparoUltra
 import EtiquetaProteseDentaria from "@/components/pdf/documentosPDF/EtiquetaProteseDentaria"
 import EtiquetaRessonancia from "@/components/pdf/documentosPDF/PreparoRessonancia"
 import EtiquetaTesteDeEsteira from "@/components/pdf/documentosPDF/PreparoTesteDeEsteira"
+import EtiquetaOrtopedia from "@/components/pdf/documentosPDF/EtiquetaOrtopedia"
+import EtiquetaRessonanciaSemPreparo from "@/components/pdf/documentosPDF/PreparoRessonanciaSemPreparo"
+import EtiquetaTomografia from "@/components/pdf/documentosPDF/PreparoTomografia"
 
 type TipoDocumento =
     | "SOLICITACAO_DE_RETORNO"
@@ -54,7 +57,10 @@ type TipoDocumento =
     | "PREPARO_ULTRASSOM_RIBEIRO"
     | "ETIQUETA_PROTESE_DENTARIA"
     | "ETIQUETA_RESSONANCIA"
+    | "ETIQUETA_RESSONANCIA_SEM_PREPARO"
     | "ETIQUETA_TESTE_DE_ESTEIRA"
+    | "ETIQUETA_ORTOPEDIA"
+    | "ETIQUETA_TOMOGRAFIA"
 
 export default function Page() {
     const { locais } = useLocais()
@@ -90,7 +96,7 @@ export default function Page() {
     const [especialidadeSelecionada, setEspecialidadeSelecionada] = useState('')
     const [dataDaUltimaConsulta, setDataDaUltimaConsulta] = useState("")
     const [motivoDoRetorno, setMotivoDoRetorno] = useState("")
-    const [medico, setMedico] = useState<PrestadorComRelacoes | null>(null)
+    const [medico, setMedico] = useState("")
     const [buscarMedico, setBuscarMedico] = useState('')
 
     const [medicoSelecionado, setMedicoSelecionado] = useState('')
@@ -208,6 +214,21 @@ export default function Page() {
                 titulo: "Preparo Teste de Esteira",
                 descricao: "Orientações para a realização do Teste de Esteira",
             },
+            {
+                tipo: "ETIQUETA_ORTOPEDIA",
+                titulo: "Etiqueta para Ortopedia",
+                descricao: "Orientações e dados para consulta em Ortopedia",
+            },
+            {
+                tipo: "ETIQUETA_RESSONANCIA_SEM_PREPARO",
+                titulo: "Etiqueta para Ressonância sem preparo",
+                descricao: "Orientações para realização de Ressônancia sem preparo",
+            },
+            {
+                tipo: "ETIQUETA_TOMOGRAFIA",
+                titulo: "Etiqueta para TOMOGRAFIA",
+                descricao: "Orientações para realização de TOMOGRAFIA",
+            },
         ]
 
     const [first, setFirst] = useState(0)
@@ -275,6 +296,19 @@ export default function Page() {
         }))
     ]
 
+    const opcoesMedicosOrtopedia = [
+        { valor: "", label: "Selecione médico" },
+        ...prestadores
+            .filter((prestador) =>
+                prestador.especialidades.some(
+                    (prest) => prest.especialidade.codigo === "328"
+                )
+            )
+            .map((prestador) => ({
+                valor: String(prestador.id),
+                label: prestador.nome
+            }))
+    ]
 
     const especialidadesFiltradas = especialidadesDisponiveis.filter(item =>
         normalizarTexto(item.nome).includes(
@@ -295,6 +329,7 @@ export default function Page() {
         "ETIQUETA_DR_MARIO_VASCULAR",
         "ETIQUETA_DR_MARIANA_DERMATO",
         "ETIQUETA_PROTESE_DENTARIA",
+        "ETIQUETA_ORTOPEDIA",
     ]
 
     const limparFormularioDocumento = () => {
@@ -321,7 +356,7 @@ export default function Page() {
         setEspecialidadeSelecionada("")
         setDataDaUltimaConsulta("")
 
-        setMedico(null)
+        setMedico('')
         setBuscarMedico("")
         setMedicoSelecionado("")
         setNomeMedicoSelecionado("")
@@ -553,9 +588,40 @@ export default function Page() {
                         />
                     )
 
-                    nomeArquivo = `etiqueta-ressonancia-${quantidade}-etiquetas.pdf`
+                    nomeArquivo = `etiqueta-teste-de-esteira-${quantidade}-etiquetas.pdf`
                     break
 
+                case "ETIQUETA_ORTOPEDIA":
+                    documento = pdf(
+                        <EtiquetaOrtopedia
+                            local={nomeLocalSelecionado}
+                            quantidade={quantidade}
+                            data={dataDaConsulta}
+                            hora={horarioDaConsulta}
+                            medico={prestadores.find((prest) => prest.id === Number(medico))?.nome || "NÃO INFORMADO"}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-dra-ortopedia-${quantidade}-etiquetas.pdf`
+                    break
+                case "ETIQUETA_RESSONANCIA_SEM_PREPARO":
+                    documento = pdf(
+                        <EtiquetaRessonanciaSemPreparo
+                            quantidade={quantidade}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-ressonancia-${quantidade}-etiquetas.pdf`
+                    break
+                case "ETIQUETA_TOMOGRAFIA":
+                    documento = pdf(
+                        <EtiquetaTomografia
+                            quantidade={quantidade}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-tomografia-${quantidade}-etiquetas.pdf`
+                    break
                 default:
                     alert("Selecione um documento válido.")
                     return
@@ -725,7 +791,29 @@ export default function Page() {
                         quantidade={quantidade}
                     />
                 )
+            case "ETIQUETA_ORTOPEDIA":
+                return (
+                    <EtiquetaOrtopedia
+                        local={nomeLocalSelecionado || "SELECIONE A UNIDADE"}
+                        quantidade={quantidade}
+                        data={dataDaConsulta || "DD/MM/AAAA"}
+                        hora={horarioDaConsulta || "00:00"}
+                        medico={prestadores.find((prest) => prest.id === Number(medico))?.nome || "NÃO INFORMADO"}
+                    />
+                )
 
+            case "ETIQUETA_RESSONANCIA_SEM_PREPARO":
+                return (
+                    <EtiquetaRessonanciaSemPreparo
+                        quantidade={quantidade}
+                    />
+                )
+            case "ETIQUETA_TOMOGRAFIA":
+                return (
+                    <EtiquetaTomografia
+                        quantidade={quantidade}
+                    />
+                )
             default:
                 return null
         }
@@ -749,7 +837,8 @@ export default function Page() {
         medicoSelecionado,
         nomeMedicoSelecionado,
         opcaoDeRetorno,
-        procedimentoSelecionado
+        procedimentoSelecionado,
+        medico
     ])
 
 
@@ -915,6 +1004,22 @@ export default function Page() {
                     {/* Formulário */}
                     <div>
                         <form className="flex flex-col gap-3">
+
+                            {
+                                documentoSelecionado === 'ETIQUETA_ORTOPEDIA' && (
+                                    <>
+                                        <InputSelect
+                                            icone={<AiOutlineSelect />}
+                                            id="medicoSelecionado"
+                                            label="Selecione o Médico Ortopedista:"
+                                            nome="medicoSelecionado"
+                                            setValor={setMedico}
+                                            valor={medico}
+                                            opcoes={opcoesMedicosOrtopedia}
+                                        />
+                                    </>
+                                )
+                            }
 
                             {/* Solicitação de Retorno */}
                             {
@@ -1285,6 +1390,8 @@ export default function Page() {
                                     </>
                                 )
                             }
+
+
 
                             {/* Ações */}
                             <div className="flex items-center gap-3 ml-auto mt-3">
