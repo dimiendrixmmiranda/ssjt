@@ -41,6 +41,9 @@ import EtiquetaTesteDeEsteira from "@/components/pdf/documentosPDF/PreparoTesteD
 import EtiquetaOrtopedia from "@/components/pdf/documentosPDF/EtiquetaOrtopedia"
 import EtiquetaRessonanciaSemPreparo from "@/components/pdf/documentosPDF/PreparoRessonanciaSemPreparo"
 import EtiquetaTomografia from "@/components/pdf/documentosPDF/PreparoTomografia"
+import EtiquetaMamografia from "@/components/pdf/documentosPDF/EtiquetaMamografia"
+import EtiquetaEspirometria from "@/components/pdf/documentosPDF/EtiquetaEspirometria"
+import EtiquetaHolter from "@/components/pdf/documentosPDF/EtiquetaHolter"
 
 type TipoDocumento =
     | "SOLICITACAO_DE_RETORNO"
@@ -61,6 +64,9 @@ type TipoDocumento =
     | "ETIQUETA_TESTE_DE_ESTEIRA"
     | "ETIQUETA_ORTOPEDIA"
     | "ETIQUETA_TOMOGRAFIA"
+    | "ETIQUETA_MAMOGRAFIA"
+    | "ETIQUETA_ESPIROMETRIA"
+    | "ETIQUETA_HOLTER"
 
 export default function Page() {
     const { locais } = useLocais()
@@ -97,6 +103,10 @@ export default function Page() {
     const [dataDaUltimaConsulta, setDataDaUltimaConsulta] = useState("")
     const [motivoDoRetorno, setMotivoDoRetorno] = useState("")
     const [medico, setMedico] = useState("")
+
+    const prestadorSelecionado = prestadores.find(
+        prest => prest.id === Number(medico)
+    )
     const [buscarMedico, setBuscarMedico] = useState('')
 
     const [medicoSelecionado, setMedicoSelecionado] = useState('')
@@ -229,6 +239,21 @@ export default function Page() {
                 titulo: "Etiqueta para TOMOGRAFIA",
                 descricao: "Orientações para realização de TOMOGRAFIA",
             },
+            {
+                tipo: "ETIQUETA_MAMOGRAFIA",
+                titulo: "Etiqueta para Mamografia",
+                descricao: "Orientações para realização da mamografia",
+            },
+            {
+                tipo: "ETIQUETA_ESPIROMETRIA",
+                titulo: "Etiqueta para Espirometria",
+                descricao: "Orientações para realização da espirometria dr Michel",
+            },
+            {
+                tipo: "ETIQUETA_HOLTER",
+                titulo: "Etiqueta para Holter",
+                descricao: "Orientações para realização do holter",
+            },
         ]
 
     const [first, setFirst] = useState(0)
@@ -302,6 +327,19 @@ export default function Page() {
             .filter((prestador) =>
                 prestador.especialidades.some(
                     (prest) => prest.especialidade.codigo === "328"
+                )
+            )
+            .map((prestador) => ({
+                valor: String(prestador.id),
+                label: prestador.nome
+            }))
+    ]
+    const opcoesPrestadoresHolter = [
+        { valor: "", label: "Selecione médico" },
+        ...prestadores
+            .filter((prestador) =>
+                prestador.procedimentos.some(
+                    (prest) => prest.procedimento.codigo === "445"
                 )
             )
             .map((prestador) => ({
@@ -622,6 +660,36 @@ export default function Page() {
 
                     nomeArquivo = `etiqueta-tomografia-${quantidade}-etiquetas.pdf`
                     break
+                case "ETIQUETA_MAMOGRAFIA":
+                    documento = pdf(
+                        <EtiquetaMamografia
+                            quantidade={quantidade}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-tomografia-${quantidade}-etiquetas.pdf`
+                    break
+                case "ETIQUETA_ESPIROMETRIA":
+                    documento = pdf(
+                        <EtiquetaEspirometria
+                            local={nomeLocalSelecionado}
+                            quantidade={quantidade}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-espirometria-${quantidade}-etiquetas.pdf`
+                    break
+                case "ETIQUETA_HOLTER":
+                    documento = pdf(
+                        <EtiquetaHolter
+                            local={nomeLocalSelecionado}
+                            quantidade={quantidade}
+                            medico={prestadorSelecionado}
+                        />
+                    )
+
+                    nomeArquivo = `etiqueta-dra-holter-${quantidade}-etiquetas.pdf`
+                    break
                 default:
                     alert("Selecione um documento válido.")
                     return
@@ -814,6 +882,27 @@ export default function Page() {
                         quantidade={quantidade}
                     />
                 )
+            case "ETIQUETA_MAMOGRAFIA":
+                return (
+                    <EtiquetaMamografia
+                        quantidade={quantidade}
+                    />
+                )
+            case "ETIQUETA_ESPIROMETRIA":
+                return (
+                    <EtiquetaEspirometria
+                        local={nomeLocalSelecionado || "SELECIONE A UNIDADE"}
+                        quantidade={quantidade}
+                    />
+                )
+            case "ETIQUETA_HOLTER":
+                return (
+                    <EtiquetaHolter
+                        local={nomeLocalSelecionado || "SELECIONE A UNIDADE"}
+                        quantidade={quantidade}
+                        medico={prestadorSelecionado}
+                    />
+                )
             default:
                 return null
         }
@@ -841,7 +930,7 @@ export default function Page() {
         medico
     ])
 
-
+    console.log(medico)
     return (
         <Template>
             <div className="p-4 text-verde-escuro flex flex-col gap-4 h-full">
@@ -1007,20 +1096,31 @@ export default function Page() {
 
                             {
                                 documentoSelecionado === 'ETIQUETA_ORTOPEDIA' && (
-                                    <>
-                                        <InputSelect
-                                            icone={<AiOutlineSelect />}
-                                            id="medicoSelecionado"
-                                            label="Selecione o Médico Ortopedista:"
-                                            nome="medicoSelecionado"
-                                            setValor={setMedico}
-                                            valor={medico}
-                                            opcoes={opcoesMedicosOrtopedia}
-                                        />
-                                    </>
+                                    <InputSelect
+                                        icone={<AiOutlineSelect />}
+                                        id="medicoOrtopedia"
+                                        label="Selecione o Médico Ortopedista:"
+                                        nome="medicoOrtopedia"
+                                        setValor={setMedico}
+                                        valor={medico}
+                                        opcoes={opcoesMedicosOrtopedia}
+                                    />
                                 )
                             }
 
+                            {
+                                documentoSelecionado === 'ETIQUETA_HOLTER' && (
+                                    <InputSelect
+                                        icone={<AiOutlineSelect />}
+                                        id="medicoHolter"
+                                        label="Selecione o Médico Responsável pelo Holter:"
+                                        nome="medicoHolter"
+                                        setValor={setMedico}
+                                        valor={medico}
+                                        opcoes={opcoesPrestadoresHolter}
+                                    />
+                                )
+                            }
                             {/* Solicitação de Retorno */}
                             {
                                 documentoSelecionado === "SOLICITACAO_DE_RETORNO" && (
@@ -1297,6 +1397,20 @@ export default function Page() {
                                     opcoes={opcoesUnidadesDoCliente}
                                 />
                             )}
+
+                            {/* Unidade para Jessika */}
+                            {documentoSelecionado === "ETIQUETA_ESPIROMETRIA" && (
+                                <InputSelect
+                                    icone={<AiOutlineSelect />}
+                                    id="unidadeCliente"
+                                    label="Unidade de atendimento"
+                                    nome="unidadeCliente"
+                                    setValor={setLocalDeAtendimento}
+                                    valor={localDeAtendimento}
+                                    opcoes={opcoesUnidadesDoCliente}
+                                />
+                            )}
+
 
                             {/* Campos das etiquetas: Hector, Antonely e Adriana */}
                             {documentoExigeDataEHora && (
