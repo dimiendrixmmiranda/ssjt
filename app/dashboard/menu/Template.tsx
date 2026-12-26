@@ -267,6 +267,18 @@ export default function Template({ children }: TemplateProps) {
                                 <p>Início</p>
                             </Link>
                         </li>
+                        <li>
+                            <Link href={'/dashboard/menu/recepcao'} className={`flex items-center gap-2 font-bold text-[1.1em] p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/recepcao' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
+                                <FaHome />
+                                <p>Recepção</p>
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href={'/dashboard/menu/pre-consulta'} className={`flex items-center gap-2 font-bold text-[1.1em] p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/pre-consulta' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
+                                <FaHome />
+                                <p>Pré-Consulta</p>
+                            </Link>
+                        </li>
                         <li className={`${usuarioLogado?.tipoDeConta == 'AGENTE_COMUNITARIO' ? 'hidden' : 'block'}`}>
                             <Link href={'/dashboard/menu/atendimento-medico'} className={`flex items-center gap-2 font-bold text-[1.1em] p-2 px-4 rounded-lg border border-verde-escuro ${pathname === '/dashboard/menu/atendimento-medico' ? "bg-white text-verde" : "bg-verde-escuro text-white"}`}>
                                 <FaHome />
@@ -404,7 +416,7 @@ export default function Template({ children }: TemplateProps) {
                     <p>Tipo de conta: <b>{usuarioLogado?.tipoDeConta.replaceAll('_', ' ')}</b></p>
                 </div>
                 <div className="text-white">
-                    <p>Produzido por <b>Dimi Endrix Martins Miranda</b> - Versão <b>1.5.4</b></p>
+                    <p>Produzido por <b>Dimi Endrix Martins Miranda</b> - Versão <b>1.6.2</b></p>
                 </div>
             </div>
 

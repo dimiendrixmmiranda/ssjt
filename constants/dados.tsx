@@ -834,3 +834,17 @@ export const opcoesDeRaioX = [
         label: raio.nome,
     }))
 ]
+
+export function formatarDataNascimento(data: Date | string | null | undefined) {
+    if (!data) return ""
+
+    const [ano, mes, dia] = typeof data === "string"
+        ? data.slice(0, 10).split("-").map(Number)
+        : [
+            data.getFullYear(),
+            data.getMonth() + 1,
+            data.getDate()
+        ]
+
+    return `${String(dia).padStart(2, "0")}/${String(mes).padStart(2, "0")}/${ano}`
+}
